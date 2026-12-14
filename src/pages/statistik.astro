@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
+---
+
+<Base title="Statistik — TembusSKD">
+  <h1>Statistik saya</h1>
+
+  <section id="kosong" hidden>
+    <p>Belum ada riwayat latihan di perangkat ini. Selesaikan satu sesi untuk melihat akurasi dan kecepatanmu per sub-tipe.</p>
+    <a class="tombol utama" href="/">Mulai latihan</a>
+  </section>
+
+  <section id="isi" hidden>
+    <p id="ringkasan" class="ringkasan"></p>
+    <p class="redup">
+      Sub-tipe ditandai <strong>rawan</strong> jika akurasi di bawah {Math.round(RAWAN_AKURASI * 100)}% atau rata-rata lebih dari {RAWAN_DETIK} detik per soal.
+    </p>
+    <ul id="daftar" class="daftar"></ul>
+    <p class="redup">Data tersimpan hanya di perangkat dan browser ini.</p>
+  </section>
+</Base>
+
+<script>
+  import { LABEL_SUBTIPE } from '../lib/soal';
+  import { bacaRiwayat, rawan, ringkas } from '../lib/hasil';
+  import { KUNCI_RIWAYAT } from '../lib/sesi';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const riwayat = bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT));
+
+  if (!riwayat.length) {
+    $('kosong').hidden = false;
+  } else {
+    const r = ringkas(riwayat);
+    $('ringkasan').textContent = `${riwayat.length} soal dikerjakan · akurasi ${Math.round(r.akurasi * 100)}% · proyeksi TIU ${r.proyeksi}`;
+
+    // Sub-tipe rawan di atas agar terlihat lebih dulu.
+    const urut = [...r.perSubtipe].sort((a, b) => Number(rawan(b)) - Number(rawan(a)));
+    $('daftar').append(
+      ...urut.map((s) => {
+        const li = document.createElement('li');
+        li.className = rawan(s) ? 'rawan' : 'aman';
+
+        const kepala = document.createElement('div');
+        kepala.className = 'kepala';
+        const nama = document.createElement('strong');
+        nama.textContent = LABEL_SUBTIPE[s.subtipe];
+        const label = document.createElement('span');
+        label.className = 'label';
+        label.textContent = rawan(s) ? 'Rawan' : 'Aman';
+        kepala.append(nama, label);
+
+        const angka = document.createElement('p');
+        angka.textContent = `Akurasi ${Math.round(s.akurasi * 100)}% (${s.benar}/${s.jumlah}) · rata-rata ${Math.round(s.rataDetik)} dtk/soal`;
+        if (s.jumlah < 10) {
+          const catatan = document.createElement('small');
+          catatan.textContent = ` · baru ${s.jumlah} soal, belum cukup untuk disimpulkan`;
+          angka.append(catatan);
+        }
+
+        const latih = document.createElement('a');
+        latih.className = 'tombol';
+        latih.href = `/latihan/?pilih=${s.subtipe}`;
+        latih.textContent = `Latihan ${LABEL_SUBTIPE[s.subtipe]}`;
+
+        li.append(kepala, angka, latih);
+        return li;
+      }),
+    );
+    $('isi').hidden = false;
+  }
+</script>
+
+<style>
+  .ringkasan {
+    font-weight: 600;
+  }
+  .redup {
+    color: var(--redup);
+    font-size: 0.875rem;
+  }
+  .daftar {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .daftar :global(li) {
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-left-width: 4px;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+  }
+  .daftar :global(li.rawan) {
+    border-left-color: #b3261e;
+  }
+  .daftar :global(li.aman) {
+    border-left-color: #2e7d4f;
+  }
+  .daftar :global(.kepala) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .daftar :global(.label) {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .daftar :global(.rawan .label) {
+    background: #b3261e;
+  }
+  .daftar :global(.aman .label) {
+    background: #2e7d4f;
+  }
+  .daftar :global(p) {
+    margin: 0.375rem 0 0.5rem;
+  }
+  .daftar :global(small) {
+    color: var(--redup);
+  }
+</style>

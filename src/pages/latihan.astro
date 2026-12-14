@@ -32,7 +32,7 @@ const manual = await soalManual();
 
 <script>
   import { LABEL_SUBTIPE, SUBTIPE, type Soal } from '../lib/soal';
-  import { KUNCI_HASIL, type HasilSesi } from '../lib/hasil';
+  import { bacaRiwayat, KUNCI_HASIL, type HasilSesi } from '../lib/hasil';
   import {
     KUNCI_RIWAYAT,
     KUNCI_SESI,
@@ -43,7 +43,6 @@ const manual = await soalManual();
     selesai,
     subtipeTersedia,
     totalDetik,
-    type Jawaban,
     type Pilihan,
     type Sesi,
   } from '../lib/sesi';
@@ -131,11 +130,8 @@ const manual = await soalManual();
     const kosong = sesi.dipilih.filter((d) => d === null).length;
     if (kosong > 0 && !confirm(`Masih ada ${kosong} soal kosong. Selesai sekarang?`)) return;
     const hasil = selesai(sesi, Date.now(), new Date().toISOString());
-    let riwayat: Jawaban[] = [];
-    try {
-      riwayat = JSON.parse(localStorage.getItem(KUNCI_RIWAYAT) ?? '[]');
-    } catch {}
-    localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify([...(Array.isArray(riwayat) ? riwayat : []), ...hasil]));
+    const riwayat = bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT));
+    localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify([...riwayat, ...hasil]));
     const data: HasilSesi = { pilihan, soal: sesi.soal, jawaban: hasil };
     localStorage.setItem(KUNCI_HASIL, JSON.stringify(data));
     localStorage.removeItem(KUNCI_SESI);

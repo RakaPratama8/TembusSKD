@@ -46,3 +46,33 @@ export function ringkas(jawaban: Jawaban[]) {
     lulus: proyeksi >= AMBANG_TIU,
   };
 }
+
+/** Ambang status "rawan" per sub-tipe (spec §6). */
+export const RAWAN_AKURASI = 0.6;
+export const RAWAN_DETIK = 70;
+
+export const rawan = (r: RincianSubtipe) => r.akurasi < RAWAN_AKURASI || r.rataDetik > RAWAN_DETIK;
+
+const jawabanSah = (x: unknown): x is Jawaban => {
+  const j = x as Jawaban;
+  return (
+    typeof j === 'object' &&
+    j !== null &&
+    typeof j.soalId === 'string' &&
+    (SUBTIPE as readonly string[]).includes(j.subtipe) &&
+    typeof j.benar === 'boolean' &&
+    Number.isFinite(j.detik) &&
+    j.detik >= 0 &&
+    (j.dipilih === null || Number.isInteger(j.dipilih))
+  );
+};
+
+/** Riwayat dari localStorage; entri rusak dibuang. */
+export function bacaRiwayat(json: string | null): Jawaban[] {
+  try {
+    const data: unknown = JSON.parse(json ?? '[]');
+    return Array.isArray(data) ? data.filter(jawabanSah) : [];
+  } catch {
+    return [];
+  }
+}

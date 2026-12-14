@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AMBANG_TIU, ringkas } from './hasil';
+import { AMBANG_TIU, bacaRiwayat, rawan, ringkas } from './hasil';
 import type { Jawaban } from './sesi';
 
 const j = (subtipe: Jawaban['subtipe'], benar: boolean, detik: number, dipilih: number | null = benar ? 0 : 1): Jawaban => ({
@@ -58,5 +58,25 @@ describe('ringkas', () => {
   it('daftar kosong tidak menghasilkan NaN', () => {
     const k = ringkas([]);
     expect([k.akurasi, k.rataDetik, k.proyeksi]).toEqual([0, 0, 0]);
+  });
+});
+
+describe('rawan', () => {
+  const r = (akurasi: number, rataDetik: number) => ({ subtipe: 'berhitung' as const, jumlah: 10, benar: 0, akurasi, rataDetik });
+
+  it('rawan jika akurasi < 60% atau rata-rata > 70 detik', () => {
+    expect(rawan(r(0.6, 70))).toBe(false);
+    expect(rawan(r(0.59, 30))).toBe(true);
+    expect(rawan(r(0.9, 70.1))).toBe(true);
+  });
+});
+
+describe('bacaRiwayat', () => {
+  it('membuang entri yang rusak dan JSON yang tidak valid', () => {
+    const baik = j('silogisme', true, 10);
+    expect(bacaRiwayat(JSON.stringify([baik, { soalId: 1 }, null, 'x']))).toEqual([baik]);
+    expect(bacaRiwayat('bukan json')).toEqual([]);
+    expect(bacaRiwayat(JSON.stringify({ a: 1 }))).toEqual([]);
+    expect(bacaRiwayat(null)).toEqual([]);
   });
 });

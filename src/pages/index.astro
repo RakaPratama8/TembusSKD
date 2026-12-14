@@ -1,22 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
 import { soalManual } from '../lib/manual';
-import { LABEL_SUBTIPE } from '../lib/soal';
-import { JUMLAH_SOAL, subtipeTersedia } from '../lib/sesi';
+import { INFO_MODUL, LABEL_SUBTIPE, modulDari } from '../lib/soal';
+import { JUMLAH_SOAL, SIMULASI, subtipeTersedia } from '../lib/sesi';
 
 const tersedia = subtipeTersedia(await soalManual());
+const tiu = tersedia.filter((t) => modulDari(t) === 'tiu');
+const modulLain = (['twk', 'tkp'] as const).filter((m) => tersedia.some((t) => modulDari(t) === m));
 ---
 
 <Base title="TembusSKD — Latihan SKD CPNS">
-  <h1>Latihan TIU</h1>
-  <p>Pilih jenis soal. Satu sesi berisi {JUMLAH_SOAL} soal dengan timer, seperti tempo SKD (sekitar 1 menit per soal).</p>
+  <h1>Latihan SKD</h1>
+  <p>Satu sesi latihan berisi {JUMLAH_SOAL} soal dengan timer, seperti tempo SKD (sekitar 1 menit per soal).</p>
+
+  <h2>TIU</h2>
   <ul class="pilihan">
-    <li><a class="tombol utama" href="/latihan/?pilih=campuran">Campuran</a></li>
-    {tersedia.map((t) => <li><a class="tombol" href={`/latihan/?pilih=${t}`}>{LABEL_SUBTIPE[t]}</a></li>)}
+    <li><a class="tombol utama" href="/latihan/?pilih=campuran">Campuran TIU</a></li>
+    {tiu.map((t) => <li><a class="tombol" href={`/latihan/?pilih=${t}`}>{LABEL_SUBTIPE[t]}</a></li>)}
   </ul>
+
+  {
+    modulLain.length > 0 && (
+      <>
+        <h2>TWK dan TKP</h2>
+        <ul class="pilihan">
+          {modulLain.map((m) => (
+            <li>
+              <a class="tombol" href={`/latihan/?pilih=${m}`}>Campuran {INFO_MODUL[m].label}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <h2 id="simulasi">Simulasi CAT</h2>
+  <p>
+    Soal TWK, TIU, lalu TKP dengan hitung mundur. Sesi selesai otomatis saat waktu habis. Ujian asli: {SIMULASI.soal} soal dalam {
+      SIMULASI.menit
+    } menit.
+  </p>
+  <form class="simulasi" action="/latihan/">
+    <input type="hidden" name="pilih" value="simulasi" />
+    <label>Jumlah soal <input name="soal" type="number" min="11" max={SIMULASI.soal} value={SIMULASI.soal} required /></label>
+    <label>Menit <input name="menit" type="number" min="5" max="180" value={SIMULASI.menit} required /></label>
+    <button class="utama" type="submit">Mulai simulasi</button>
+  </form>
 </Base>
 
 <style>
+  h2 {
+    font-size: 1.125rem;
+    margin: 1.5rem 0 0.5rem;
+  }
   .pilihan {
     list-style: none;
     padding: 0;
@@ -26,5 +62,25 @@ const tersedia = subtipeTersedia(await soalManual());
   .pilihan .tombol {
     width: 100%;
     justify-content: flex-start;
+  }
+  .simulasi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .simulasi label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .simulasi input {
+    min-height: 2.75rem;
+    font: inherit;
+    padding: 0 0.5rem;
+    border: 1px solid var(--redup);
+    border-radius: 0.5rem;
+  }
+  .simulasi button {
+    grid-column: 1 / -1;
   }
 </style>

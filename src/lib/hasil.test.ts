@@ -61,6 +61,7 @@ describe('ringkas', () => {
     // rata-rata poin TKP 3,6 × 45 = 162 < 166; TWK 13/30 benar → 65 = ambang
     const r = ringkas([tkp(5), tkp(4), tkp(3), tkp(3), tkp(3), j('nasionalisme', true, 5), j('nasionalisme', false, 5), j('berhitung', true, 5)]);
     expect(r.skor).toBe(18 + 5 + 5);
+    expect([r.benar, r.salah, r.kosong]).toEqual([2, 1, 0]); // TKP tidak dihitung benar/salah
     expect(r.perModul).toEqual([
       { modul: 'twk', jumlah: 2, proyeksi: 75, lulus: true },
       { modul: 'tiu', jumlah: 1, proyeksi: 175, lulus: true },

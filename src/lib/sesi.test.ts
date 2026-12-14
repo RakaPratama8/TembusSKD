@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Soal } from './soal';
-import { buatSesi, JUMLAH_SOAL, pilih, pindah, pulihkan, selesai, subtipeTersedia, totalDetik } from './sesi';
+import { buatSesi, JUMLAH_SOAL, komposisi, pilih, pindah, pulihkan, selesai, subtipeTersedia, totalDetik } from './sesi';
 
 const manual = (subtipe: Soal['subtipe'], n: number): Soal[] =>
   Array.from({ length: n }, (_, i) => ({
@@ -44,6 +44,33 @@ describe('drill rawan', () => {
     const s = buatSesi('rawan', [...manual('silogisme', 20), ...manual('penalaran-induktif', 20)], 5, 0, ['berhitung', 'silogisme']);
     expect(s.soal).toHaveLength(JUMLAH_SOAL);
     expect(new Set(s.soal.map((q) => q.subtipe))).toEqual(new Set(['berhitung', 'silogisme']));
+  });
+});
+
+describe('simulasi', () => {
+  const tkp = (n: number): Soal[] =>
+    manual('pelayanan-publik', n).map(({ kunci: _k, ...q }) => ({ ...q, skor: [1, 2, 3, 4, 5] }));
+  const bank = [...manual('nasionalisme', 40), ...manual('silogisme', 40), ...tkp(60)];
+
+  it('komposisi sebanding 30 : 35 : 45', () => {
+    expect(komposisi(110)).toEqual({ twk: 30, tiu: 35, tkp: 45 });
+    expect(komposisi(22)).toEqual({ twk: 6, tiu: 7, tkp: 9 });
+  });
+
+  it('110 soal berurutan TWK, TIU, TKP dengan batas 100 menit', () => {
+    const s = buatSesi('simulasi', bank, 9, 0);
+    expect(s.soal).toHaveLength(110);
+    expect(new Set(s.soal.map((q) => q.id)).size).toBe(110);
+    const modul = s.soal.map((q) => (q.subtipe === 'nasionalisme' ? 'twk' : q.subtipe === 'pelayanan-publik' ? 'tkp' : 'tiu'));
+    expect(modul.join()).toBe([...Array(30).fill('twk'), ...Array(35).fill('tiu'), ...Array(45).fill('tkp')].join());
+    expect(s.batasDetik).toBe(6000);
+  });
+
+  it('jumlah soal dan menit bisa diatur; latihan biasa tanpa batas waktu', () => {
+    const s = buatSesi('simulasi', bank, 9, 0, [], { soal: 22, menit: 20 });
+    expect([s.soal.length, s.batasDetik]).toEqual([22, 1200]);
+    expect(buatSesi('twk', bank, 1, 0).soal.every((q) => q.subtipe === 'nasionalisme')).toBe(true);
+    expect(buatSesi('twk', bank, 1, 0).batasDetik).toBeUndefined();
   });
 });
 

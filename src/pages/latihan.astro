@@ -11,10 +11,13 @@ const manual = await soalManual();
   <section id="sesi" hidden>
     <div class="bar">
       <span id="judul"></span>
-      <span id="timer" aria-label="Waktu berjalan">00:00</span>
+      <span id="timer" aria-label="Waktu berjalan" aria-live="off">00:00</span>
     </div>
 
-    <nav id="nomor" aria-label="Nomor soal"></nav>
+    <details id="daftar" open>
+      <summary id="ringkas-nomor">Daftar soal</summary>
+      <nav id="nomor" aria-label="Nomor soal"></nav>
+    </details>
 
     <p id="posisi" class="redup"></p>
     <p id="pertanyaan" class="pertanyaan"></p>
@@ -35,11 +38,12 @@ const manual = await soalManual();
 
 <script>
   import { urlLapor } from '../lib/config';
-  import { LABEL_SUBTIPE, SUBTIPE, type Soal } from '../lib/soal';
+  import { INFO_MODUL, LABEL_SUBTIPE, modulDari, type Soal, type Subtipe } from '../lib/soal';
   import { bacaRiwayat, KUNCI_HASIL, subtipeRawan, type HasilSesi } from '../lib/hasil';
   import {
     KUNCI_RIWAYAT,
     KUNCI_SESI,
+    SIMULASI,
     buatSesi,
     pilih,
     pindah,
@@ -55,10 +59,18 @@ const manual = await soalManual();
   const HURUF = ['A', 'B', 'C', 'D', 'E'];
 
   const manual: Soal[] = JSON.parse($('data-soal').textContent ?? '[]');
-  const param = new URLSearchParams(location.search).get('pilih');
+  const url = new URLSearchParams(location.search);
+  const param = url.get('pilih');
   const tersedia = subtipeTersedia(manual);
   const rawan = subtipeRawan(bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT))).filter((t) => tersedia.includes(t));
-  const sah: string[] = ['campuran', ...tersedia, ...(rawan.length ? ['rawan'] : [])];
+  const adaModul = (m: string) => tersedia.some((t) => modulDari(t) === m);
+  const sah: string[] = [
+    'campuran',
+    'simulasi',
+    ...tersedia,
+    ...(['twk', 'tkp'] as const).filter(adaModul),
+    ...(rawan.length ? ['rawan'] : []),
+  ];
   if (!param || !sah.includes(param)) {
     location.replace('/');
     throw new Error(`pilihan tidak sah: ${param}`);
@@ -69,7 +81,15 @@ const manual = await soalManual();
   let sesi: Sesi =
     tersimpan?.pilihan === pilihan
       ? tersimpan
-      : buatSesi(pilihan, manual, Math.floor(Math.random() * 2 ** 31), Date.now(), rawan);
+      : buatSesi(pilihan, manual, Math.floor(Math.random() * 2 ** 31), Date.now(), rawan, {
+          soal: batasi(url.get('soal'), 11, SIMULASI.soal, SIMULASI.soal),
+          menit: batasi(url.get('menit'), 5, 180, SIMULASI.menit),
+        });
+
+  function batasi(nilai: string | null, min: number, maks: number, bawaan: number) {
+    const n = Number(nilai);
+    return nilai && Number.isInteger(n) ? Math.min(maks, Math.max(min, n)) : bawaan;
+  }
 
   const simpan = () => localStorage.setItem(KUNCI_SESI, JSON.stringify(sesi));
 
@@ -81,11 +101,13 @@ const manual = await soalManual();
   function tampil() {
     const n = sesi.soal.length;
     const q = sesi.soal[sesi.aktif]!;
-    $('judul').textContent =
-      pilihan === 'campuran' ? 'Campuran' : pilihan === 'rawan' ? 'Drill rawan' : LABEL_SUBTIPE[pilihan as (typeof SUBTIPE)[number]];
-    $('posisi').textContent = `Soal ${sesi.aktif + 1} dari ${n} · ${LABEL_SUBTIPE[q.subtipe]}`;
+    const JUDUL: Record<string, string> = { campuran: 'Campuran TIU', rawan: 'Drill rawan', simulasi: 'Simulasi CAT', twk: 'Campuran TWK', tkp: 'Campuran TKP' };
+    $('judul').textContent = JUDUL[pilihan] ?? LABEL_SUBTIPE[pilihan as Subtipe];
+    $('posisi').textContent = `Soal ${sesi.aktif + 1} dari ${n} · ${INFO_MODUL[modulDari(q.subtipe)].label} · ${LABEL_SUBTIPE[q.subtipe]}`;
     $('pertanyaan').textContent = q.pertanyaan;
 
+    const terjawab = sesi.dipilih.filter((d) => d !== null).length;
+    $('ringkas-nomor').textContent = `Daftar soal · ${terjawab}/${n} terjawab`;
     const nomor = $('nomor');
     nomor.replaceChildren(
       ...sesi.soal.map((_, i) => {
@@ -132,7 +154,17 @@ const manual = await soalManual();
     tampil();
   }
 
-  const detak = () => ($('timer').textContent = mmss(totalDetik(sesi, Date.now())));
+  // Simulasi: hitung mundur; sesi selesai otomatis saat waktu habis.
+  // shortcut: waktu tidak berjalan selama halaman tertutup (sama seperti latihan biasa); cukup untuk latihan mandiri.
+  function detak() {
+    const jalan = totalDetik(sesi, Date.now());
+    if (sesi.batasDetik === undefined) return void ($('timer').textContent = mmss(jalan));
+    const sisa = sesi.batasDetik - jalan;
+    $('timer').setAttribute('aria-label', 'Sisa waktu');
+    $('timer').textContent = mmss(Math.max(0, sisa));
+    $('timer').classList.toggle('mepet', sisa <= 5 * 60);
+    if (sisa <= 0) akhiri();
+  }
 
   $('kosongkan').onclick = () => ubah(pilih(sesi, null));
   $('sebelumnya').onclick = () => ubah(pindah(sesi, sesi.aktif - 1, Date.now()));
@@ -140,6 +172,13 @@ const manual = await soalManual();
   $('selesai').onclick = () => {
     const kosong = sesi.dipilih.filter((d) => d === null).length;
     if (kosong > 0 && !confirm(`Masih ada ${kosong} soal kosong. Selesai sekarang?`)) return;
+    akhiri();
+  };
+
+  let berakhir = false;
+  function akhiri() {
+    if (berakhir) return;
+    berakhir = true;
     const hasil = selesai(sesi, Date.now(), new Date().toISOString());
     const riwayat = bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT));
     localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify([...riwayat, ...hasil]));
@@ -148,7 +187,7 @@ const manual = await soalManual();
     localStorage.removeItem(KUNCI_SESI);
     clearInterval(jam);
     location.href = '/hasil/';
-  };
+  }
 
   // Simpan waktu soal aktif saat halaman ditutup atau dimuat ulang.
   addEventListener('pagehide', () => {
@@ -157,10 +196,13 @@ const manual = await soalManual();
     simpan();
   });
 
+  // Sesi panjang (simulasi): daftar nomor dilipat agar soal langsung terlihat di layar kecil.
+  ($('daftar') as HTMLDetailsElement).open = sesi.soal.length <= 20;
+  let jam: ReturnType<typeof setInterval>;
   simpan();
   tampil();
   $('sesi').hidden = false;
-  const jam = setInterval(detak, 1000);
+  jam = setInterval(detak, 1000);
 </script>
 
 <style>
@@ -174,9 +216,20 @@ const manual = await soalManual();
     font-variant-numeric: tabular-nums;
     font-size: 1.25rem;
   }
+  #timer.mepet {
+    color: #b3261e;
+  }
+  #daftar summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--redup);
+    font-size: 0.875rem;
+  }
   #nomor {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
     gap: 0.375rem;
     margin: 0.75rem 0;
   }

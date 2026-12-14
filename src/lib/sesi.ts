@@ -1,4 +1,4 @@
-import { modulDari, poin, SUBTIPE, type Soal, type Subtipe } from './soal';
+import { INFO_MODUL, MODUL, modulDari, poin, SUBTIPE, type Modul, type Soal, type Subtipe } from './soal';
 import { buatSoal as buatBerhitung } from './generator/berhitung';
 import { buatSoal as buatDeret } from './generator/deret-angka';
 import { buatSoal as buatPerbandingan } from './generator/perbandingan-kuantitatif';
@@ -9,8 +9,14 @@ export const JUMLAH_SOAL = 10;
 export const KUNCI_SESI = 'tembusskd:sesi';
 export const KUNCI_RIWAYAT = 'tembusskd:riwayat';
 
-/** `rawan`: drill dari sub-tipe berstatus rawan di statistik. */
-export type Pilihan = Subtipe | 'campuran' | 'rawan';
+/**
+ * `campuran`: semua sub-tipe TIU; `twk`/`tkp`: semua sub-tipe modul itu;
+ * `rawan`: drill dari sub-tipe berstatus rawan di statistik; `simulasi`: TWK, TIU, TKP berurutan seperti CAT.
+ */
+export type Pilihan = Subtipe | Exclude<Modul, 'tiu'> | 'campuran' | 'rawan' | 'simulasi';
+
+/** Simulasi CAT penuh: 110 soal dalam 100 menit. */
+export const SIMULASI = { soal: 110, menit: 100 };
 
 /** Satu jawaban dalam riwayat (localStorage). */
 export interface Jawaban {
@@ -33,6 +39,8 @@ export interface Sesi {
   aktif: number;
   /** Waktu (ms) soal aktif mulai dilihat. */
   masukMs: number;
+  /** Batas waktu sesi (detik); sesi berhenti otomatis saat habis. */
+  batasDetik?: number;
 }
 
 const tanpaMeta =
@@ -53,25 +61,54 @@ export function subtipeTersedia(manual: Soal[]): Subtipe[] {
   return SUBTIPE.filter((t) => GENERATOR[t] || manual.some((s) => s.subtipe === t));
 }
 
-export function buatSesi(pilihan: Pilihan, manual: Soal[], seed: number, nowMs: number, rawan: Subtipe[] = []): Sesi {
-  const rng = buatRng(seed);
-  const cakupan: readonly Subtipe[] = pilihan === 'campuran' ? SUBTIPE.filter((t) => modulDari(t) === 'tiu') : pilihan === 'rawan' ? rawan : [pilihan];
+const subtipeModul = (m: Modul) => SUBTIPE.filter((t) => modulDari(t) === m);
+
+/** Jumlah soal per modul untuk simulasi `n` soal, sebanding dengan komposisi SKD (30 : 35 : 45). */
+export function komposisi(n: number): Record<Modul, number> {
+  const twk = Math.round((n * INFO_MODUL.twk.soal) / SIMULASI.soal);
+  const tiu = Math.round((n * INFO_MODUL.tiu.soal) / SIMULASI.soal);
+  return { twk, tiu, tkp: n - twk - tiu };
+}
+
+/** Ambil `jumlah` soal acak dari sub-tipe `cakupan`. Bila ada generator, separuhnya dari soal manual. */
+function ambil(rng: ReturnType<typeof buatRng>, cakupan: readonly Subtipe[], manual: Soal[], jumlah: number): Soal[] {
   const gens = cakupan.flatMap((t) => GENERATOR[t] ?? []);
   const pool = rng.acak(manual.filter((s) => cakupan.includes(s.subtipe)));
-  // Bila ada generator, separuh sesi campuran dari soal manual; sisanya dari generator.
-  const soal = pool.slice(0, gens.length ? Math.floor(JUMLAH_SOAL / 2) : JUMLAH_SOAL);
-  for (let i = 0; gens.length && soal.length < JUMLAH_SOAL; i++) {
+  const soal = pool.slice(0, gens.length ? Math.floor(jumlah / 2) : jumlah);
+  for (let i = 0; gens.length && soal.length < jumlah; i++) {
     const baru = gens[i % gens.length]!(rng.int(0, 2 ** 31 - 1));
     if (!soal.some((s) => s.id === baru.id)) soal.push(baru);
   }
-  const acak = rng.acak(soal);
+  return rng.acak(soal);
+}
+
+/** `simulasi`: `opsi.soal` soal dalam `opsi.menit` menit. */
+export function buatSesi(
+  pilihan: Pilihan,
+  manual: Soal[],
+  seed: number,
+  nowMs: number,
+  rawan: Subtipe[] = [],
+  opsi: { soal: number; menit: number } = SIMULASI,
+): Sesi {
+  const rng = buatRng(seed);
+  const soal =
+    pilihan === 'simulasi'
+      ? MODUL.flatMap((m) => ambil(rng, subtipeModul(m), manual, komposisi(opsi.soal)[m]))
+      : ambil(
+          rng,
+          pilihan === 'campuran' ? subtipeModul('tiu') : pilihan === 'twk' || pilihan === 'tkp' ? subtipeModul(pilihan) : pilihan === 'rawan' ? rawan : [pilihan],
+          manual,
+          JUMLAH_SOAL,
+        );
   return {
     pilihan,
-    soal: acak,
-    dipilih: acak.map(() => null),
-    detik: acak.map(() => 0),
+    soal,
+    dipilih: soal.map(() => null),
+    detik: soal.map(() => 0),
     aktif: 0,
     masukMs: nowMs,
+    ...(pilihan === 'simulasi' && { batasDetik: opsi.menit * 60 }),
   };
 }
 

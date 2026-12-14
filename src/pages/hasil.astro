@@ -118,7 +118,7 @@ import { TRAKTIR_URL } from '../lib/config';
       ),
     );
 
-    ($('lagi') as HTMLAnchorElement).href = `/latihan/?pilih=${encodeURIComponent(pilihan)}`;
+    ($('lagi') as HTMLAnchorElement).href = pilihan === 'simulasi' ? '/#simulasi' : `/latihan/?pilih=${encodeURIComponent(pilihan)}`;
 
     $('pembahasan').append(
       ...soal.map((q, i) => {

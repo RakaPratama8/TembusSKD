@@ -32,7 +32,9 @@ const poinDari = (x: Jawaban) => x.poin ?? (x.benar ? 5 : 0);
 const akurasiDari = (xs: Jawaban[]) => (xs.length ? xs.reduce((a, x) => a + poinDari(x), 0) / (5 * xs.length) : 0);
 
 export function ringkas(jawaban: Jawaban[]) {
-  const benar = jawaban.filter((x) => x.benar).length;
+  // TKP tidak punya benar/salah, hanya poin; hitungan benar/salah hanya untuk TWK dan TIU.
+  const berkunci = jawaban.filter((x) => modulDari(x.subtipe) !== 'tkp' && x.dipilih !== null);
+  const benar = berkunci.filter((x) => x.benar).length;
   const kosong = jawaban.filter((x) => x.dipilih === null).length;
   const perSubtipe: RincianSubtipe[] = SUBTIPE.flatMap((subtipe) => {
     const xs = jawaban.filter((x) => x.subtipe === subtipe);
@@ -51,7 +53,7 @@ export function ringkas(jawaban: Jawaban[]) {
   });
   return {
     benar,
-    salah: jawaban.length - benar - kosong,
+    salah: berkunci.length - benar,
     kosong,
     skor: jawaban.reduce((a, x) => a + poinDari(x), 0),
     akurasi: akurasiDari(jawaban),

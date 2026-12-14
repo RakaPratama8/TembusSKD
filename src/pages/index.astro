@@ -1,69 +1,525 @@
 ---
 import Base from '../layouts/Base.astro';
+import { TRAKTIR_URL } from '../lib/config';
 import { soalManual } from '../lib/manual';
-import { INFO_MODUL, LABEL_SUBTIPE, modulDari } from '../lib/soal';
+import { INFO_MODUL, LABEL_SUBTIPE, modulDari, type Modul } from '../lib/soal';
 import { JUMLAH_SOAL, SIMULASI, subtipeTersedia } from '../lib/sesi';
 
 const tersedia = subtipeTersedia(await soalManual());
 const tiu = tersedia.filter((t) => modulDari(t) === 'tiu');
-const modulLain = (['twk', 'tkp'] as const).filter((m) => tersedia.some((t) => modulDari(t) === m));
+const ada = (m: Modul) => tersedia.some((t) => modulDari(t) === m);
+const jumlahSub = (m: Modul) => tersedia.filter((t) => modulDari(t) === m).length;
+const centang = 'm5 12 5 5 9-10';
 ---
 
-<Base title="TembusSKD — Latihan SKD CPNS">
-  <h1>Latihan SKD</h1>
-  <p>Satu sesi latihan berisi {JUMLAH_SOAL} soal dengan timer, seperti tempo SKD (sekitar 1 menit per soal).</p>
+<Base title="TembusSKD — Latihan SKD CPNS gratis" penuh>
+  <section class="hero">
+    <div class="wadah hero-isi">
+      <div class="ajakan">
+        <span class="lencana">SKD CPNS 2026 · Gratis</span>
+        <h1>Latihan SKD yang tenang, gratis, dan tanpa daftar.</h1>
+        <p class="sub">Soal orisinal sesuai kisi-kisi, timer seperti CAT, dan pembahasan di setiap soal.</p>
+        <div class="tombol-hero">
+          <a class="tombol aksen besar" href="/latihan/?pilih=simulasi">Mulai simulasi {SIMULASI.soal} soal</a>
+          <a class="tombol garis-hero" href="#materi">Latihan per materi</a>
+        </div>
+        <p class="catatan">
+          {SIMULASI.menit} menit · TWK {INFO_MODUL.twk.soal} · TIU {INFO_MODUL.tiu.soal} · TKP {INFO_MODUL.tkp.soal} soal
+        </p>
+      </div>
+      <div class="ringkas-skd" aria-label="Susunan simulasi SKD">
+        <span class="judul-kecil">Simulasi SKD lengkap</span>
+        {
+          (['twk', 'tiu', 'tkp'] as const).map((m) => (
+            <div class="baris-skd">
+              <strong>{INFO_MODUL[m].label}</strong>
+              <span>{INFO_MODUL[m].soal} soal</span>
+              <span>ambang {INFO_MODUL[m].ambang}</span>
+            </div>
+          ))
+        }
+        <div class="total">
+          <span>Total</span><strong>{SIMULASI.soal} soal · {SIMULASI.menit} menit</strong>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>TIU</h2>
-  <ul class="pilihan">
-    <li><a class="tombol utama" href="/latihan/?pilih=campuran">Campuran TIU</a></li>
-    {tiu.map((t) => <li><a class="tombol" href={`/latihan/?pilih=${t}`}>{LABEL_SUBTIPE[t]}</a></li>)}
-  </ul>
+  <div class="keunggulan">
+    <ul class="wadah">
+      {
+        ['Gratis, tanpa iklan', 'Tanpa login', 'Progres tersimpan di perangkatmu', 'Soal orisinal'].map((t) => (
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={centang} />
+            </svg>
+            {t}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 
-  {
-    modulLain.length > 0 && (
-      <>
-        <h2>TWK dan TKP</h2>
-        <ul class="pilihan">
-          {modulLain.map((m) => (
-            <li>
-              <a class="tombol" href={`/latihan/?pilih=${m}`}>Campuran {INFO_MODUL[m].label}</a>
-            </li>
-          ))}
+  <!-- Pengguna kembali: diisi skrip dari localStorage. Tersembunyi bagi pengunjung baru (kelas .kembali di <html>). -->
+  <section id="kembali" class="wadah kembali-isi" aria-labelledby="judul-kembali">
+    <h1 id="judul-kembali">Selamat datang kembali</h1>
+    <div class="kolom">
+      <div class="tumpuk">
+        <section id="lanjut" class="lanjut" hidden>
+          <div class="atas"><span class="judul-kecil">Sesi belum selesai</span><span id="lanjut-sisa" class="angka"></span></div>
+          <h2 id="lanjut-judul"></h2>
+          <div class="jalur-hero" aria-hidden="true"><div id="lanjut-bar"></div></div>
+          <div class="baris-tombol">
+            <a id="lanjut-ke" class="tombol aksen" href="/">Lanjutkan</a>
+            <button id="lanjut-akhiri" type="button" class="garis-hero">Akhiri</button>
+          </div>
+        </section>
+        <section id="saran" class="kartu saran" hidden>
+          <span class="judul-kecil">Saran latihan hari ini</span>
+          <p id="saran-teks"></p>
+          <div class="baris-tombol">
+            <a id="saran-latih" class="tombol utama" href="/"></a>
+            <a id="saran-ulang" class="tombol garis-saran" href="/latihan/?pilih=ulang" hidden></a>
+          </div>
+        </section>
+      </div>
+      <section id="proyeksi" class="kartu proyeksi" hidden>
+        <div class="atas">
+          <h2>Proyeksi skormu</h2>
+          <span id="proyeksi-dari" class="redup kecil"></span>
+        </div>
+        <div id="proyeksi-isi" class="tumpuk-kecil"></div>
+        <p class="redup kecil">Garis tegak = ambang batas. Batang navy = sudah lolos. Perkiraan, bukan nilai resmi.</p>
+        <a href="/statistik/" class="kecil tebal">Lihat statistik lengkap</a>
+      </section>
+    </div>
+  </section>
+
+  <section id="materi" class="wadah materi" aria-labelledby="judul-materi">
+    <h2 id="judul-materi">Latihan per materi</h2>
+    <p class="redup">Satu sesi berisi {JUMLAH_SOAL} soal, sekitar 1 menit per soal.</p>
+    <div class="kisi">
+      {
+        ada('twk') && (
+          <article class="kartu modul">
+            <div class="kepala">
+              <h3>TWK</h3>
+              <span class="redup">Ambang {INFO_MODUL.twk.ambang}</span>
+            </div>
+            <p class="redup">Tes Wawasan Kebangsaan · {jumlahSub('twk')} sub-materi</p>
+            <a class="tombol utama" href="/latihan/?pilih=twk">Mulai TWK</a>
+          </article>
+        )
+      }
+      <article class="kartu modul">
+        <div class="kepala">
+          <h3>TIU</h3>
+          <span class="redup">Ambang {INFO_MODUL.tiu.ambang}</span>
+        </div>
+        <p class="redup">Tes Intelegensia Umum · {tiu.length} sub-materi</p>
+        <ul class="chip" aria-label="Sub-materi TIU">
+          {
+            tiu.map((t) => (
+              <li>
+                <a href={`/latihan/?pilih=${t}`}>{LABEL_SUBTIPE[t]}</a>
+              </li>
+            ))
+          }
         </ul>
-      </>
-    )
-  }
+        <a class="tombol utama" href="/latihan/?pilih=campuran">Mulai campuran TIU</a>
+      </article>
+      {
+        ada('tkp') && (
+          <article class="kartu modul">
+            <div class="kepala">
+              <h3>TKP</h3>
+              <span class="redup">Ambang {INFO_MODUL.tkp.ambang}</span>
+            </div>
+            <p class="redup">Tes Karakteristik Pribadi · {jumlahSub('tkp')} sub-materi · poin 1–5</p>
+            <a class="tombol utama" href="/latihan/?pilih=tkp">Mulai TKP</a>
+          </article>
+        )
+      }
+    </div>
 
-  <h2 id="simulasi">Simulasi CAT</h2>
-  <p>
-    Soal TWK, TIU, lalu TKP dengan hitung mundur. Sesi selesai otomatis saat waktu habis. Ujian asli: {SIMULASI.soal} soal dalam {
-      SIMULASI.menit
-    } menit.
-  </p>
-  <form class="simulasi" action="/latihan/">
-    <input type="hidden" name="pilih" value="simulasi" />
-    <label>Jumlah soal <input name="soal" type="number" min="11" max={SIMULASI.soal} value={SIMULASI.soal} required /></label>
-    <label>Menit <input name="menit" type="number" min="5" max="180" value={SIMULASI.menit} required /></label>
-    <button class="utama" type="submit">Mulai simulasi</button>
-  </form>
+    <article id="simulasi" class="kartu simulasi">
+      <div>
+        <h3>Simulasi SKD</h3>
+        <p class="redup">
+          TWK, TIU, lalu TKP dengan hitung mundur. Sesi selesai otomatis saat waktu habis. Ujian asli: {SIMULASI.soal} soal dalam {SIMULASI.menit} menit.
+        </p>
+      </div>
+      <a class="tombol utama" href="/latihan/?pilih=simulasi">Mulai simulasi {SIMULASI.soal} soal</a>
+      <details>
+        <summary>Atur jumlah soal dan waktu</summary>
+        <form action="/latihan/">
+          <input type="hidden" name="pilih" value="simulasi" />
+          <label>Jumlah soal <input name="soal" type="number" inputmode="numeric" min="11" max={SIMULASI.soal} value={SIMULASI.soal} required /></label>
+          <label>Menit <input name="menit" type="number" inputmode="numeric" min="5" max="180" value={SIMULASI.menit} required /></label>
+          <button type="submit">Mulai simulasi singkat</button>
+        </form>
+      </details>
+    </article>
+
+    {
+      TRAKTIR_URL && (
+        <aside class="traktir">
+          <p>Situs ini gratis. Kalau terbantu, kamu bisa traktir pembuatnya.</p>
+          <a class="tombol" href={TRAKTIR_URL} target="_blank" rel="noopener">
+            Traktir
+          </a>
+        </aside>
+      )
+    }
+  </section>
 </Base>
 
-<style>
-  h2 {
-    font-size: 1.125rem;
-    margin: 1.5rem 0 0.5rem;
+<script>
+  import { bacaRiwayat, ringkas, soalSalah, urutTerlemah } from '../lib/hasil';
+  import { INFO_MODUL, LABEL_SUBTIPE, modulDari } from '../lib/soal';
+  import { judulPilihan, KUNCI_RIWAYAT, KUNCI_SESI, pulihkan, totalDetik } from '../lib/sesi';
+  import { simpanHasil } from '../lib/simpan';
+  import { batangSkor, mmss } from '../lib/tampil';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const sesi = pulihkan(localStorage.getItem(KUNCI_SESI), Date.now());
+  const riwayat = bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT));
+  document.documentElement.classList.toggle('kembali', !!sesi || riwayat.length > 0);
+
+  if (sesi) {
+    const n = sesi.soal.length;
+    const terjawab = sesi.dipilih.filter((d) => d !== null).length;
+    $('lanjut-judul').textContent = `${judulPilihan(sesi.pilihan)} · soal ${sesi.aktif + 1} dari ${n}`;
+    $('lanjut-bar').style.width = `${(terjawab / n) * 100}%`;
+    if (sesi.batasDetik !== undefined) $('lanjut-sisa').textContent = `sisa ${mmss(Math.max(0, sesi.batasDetik - totalDetik(sesi, Date.now())))}`;
+    $<HTMLAnchorElement>('lanjut-ke').href = `/latihan/?pilih=${encodeURIComponent(sesi.pilihan)}`;
+    $('lanjut-akhiri').onclick = () => {
+      const kosong = n - terjawab;
+      if (!confirm(`Akhiri sesi sekarang?${kosong ? ` ${kosong} soal kosong dihitung 0 poin.` : ''}`)) return;
+      simpanHasil(sesi);
+      location.href = '/hasil/';
+    };
+    $('lanjut').hidden = false;
   }
-  .pilihan {
-    list-style: none;
-    padding: 0;
+
+  if (riwayat.length) {
+    const r = ringkas(riwayat);
+    $('proyeksi-dari').textContent = `dari ${riwayat.length} soal yang kamu kerjakan`;
+    $('proyeksi-isi').replaceChildren(...r.perModul.map((m) => batangSkor(m.modul, m.proyeksi)));
+    $('proyeksi').hidden = false;
+
+    const lemah = urutTerlemah(r.perSubtipe)[0];
+    const salah = soalSalah(riwayat);
+    if (lemah) {
+      const nama = LABEL_SUBTIPE[lemah.subtipe];
+      const modul = INFO_MODUL[modulDari(lemah.subtipe)].label;
+      const capaian =
+        modulDari(lemah.subtipe) === 'tkp' ? `rata-rata ${(lemah.akurasi * 5).toFixed(1).replace('.', ',')} poin per soal` : `${lemah.benar} dari ${lemah.jumlah} benar`;
+      const p = $('saran-teks');
+      const b = document.createElement('strong');
+      b.textContent = nama;
+      p.replaceChildren(b, ` masih paling lemah: ${capaian}. Latih 10 soal lagi untuk menaikkan ${modul}.`);
+      const latih = $<HTMLAnchorElement>('saran-latih');
+      latih.href = `/latihan/?pilih=${lemah.subtipe}`;
+      latih.textContent = `Latih ${nama}`;
+      $('saran').hidden = false;
+    }
+    if (salah.length) {
+      const ulang = $('saran-ulang');
+      ulang.textContent = `Ulangi ${salah.length} soal yang salah`;
+      ulang.hidden = false;
+      $('saran').hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .hero {
+    background: var(--hero);
+    color: #fff;
+  }
+  .hero-isi {
+    padding-block: 1.75rem 2rem;
     display: grid;
+    gap: 2rem;
+  }
+  .ajakan {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .lencana {
+    align-self: flex-start;
+    background: var(--amber);
+    color: var(--pada-amber);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 0;
+    color: var(--hero-teks);
+  }
+  .tombol-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-top: 0.25rem;
+  }
+  .besar {
+    min-height: 3.25rem;
+    font-size: 1rem;
+  }
+  .garis-hero {
+    background: none;
+    border: 1.5px solid var(--hero-garis);
+    color: #fff;
+  }
+  .garis-hero:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+  }
+  .catatan {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--hero-redup);
+  }
+  .ringkas-skd {
+    display: none;
+  }
+  .judul-kecil {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .keunggulan {
+    background: var(--kartu);
+    border-bottom: 1px solid var(--garis);
+  }
+  .keunggulan ul {
+    list-style: none;
+    margin: 0 auto;
+    padding-block: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .keunggulan li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .keunggulan svg {
+    color: var(--benar);
+    margin-top: 1px;
+  }
+
+  /* Pengunjung baru melihat hero; pengguna kembali melihat ringkasan pribadi. */
+  .kembali-isi {
+    display: none;
+  }
+  :global(.kembali) .hero,
+  :global(.kembali) .keunggulan {
+    display: none;
+  }
+  :global(.kembali) .kembali-isi {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+  .kembali-isi h1 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: var(--merek);
+  }
+  .kolom,
+  .tumpuk {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .tumpuk:not(:has(> :not([hidden]))) {
+    display: none;
+  }
+  .tumpuk-kecil {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .lanjut {
+    background: var(--hero);
+    color: #fff;
+    border-radius: var(--r-kartu);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .lanjut[hidden],
+  .kartu[hidden] {
+    display: none;
+  }
+  .lanjut h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+  .atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
     gap: 0.5rem;
   }
-  .pilihan .tombol {
-    width: 100%;
-    justify-content: flex-start;
+  .angka {
+    font-size: 0.8125rem;
+    color: var(--hero-teks);
+    font-variant-numeric: tabular-nums;
   }
+  .jalur-hero {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--hero-jalur);
+  }
+  .jalur-hero div {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--amber);
+  }
+  .baris-tombol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .baris-tombol > * {
+    flex: 1 1 auto;
+  }
+  .saran {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .saran .judul-kecil {
+    color: var(--ragu-teks);
+  }
+  .saran p {
+    margin: 0;
+  }
+  .garis-saran {
+    background: none;
+    border-color: var(--ragu-garis);
+    color: var(--ragu-kartu-teks);
+  }
+  .proyeksi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .proyeksi h2 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 800;
+  }
+  .proyeksi p {
+    margin: 0;
+  }
+  .tebal {
+    font-weight: 600;
+  }
+
+  .materi {
+    padding-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .materi > h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--merek);
+  }
+  .materi > p {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .kisi {
+    display: grid;
+    gap: 0.875rem;
+  }
+  .modul,
   .simulasi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .modul p,
+  .simulasi p {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .kepala {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .kepala span {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .modul h3,
+  .simulasi h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+  .chip {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    flex-grow: 1;
+    align-content: flex-start;
+  }
+  .chip a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--garis-kontrol);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--teks);
+    text-decoration: none;
+  }
+  .chip a:hover {
+    border-color: var(--utama);
+    color: var(--utama);
+  }
+  .simulasi summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--utama);
+  }
+  .simulasi form {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
@@ -77,10 +533,187 @@ const modulLain = (['twk', 'tkp'] as const).filter((m) => tersedia.some((t) => m
     min-height: 2.75rem;
     font: inherit;
     padding: 0 0.5rem;
-    border: 1px solid var(--redup);
-    border-radius: 0.5rem;
+    border: 1px solid var(--garis-kontrol);
+    border-radius: var(--r-tombol);
+    background: var(--kartu);
+    color: var(--teks);
   }
-  .simulasi button {
+  .simulasi form button {
     grid-column: 1 / -1;
+  }
+  .traktir {
+    margin-top: 0.5rem;
+    background: var(--ragu-kartu);
+    color: var(--ragu-kartu-teks);
+    border-radius: var(--r-kartu);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .traktir p {
+    margin: 0;
+  }
+  .traktir .tombol {
+    align-self: flex-start;
+    background: none;
+    border: 1.5px solid var(--ragu-garis);
+    color: var(--ragu-kartu-teks);
+    font-weight: 700;
+  }
+
+  @media (min-width: 40rem) {
+    .tombol-hero {
+      flex-direction: row;
+    }
+    .kisi {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .hero-isi {
+      padding-block: 4.5rem;
+      grid-template-columns: 7fr 5fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .ajakan {
+      gap: 1.25rem;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .sub {
+      font-size: 1.1875rem;
+      max-width: 35rem;
+    }
+    .besar {
+      min-height: 3.375rem;
+      padding-inline: 1.625rem;
+      font-size: 1.0625rem;
+    }
+    .catatan {
+      display: none;
+    }
+    .ringkas-skd {
+      display: flex;
+      flex-direction: column;
+      background: var(--navy-tua);
+      border-radius: 1.125rem;
+      padding: 1.75rem;
+      gap: 0.25rem;
+    }
+    .baris-skd {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--hero-jalur);
+      color: var(--hero-teks);
+    }
+    .baris-skd strong {
+      color: #fff;
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 0.75rem;
+      color: var(--hero-teks);
+    }
+    .total strong {
+      color: #fff;
+      font-size: 1.375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .keunggulan ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+      padding-block: 1.375rem;
+    }
+    .keunggulan li {
+      align-items: center;
+      font-size: 0.9375rem;
+    }
+    :global(.kembali) .kembali-isi {
+      padding-top: 2.5rem;
+      gap: 1.5rem;
+    }
+    .kembali-isi h1 {
+      font-size: 1.875rem;
+    }
+    .kolom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .tumpuk {
+      gap: 1.5rem;
+    }
+    .lanjut {
+      padding: 1.5rem;
+      border-radius: 1rem;
+    }
+    .lanjut h2 {
+      font-size: 1.375rem;
+    }
+    .materi {
+      padding-top: 4rem;
+      gap: 1.5rem;
+    }
+    :global(.kembali) .materi {
+      padding-top: 2.5rem;
+    }
+    .materi > h2 {
+      font-size: 1.875rem;
+    }
+    .materi > p {
+      margin-top: -1rem;
+      font-size: 1rem;
+    }
+    .kisi {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .modul {
+      gap: 0.75rem;
+    }
+    .modul h3 {
+      font-size: 1.375rem;
+    }
+    .modul p {
+      flex-grow: 1;
+      font-size: 0.9375rem;
+    }
+    .simulasi {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: 2rem;
+    }
+    .simulasi details {
+      grid-column: 1 / -1;
+    }
+    .simulasi form {
+      grid-template-columns: 1fr 1fr auto;
+      align-items: end;
+      max-width: 40rem;
+    }
+    .simulasi form button {
+      grid-column: auto;
+    }
+    .traktir {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 1.75rem;
+      border-radius: 1rem;
+    }
+    .traktir p {
+      font-size: 1.0625rem;
+    }
   }
 </style>

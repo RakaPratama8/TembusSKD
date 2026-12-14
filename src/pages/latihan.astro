@@ -1,85 +1,144 @@
 ---
+import Logo from '../components/Logo.astro';
 import Base from '../layouts/Base.astro';
 import { soalManual } from '../lib/manual';
 
 const manual = await soalManual();
+const ikonTema = {
+  bulan: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',
+  matahari: 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+};
 ---
 
-<Base title="Latihan — TembusSKD">
+<Base title="Latihan — TembusSKD" fokus>
   <script id="data-soal" type="application/json" set:html={JSON.stringify(manual)} />
 
-  <section id="sesi" hidden>
-    <div class="bar">
-      <span id="judul"></span>
-      <span id="timer" aria-label="Waktu berjalan" aria-live="off">00:00</span>
-    </div>
-
-    <details id="daftar" open>
-      <summary id="ringkas-nomor">Daftar soal</summary>
-      <nav id="nomor" aria-label="Nomor soal"></nav>
-      <ul class="legenda" aria-hidden="true">
-        <li><span class="contoh terjawab"></span>Terjawab</li>
-        <li><span class="contoh ragu"></span>Ragu-ragu</li>
-        <li><span class="contoh"></span>Belum</li>
-      </ul>
-    </details>
+  <div id="sesi" class="latihan" hidden>
+    <header class="kepala-latihan">
+      <div class="wadah baris-kepala">
+        <a href="/" class="ke-beranda" aria-label="Ke beranda (sesi tetap tersimpan)"><Logo ukuran={32} /></a>
+        <div class="judul">
+          <span id="judul" class="judul-sesi"></span>
+          <span id="posisi" class="posisi"></span>
+        </div>
+        <div class="kanan">
+          <button type="button" class="ganti-tema ikon" aria-label="Ganti tema">
+            <svg class="bulan" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ikonTema.bulan}></path></svg>
+            <svg class="matahari" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d={ikonTema.matahari}></path></svg>
+          </button>
+          <span id="timer" class="timer" aria-label="Waktu berjalan">00:00</span>
+          <button id="selesai" type="button" class="bahaya selesai-lebar">Selesai ujian</button>
+        </div>
+      </div>
+      <div class="progres" aria-hidden="true"><div id="progres"></div></div>
+    </header>
     <p id="umum" class="sr-only" aria-live="polite"></p>
 
-    <p id="posisi" class="redup"></p>
-    <p id="pertanyaan" class="pertanyaan"></p>
-    <div id="gambar"></div>
-    <div id="opsi" role="radiogroup" aria-labelledby="pertanyaan"></div>
+    <div class="wadah tata">
+      <aside class="panel" aria-label="Daftar soal">
+        <details id="daftar">
+          <summary>
+            <span id="ringkas-nomor">Daftar soal</span>
+            <svg class="panah" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <ul class="legenda" aria-hidden="true">
+            <li><span class="contoh terjawab"></span>Terjawab</li>
+            <li><span class="contoh ragu"></span>Ragu-ragu</li>
+            <li><span class="contoh"></span>Belum</li>
+          </ul>
+          <nav id="nomor" aria-label="Nomor soal"></nav>
+        </details>
+      </aside>
 
-    <button id="ragu" type="button" class="lebar" aria-pressed="false">Ragu-ragu</button>
-    <div class="baris-teks">
-      <button id="kosongkan" type="button" class="teks">Kosongkan jawaban</button>
-      <a id="lapor" class="teks" target="_blank" rel="noopener" hidden>Laporkan soal</a>
-    </div>
-    <div class="aksi">
-      <button id="sebelumnya" type="button">‹ Sebelumnya</button>
-      <button id="berikutnya" type="button">Berikutnya ›</button>
-    </div>
-    <button id="selesai" type="button" class="utama lebar">Selesai</button>
-  </section>
+      <section class="soal" aria-labelledby="pertanyaan">
+        <span id="subtipe" class="subtipe"></span>
+        <p id="pertanyaan" class="pertanyaan"></p>
+        <div id="gambar"></div>
+        <div id="opsi" class="opsi" role="radiogroup" aria-labelledby="pertanyaan"></div>
+        <button id="kosongkan" type="button" class="teks kosongkan">Kosongkan jawaban</button>
 
+        <div class="navigasi">
+          <button id="sebelumnya" type="button">‹ Sebelumnya</button>
+          <button id="ragu" type="button" class="ragu" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"></path></svg>
+            <span id="ragu-label">Tandai ragu-ragu</span>
+          </button>
+          <button id="berikutnya" type="button" class="utama">Berikutnya ›</button>
+        </div>
+
+        <div class="kaki-soal">
+          <span class="pintasan">Pintasan: tombol A–E memilih jawaban, ← → pindah soal</span>
+          <a id="lapor" target="_blank" rel="noopener" hidden>Laporkan soal</a>
+          <button id="selesai-hp" type="button" class="teks bahaya-teks">Selesai ujian</button>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="dialog-selesai" class="lembar" aria-labelledby="judul-selesai">
+      <div class="pegangan" aria-hidden="true"></div>
+      <h2 id="judul-selesai">Selesai ujian sekarang?</h2>
+      <p class="redup">Jawaban tidak bisa diubah setelah ini. Soal kosong dihitung 0 poin.</p>
+      <div class="statistik">
+        <div><strong id="s-terjawab"></strong><span>terjawab</span></div>
+        <div class="kosong"><strong id="s-kosong"></strong><span>kosong</span></div>
+        <div class="ragu-ragu"><strong id="s-ragu"></strong><span>ragu-ragu</span></div>
+      </div>
+      <p id="s-waktu" class="waktu-sisa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span></span>
+      </p>
+      <div class="aksi-dialog">
+        <button id="periksa" type="button" class="utama" autofocus>Periksa soal kosong</button>
+        <button id="akhiri" type="button" class="bahaya">Selesai dan lihat hasil</button>
+      </div>
+      <span class="petunjuk-esc">Tekan Esc untuk kembali ke soal</span>
+    </dialog>
+  </div>
 </Base>
 
 <script>
   import { urlLapor } from '../lib/config';
   import { figur, gambarPertanyaan } from '../lib/gambar';
-  import { INFO_MODUL, LABEL_SUBTIPE, modulDari, type Soal, type Subtipe } from '../lib/soal';
-  import { bacaRiwayat, KUNCI_HASIL, subtipeRawan, type HasilSesi } from '../lib/hasil';
+  import { INFO_MODUL, LABEL_SUBTIPE, modulDari, type Modul, type Soal } from '../lib/soal';
+  import { bacaRiwayat, soalSalah, subtipeRawan } from '../lib/hasil';
   import {
     KUNCI_RIWAYAT,
     KUNCI_SESI,
     SIMULASI,
     buatSesi,
+    buatSesiUlang,
+    judulPilihan,
     pilih,
     pindah,
     pulihkan,
-    selesai,
     subtipeTersedia,
     tandaiRagu,
     totalDetik,
     type Pilihan,
     type Sesi,
   } from '../lib/sesi';
+  import { simpanHasil } from '../lib/simpan';
+  import { el, mmss } from '../lib/tampil';
 
-  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const HURUF = ['A', 'B', 'C', 'D', 'E'];
+  const CENTANG = '<svg class="centang" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>';
 
   const manual: Soal[] = JSON.parse($('data-soal').textContent ?? '[]');
   const url = new URLSearchParams(location.search);
   const param = url.get('pilih');
   const tersedia = subtipeTersedia(manual);
-  const rawan = subtipeRawan(bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT))).filter((t) => tersedia.includes(t));
+  const riwayat = bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT));
+  const rawan = subtipeRawan(riwayat).filter((t) => tersedia.includes(t));
   const adaModul = (m: string) => tersedia.some((t) => modulDari(t) === m);
+  const tersimpan = pulihkan(localStorage.getItem(KUNCI_SESI), Date.now());
   const sah: string[] = [
     'campuran',
     'simulasi',
     ...tersedia,
     ...(['twk', 'tkp'] as const).filter(adaModul),
     ...(rawan.length ? ['rawan'] : []),
+    ...(soalSalah(riwayat).length || tersimpan?.pilihan === 'ulang' ? ['ulang'] : []),
   ];
   if (!param || !sah.includes(param)) {
     location.replace('/');
@@ -87,72 +146,96 @@ const manual = await soalManual();
   }
   const pilihan = param as Pilihan;
 
-  const tersimpan = pulihkan(localStorage.getItem(KUNCI_SESI), Date.now());
-  let sesi: Sesi =
-    tersimpan?.pilihan === pilihan
-      ? tersimpan
-      : buatSesi(pilihan, manual, Math.floor(Math.random() * 2 ** 31), Date.now(), rawan, {
-          soal: batasi(url.get('soal'), 11, SIMULASI.soal, SIMULASI.soal),
-          menit: batasi(url.get('menit'), 5, 180, SIMULASI.menit),
-        });
-
   function batasi(nilai: string | null, min: number, maks: number, bawaan: number) {
     const n = Number(nilai);
     return nilai && Number.isInteger(n) ? Math.min(maks, Math.max(min, n)) : bawaan;
   }
 
+  const baru = (): Sesi | null =>
+    pilihan === 'ulang'
+      ? buatSesiUlang(soalSalah(riwayat), manual, Date.now())
+      : buatSesi(pilihan, manual, Math.floor(Math.random() * 2 ** 31), Date.now(), rawan, {
+          soal: batasi(url.get('soal'), 11, SIMULASI.soal, SIMULASI.soal),
+          menit: batasi(url.get('menit'), 5, 180, SIMULASI.menit),
+        });
+  const awal = tersimpan?.pilihan === pilihan ? tersimpan : baru();
+  if (!awal) {
+    location.replace('/');
+    throw new Error('tidak ada soal untuk diulang');
+  }
+  let sesi: Sesi = awal;
+
   const simpan = () => localStorage.setItem(KUNCI_SESI, JSON.stringify(sesi));
 
-  const mmss = (detik: number) => {
-    const d = Math.floor(detik);
-    return `${String(Math.floor(d / 60)).padStart(2, '0')}:${String(d % 60).padStart(2, '0')}`;
-  };
+  /** Kelompok nomor per tes (simulasi): rentang berurutan dengan modul yang sama. */
+  const kelompok: { modul: Modul; dari: number; sampai: number }[] = [];
+  sesi.soal.forEach((q, i) => {
+    const m = modulDari(q.subtipe);
+    const akhir = kelompok.at(-1);
+    if (akhir?.modul === m) akhir.sampai = i;
+    else kelompok.push({ modul: m, dari: i, sampai: i });
+  });
+
+  function tombolNomor(i: number) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = String(i + 1);
+    const status = sesi.ragu[i] ? 'ragu' : sesi.dipilih[i] !== null ? 'terjawab' : '';
+    b.className = [i === sesi.aktif && 'aktif', status].filter(Boolean).join(' ');
+    b.setAttribute('aria-label', `Soal ${i + 1}${status === 'ragu' ? ', ragu-ragu' : status ? ', terjawab' : ''}`);
+    if (i === sesi.aktif) b.setAttribute('aria-current', 'true');
+    b.onclick = () => {
+      ubah(pindah(sesi, i, Date.now()));
+      if (!lebar.matches) ($('daftar') as HTMLDetailsElement).open = false;
+    };
+    return b;
+  }
 
   function tampil() {
     const n = sesi.soal.length;
     const q = sesi.soal[sesi.aktif]!;
-    const JUDUL: Record<string, string> = { campuran: 'Campuran TIU', rawan: 'Drill rawan', simulasi: 'Simulasi CAT', twk: 'Campuran TWK', tkp: 'Campuran TKP' };
-    $('judul').textContent = JUDUL[pilihan] ?? LABEL_SUBTIPE[pilihan as Subtipe];
-    $('posisi').textContent = `Soal ${sesi.aktif + 1} dari ${n} · ${INFO_MODUL[modulDari(q.subtipe)].label} · ${LABEL_SUBTIPE[q.subtipe]}`;
+    const modul = INFO_MODUL[modulDari(q.subtipe)].label;
+    $('judul').textContent = judulPilihan(pilihan);
+    $('posisi').textContent = `Soal ${sesi.aktif + 1} dari ${n} · ${modul}`;
+    $('subtipe').textContent = LABEL_SUBTIPE[q.subtipe];
     $('pertanyaan').textContent = q.pertanyaan;
     $('gambar').replaceChildren(...gambarPertanyaan(q));
 
     const terjawab = sesi.dipilih.filter((d) => d !== null).length;
-    $('ringkas-nomor').textContent = `Daftar soal · ${terjawab}/${n} terjawab`;
-    const nomor = $('nomor');
-    nomor.replaceChildren(
-      ...sesi.soal.map((_, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = String(i + 1);
-        const status = sesi.ragu[i] ? 'ragu' : sesi.dipilih[i] !== null ? 'terjawab' : '';
-        b.className = [i === sesi.aktif && 'aktif', status].filter(Boolean).join(' ');
-        b.setAttribute('aria-label', `Soal ${i + 1}${status === 'ragu' ? ', ragu-ragu' : status ? ', terjawab' : ''}`);
-        if (i === sesi.aktif) b.setAttribute('aria-current', 'true');
-        b.onclick = () => ubah(pindah(sesi, i, Date.now()));
-        return b;
-      }),
+    const ragu = sesi.ragu.filter(Boolean).length;
+    $('ringkas-nomor').textContent = `Daftar soal · ${terjawab}/${n} terjawab${ragu ? ` · ${ragu} ragu` : ''}`;
+    $('progres').style.width = `${(terjawab / n) * 100}%`;
+    $('nomor').replaceChildren(
+      ...(kelompok.length > 1
+        ? kelompok.map((k) =>
+            el(
+              'div',
+              'kelompok',
+              el('span', 'label-kelompok', `${INFO_MODUL[k.modul].label} · ${k.dari + 1}–${k.sampai + 1}`),
+              el('div', 'kisi-nomor', ...Array.from({ length: k.sampai - k.dari + 1 }, (_, j) => tombolNomor(k.dari + j))),
+            ),
+          )
+        : [el('div', 'kisi-nomor', ...sesi.soal.map((_, i) => tombolNomor(i)))]),
     );
 
-    const opsi = $('opsi');
-    opsi.replaceChildren(
+    $('opsi').replaceChildren(
       ...q.opsi.map((teks, i) => {
+        const dipilih = sesi.dipilih[sesi.aktif] === i;
         const b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('role', 'radio');
-        b.setAttribute('aria-checked', String(sesi.dipilih[sesi.aktif] === i));
-        const huruf = document.createElement('span');
-        huruf.className = 'huruf';
-        huruf.textContent = HURUF[i]!;
-        b.append(huruf, q.gambar ? figur(q.gambar.opsi[i]!) : document.createTextNode(teks));
+        b.setAttribute('aria-checked', String(dipilih));
+        b.append(el('span', 'huruf', HURUF[i]!), q.gambar ? figur(q.gambar.opsi[i]!) : el('span', 'teks-opsi', teks));
+        if (q.gambar) b.setAttribute('aria-label', `${HURUF[i]}. ${teks}`);
+        if (dipilih) b.insertAdjacentHTML('beforeend', CENTANG);
         b.onclick = () => ubah(pilih(sesi, i));
         return b;
       }),
     );
 
-    $<HTMLButtonElement>('kosongkan').disabled = sesi.dipilih[sesi.aktif] === null;
+    $<HTMLButtonElement>('kosongkan').hidden = sesi.dipilih[sesi.aktif] === null;
     $('ragu').setAttribute('aria-pressed', String(sesi.ragu[sesi.aktif]));
-    $('ragu').textContent = sesi.ragu[sesi.aktif] ? 'Batal ragu-ragu' : 'Ragu-ragu';
+    $('ragu-label').textContent = sesi.ragu[sesi.aktif] ? 'Batal ragu-ragu' : 'Tandai ragu-ragu';
     const lapor = urlLapor(q.id);
     const tautan = $<HTMLAnchorElement>('lapor');
     tautan.hidden = !lapor;
@@ -163,20 +246,23 @@ const manual = await soalManual();
   }
 
   function ubah(baru: Sesi) {
+    const pindahSoal = baru.aktif !== sesi.aktif;
     sesi = baru;
     simpan();
     tampil();
+    if (pindahSoal) $('pertanyaan').scrollIntoView({ block: 'nearest' });
   }
 
   // Simulasi: hitung mundur; sesi selesai otomatis saat waktu habis.
   // shortcut: waktu tidak berjalan selama halaman tertutup (sama seperti latihan biasa); cukup untuk latihan mandiri.
+  const sisaDetik = () => (sesi.batasDetik === undefined ? null : sesi.batasDetik - totalDetik(sesi, Date.now()));
   function detak() {
-    const jalan = totalDetik(sesi, Date.now());
-    if (sesi.batasDetik === undefined) return void ($('timer').textContent = mmss(jalan));
-    const sisa = sesi.batasDetik - jalan;
-    $('timer').setAttribute('aria-label', 'Sisa waktu');
-    $('timer').textContent = mmss(Math.max(0, sisa));
-    $('timer').classList.toggle('mepet', sisa <= 5 * 60);
+    const sisa = sisaDetik();
+    const timer = $('timer');
+    if (sisa === null) return void (timer.textContent = mmss(totalDetik(sesi, Date.now())));
+    timer.setAttribute('aria-label', 'Sisa waktu');
+    timer.textContent = mmss(Math.max(0, sisa));
+    timer.classList.toggle('mepet', sisa <= 5 * 60);
     // Timer tidak dibacakan tiap detik; pembaca layar cukup diberi tahu sekali di 5 dan 1 menit terakhir.
     const pesan = sisa <= 60 ? 'Sisa waktu 1 menit.' : sisa <= 5 * 60 ? 'Sisa waktu 5 menit.' : '';
     if (sisa > 0 && pesan && $('umum').textContent !== pesan) $('umum').textContent = pesan;
@@ -187,25 +273,49 @@ const manual = await soalManual();
   $('ragu').onclick = () => ubah(tandaiRagu(sesi));
   $('sebelumnya').onclick = () => ubah(pindah(sesi, sesi.aktif - 1, Date.now()));
   $('berikutnya').onclick = () => ubah(pindah(sesi, sesi.aktif + 1, Date.now()));
-  $('selesai').onclick = () => {
+
+  const dialog = $<HTMLDialogElement>('dialog-selesai');
+  function bukaDialog() {
     const kosong = sesi.dipilih.filter((d) => d === null).length;
     const ragu = sesi.ragu.filter(Boolean).length;
-    const catatan = [kosong && `${kosong} soal kosong`, ragu && `${ragu} soal ditandai ragu-ragu`].filter(Boolean).join(' dan ');
-    if (catatan && !confirm(`Masih ada ${catatan}. Selesai sekarang?`)) return;
-    akhiri();
+    $('s-terjawab').textContent = String(sesi.soal.length - kosong);
+    $('s-kosong').textContent = String(kosong);
+    $('s-ragu').textContent = String(ragu);
+    const sisa = sisaDetik();
+    $('s-waktu').hidden = sisa === null;
+    if (sisa !== null) $('s-waktu').querySelector('span')!.textContent = `Waktu masih tersisa ${Math.floor(sisa / 60)} menit ${Math.floor(sisa % 60)} detik.`;
+    const periksa = $('periksa');
+    periksa.textContent = kosong ? 'Periksa soal kosong' : ragu ? 'Periksa soal ragu-ragu' : 'Kembali ke soal';
+    dialog.showModal();
+  }
+  $('selesai').onclick = bukaDialog;
+  $('selesai-hp').onclick = bukaDialog;
+  $('periksa').onclick = () => {
+    dialog.close();
+    const i = sesi.dipilih.findIndex((d) => d === null);
+    const j = i >= 0 ? i : sesi.ragu.findIndex(Boolean);
+    if (j >= 0) ubah(pindah(sesi, j, Date.now()));
   };
+  $('akhiri').onclick = () => akhiri();
+  // Klik di luar lembar (pada tirai) menutup dialog.
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+
+  // Pintasan keyboard: A–E (atau 1–5) memilih jawaban, ← → pindah soal.
+  addEventListener('keydown', (e) => {
+    if (dialog.open || e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof Element && e.target.closest('input, textarea, select, a, summary'))) return;
+    const k = e.key.toLowerCase();
+    const opsi = 'abcde'.indexOf(k) >= 0 ? 'abcde'.indexOf(k) : '12345'.indexOf(k);
+    if (opsi >= 0 && k.length === 1) ubah(pilih(sesi, opsi));
+    else if (e.key === 'ArrowLeft' && sesi.aktif > 0) ubah(pindah(sesi, sesi.aktif - 1, Date.now()));
+    else if (e.key === 'ArrowRight' && sesi.aktif < sesi.soal.length - 1) ubah(pindah(sesi, sesi.aktif + 1, Date.now()));
+  });
 
   let berakhir = false;
   function akhiri() {
     if (berakhir) return;
     berakhir = true;
-    const hasil = selesai(sesi, Date.now(), new Date().toISOString());
-    const riwayat = bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT));
-    localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify([...riwayat, ...hasil]));
-    const data: HasilSesi = { pilihan, soal: sesi.soal, jawaban: hasil };
-    localStorage.setItem(KUNCI_HASIL, JSON.stringify(data));
-    localStorage.removeItem(KUNCI_SESI);
     clearInterval(jam);
+    simpanHasil(sesi);
     location.href = '/hasil/';
   }
 
@@ -216,8 +326,12 @@ const manual = await soalManual();
     simpan();
   });
 
-  // Sesi panjang (simulasi): daftar nomor dilipat agar soal langsung terlihat di layar kecil.
-  ($('daftar') as HTMLDetailsElement).open = sesi.soal.length <= 20;
+  // Desktop: daftar nomor selalu terbuka di panel samping. HP: dilipat untuk sesi panjang agar soal langsung terlihat.
+  const lebar = matchMedia('(min-width: 64rem)');
+  const atur = () => (($('daftar') as HTMLDetailsElement).open = lebar.matches || sesi.soal.length <= 20);
+  lebar.addEventListener('change', atur);
+  atur();
+
   let jam: ReturnType<typeof setInterval>;
   simpan();
   tampil();
@@ -226,55 +340,118 @@ const manual = await soalManual();
 </script>
 
 <style>
-  .bar {
+  .kepala-latihan {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--hero);
+    color: #fff;
+  }
+  .baris-kepala {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    padding-block: 0.375rem;
+  }
+  .ke-beranda {
+    display: none;
+  }
+  .judul {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    line-height: 1.3;
+  }
+  .judul-sesi {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--hero-redup);
+  }
+  .posisi {
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .kanan {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .kanan .ganti-tema {
+    color: var(--hero-teks);
+  }
+  .timer {
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: var(--navy-tua);
+    color: #fff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: background-color 300ms;
+  }
+  .timer.mepet {
+    background: #b3261e;
+    animation: denyut 2s ease-in-out infinite;
+  }
+  @keyframes denyut {
+    50% {
+      transform: scale(1.06);
+    }
+  }
+  .selesai-lebar {
+    display: none;
+  }
+  .progres {
+    height: 0.25rem;
+    background: var(--hero-jalur);
+  }
+  .progres div {
+    height: 100%;
+    background: var(--amber);
+    transition: width 200ms ease-out;
+  }
+
+  .tata {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding-block: 1rem 2rem;
+  }
+  .panel details {
+    background: var(--kartu);
+    border: 1px solid var(--garis-kontrol);
+    border-radius: var(--r-tombol);
+  }
+  .panel summary {
+    list-style: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-weight: 600;
-  }
-  #timer {
-    font-variant-numeric: tabular-nums;
-    font-size: 1.25rem;
-  }
-  #timer.mepet {
-    color: #b3261e;
-  }
-  #daftar summary {
     min-height: 2.75rem;
-    display: flex;
-    align-items: center;
+    padding: 0 0.875rem;
     cursor: pointer;
-    color: var(--redup);
     font-size: 0.875rem;
+    color: var(--redup);
   }
-  #nomor {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
-    gap: 0.375rem;
-    margin: 0.75rem 0;
+  .panel summary::-webkit-details-marker {
+    display: none;
   }
-  #nomor :global(button) {
-    padding: 0;
+  .panel details[open] .panah {
+    transform: rotate(180deg);
   }
-  /* Status grid dibedakan bentuk garis, bukan warna saja: terjawab garis tebal, ragu-ragu garis putus. */
-  #nomor :global(button.terjawab),
-  .contoh.terjawab {
-    background: var(--utama-muda);
-    border: 2px solid var(--utama);
-  }
-  #nomor :global(button.ragu),
-  .contoh.ragu {
-    background: #fff4d6;
-    border: 2px dashed #8a5a00;
+  .panel details[open] {
+    padding-bottom: 0.875rem;
   }
   .legenda {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1rem;
+    gap: 0.25rem 0.875rem;
     list-style: none;
-    padding: 0;
-    margin: 0 0 0.5rem;
-    font-size: 0.875rem;
+    padding: 0 0.875rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
     color: var(--redup);
   }
   .legenda li {
@@ -283,96 +460,417 @@ const manual = await soalManual();
     gap: 0.375rem;
   }
   .contoh {
-    width: 1rem;
-    height: 1rem;
+    width: 0.875rem;
+    height: 0.875rem;
     border-radius: 0.25rem;
     border: 1px solid var(--garis-kontrol);
-    background: #fff;
+    background: var(--kartu);
   }
-  #ragu {
-    margin-top: 0.75rem;
+  #nomor {
+    padding: 0 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
-  #ragu[aria-pressed='true'] {
-    background: #fff4d6;
-    border: 2px dashed #8a5a00;
+  #nomor :global(.kelompok) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  #nomor :global(.label-kelompok) {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--redup);
+    letter-spacing: 0.04em;
+  }
+  #nomor :global(.kisi-nomor) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    gap: 0.375rem;
+  }
+  #nomor :global(button) {
+    padding: 0;
+    font-size: 0.875rem;
+  }
+  /* Status nomor dibedakan bentuk garis, bukan warna saja: terjawab garis tebal, ragu-ragu garis putus. */
+  #nomor :global(button.terjawab),
+  .contoh.terjawab {
+    background: var(--utama-muda);
+    border: 2px solid var(--utama);
+  }
+  #nomor :global(button.ragu),
+  .contoh.ragu {
+    background: var(--ragu-latar);
+    border: 2px dashed var(--ragu-garis);
   }
   #nomor :global(button.aktif) {
-    outline: 2px solid var(--teks);
-    outline-offset: 1px;
-    font-weight: 700;
+    background: var(--utama);
+    border: 2px solid var(--utama);
+    color: var(--pada-utama);
+    font-weight: 800;
   }
-  .redup {
+
+  .soal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .subtipe {
+    font-size: 0.8125rem;
+    font-weight: 600;
     color: var(--redup);
-    font-size: 0.875rem;
-    margin: 0.25rem 0;
   }
   .pertanyaan {
-    font-size: 1.125rem;
+    margin: 0;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.45;
     white-space: pre-line;
     overflow-wrap: anywhere;
+    scroll-margin-top: 6rem;
   }
-  #opsi {
+  .opsi {
     display: grid;
     gap: 0.5rem;
   }
-  #opsi :global(button) {
+  .opsi :global(button) {
     justify-content: flex-start;
     text-align: left;
     gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
   }
-  #opsi :global(button[aria-checked='true']) {
+  .opsi :global(.teks-opsi) {
+    overflow-wrap: anywhere;
+  }
+  .opsi :global(button[aria-checked='true']) {
     background: var(--utama-muda);
     border: 2px solid var(--utama);
-    font-weight: 600;
+    font-weight: 700;
   }
-  /* Penanda bentuk selain warna: lingkaran huruf terisi. */
-  #opsi :global(button[aria-checked='true'] .huruf) {
-    background: var(--utama);
-    border-color: var(--utama);
-    color: #fff;
-  }
-  #opsi :global(.huruf) {
+  .opsi :global(.huruf) {
     flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.875rem;
+    height: 1.875rem;
     border-radius: 50%;
-    border: 1px solid currentColor;
+    border: 1.5px solid var(--redup);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 0.875rem;
+    font-weight: 700;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out;
   }
-  .baris-teks {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 0.5rem;
+  /* Penanda bentuk selain warna: lingkaran huruf terisi dan centang. */
+  .opsi :global(button[aria-checked='true'] .huruf) {
+    background: var(--utama);
+    border-color: var(--utama);
+    color: var(--pada-utama);
+  }
+  .opsi :global(.centang) {
+    margin-left: auto;
+    color: var(--utama);
   }
   .teks {
-    display: inline-flex;
-    align-items: center;
     min-height: 2.75rem;
     padding: 0 0.25rem;
     border: none;
     background: none;
     color: var(--utama);
     text-decoration: underline;
+    font-weight: 600;
   }
-  #lapor {
-    color: var(--redup);
+  .kosongkan {
+    align-self: flex-start;
     font-size: 0.875rem;
   }
-  .teks:disabled {
-    visibility: hidden;
-  }
-  .aksi {
+  .navigasi {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
-    margin: 1rem 0 0.5rem;
   }
-  .lebar {
+  .navigasi .ragu {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    border: 2px dashed var(--ragu-garis);
+    color: var(--ragu-teks);
+    font-weight: 700;
+  }
+  .navigasi .ragu[aria-pressed='true'] {
+    background: var(--ragu-latar);
+  }
+  .navigasi button {
+    min-height: 3rem;
+  }
+  .kaki-soal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--redup);
+  }
+  .kaki-soal a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--redup);
+  }
+  .pintasan {
+    display: none;
+  }
+  .bahaya-teks {
+    color: var(--salah);
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: auto;
+  }
+
+  /* Dialog selesai: lembar bawah di HP, kotak di tengah di desktop. */
+  .lembar {
     width: 100%;
+    max-width: 30rem;
+    margin: auto auto 0;
+    border: 0;
+    border-radius: var(--r-dialog) var(--r-dialog) 0 0;
+    padding: 0.75rem 1.25rem 1.5rem;
+    background: var(--kartu);
+    color: var(--teks);
+  }
+  .lembar[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: naik 200ms ease-out;
+  }
+  .lembar::backdrop {
+    background: var(--tirai);
+  }
+  @keyframes naik {
+    from {
+      transform: translateY(1.5rem);
+      opacity: 0;
+    }
+  }
+  .pegangan {
+    align-self: center;
+    width: 2.5rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: var(--garis-kartu);
+  }
+  .lembar h2 {
+    margin: 0 0 -0.625rem;
+    font-size: 1.3125rem;
+    font-weight: 800;
+    color: var(--merek);
+  }
+  .lembar p {
+    margin: 0;
+  }
+  .statistik {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .statistik div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.25rem;
+    border-radius: 0.75rem;
+    background: var(--latar);
+    font-size: 0.75rem;
+    color: var(--redup);
+  }
+  .statistik strong {
+    font-size: 1.375rem;
+    color: var(--merek);
+  }
+  .statistik .kosong {
+    background: var(--salah-muda);
+  }
+  .statistik .kosong strong {
+    color: var(--salah);
+  }
+  .statistik .ragu-ragu {
+    background: var(--ragu-latar);
+  }
+  .statistik .ragu-ragu strong {
+    color: var(--ragu-teks);
+  }
+  .waktu-sisa {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .waktu-sisa svg {
+    color: var(--utama);
+  }
+  .aksi-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .aksi-dialog button {
+    min-height: 3.125rem;
+  }
+  .petunjuk-esc {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .kepala-latihan {
+      background: var(--kartu);
+      color: var(--teks);
+      border-bottom: 1px solid var(--garis);
+    }
+    .baris-kepala {
+      min-height: 4.25rem;
+      gap: 1rem;
+    }
+    .ke-beranda {
+      display: flex;
+    }
+    .judul-sesi {
+      font-size: 0.8125rem;
+      color: var(--redup);
+    }
+    .posisi {
+      font-size: 1rem;
+    }
+    .kanan {
+      gap: 1rem;
+    }
+    .kanan .ganti-tema {
+      color: var(--teks);
+    }
+    .timer {
+      font-size: 1.5rem;
+      padding: 0.25rem 1rem;
+      border-radius: var(--r-tombol);
+      background: var(--navy);
+    }
+    .selesai-lebar {
+      display: inline-flex;
+    }
+    .progres {
+      background: var(--garis);
+    }
+    .tata {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 21.25rem;
+      gap: 2rem;
+      align-items: start;
+      padding-block: 2rem;
+    }
+    .panel {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 6.5rem;
+    }
+    .panel details {
+      border: 1px solid var(--garis-kartu);
+      border-radius: 1.125rem;
+      padding: 1.375rem 1.375rem 1.375rem;
+    }
+    .panel summary {
+      pointer-events: none;
+      padding: 0 0 0.75rem;
+      min-height: 0;
+      font-size: 1.0625rem;
+      font-weight: 800;
+      color: var(--teks);
+    }
+    .panel .panah {
+      display: none;
+    }
+    .legenda,
+    #nomor {
+      padding: 0;
+    }
+    #nomor :global(.kisi-nomor) {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.3125rem;
+    }
+    #nomor :global(button) {
+      min-height: 2.25rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+    }
+    .soal {
+      grid-column: 1;
+      grid-row: 1;
+      background: var(--kartu);
+      border: 1px solid var(--garis-kartu);
+      border-radius: 1.125rem;
+      padding: 2.25rem 2.5rem;
+      gap: 1.25rem;
+    }
+    .subtipe {
+      display: none;
+    }
+    .pertanyaan {
+      font-size: 1.375rem;
+    }
+    .opsi {
+      gap: 0.625rem;
+    }
+    .opsi :global(button) {
+      min-height: 3.5rem;
+      padding-inline: 1.125rem;
+      font-size: 1.0625rem;
+      gap: 0.875rem;
+    }
+    .navigasi {
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.75rem;
+    }
+    .navigasi .ragu {
+      grid-column: 2;
+      padding-inline: 1.375rem;
+    }
+    .navigasi button {
+      min-height: 3.125rem;
+    }
+    .kaki-soal {
+      border-top: 1px solid var(--garis);
+      padding-top: 1rem;
+    }
+    .pintasan {
+      display: inline;
+    }
+    #selesai-hp {
+      display: none;
+    }
+    .lembar {
+      max-width: 30rem;
+      margin: auto;
+      border-radius: var(--r-dialog);
+      padding: 1.75rem;
+      box-shadow: 0 1.25rem 3rem rgb(14 39 71 / 0.3);
+    }
+    .pegangan {
+      display: none;
+    }
+    .aksi-dialog {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    #akhiri {
+      grid-row: 1;
+    }
+    .petunjuk-esc {
+      display: block;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--redup);
+    }
   }
 </style>

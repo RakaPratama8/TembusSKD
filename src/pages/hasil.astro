@@ -3,78 +3,112 @@ import Base from '../layouts/Base.astro';
 import { TRAKTIR_URL } from '../lib/config';
 ---
 
-<Base title="Hasil latihan — TembusSKD">
-  <section id="kosong" hidden>
+<Base title="Hasil latihan — TembusSKD" penuh>
+  <section id="kosong" class="wadah kosong" hidden>
     <h1>Belum ada hasil</h1>
-    <p>Selesaikan satu sesi latihan untuk melihat hasil dan pembahasannya.</p>
+    <p class="redup">Selesaikan satu sesi latihan untuk melihat hasil dan pembahasannya.</p>
     <a class="tombol utama" href="/">Mulai latihan</a>
   </section>
 
-  <section id="hasil" hidden>
-    <h1>Hasil latihan</h1>
-    <p id="skor" class="skor"></p>
+  <div id="hasil" hidden>
+    <section class="hero">
+      <div class="wadah hero-isi">
+        <div class="skor-besar">
+          <span id="label-hasil" class="label-hasil"></span>
+          <div class="angka-skor"><span id="skor" class="skor"></span><span id="maks" class="maks"></span></div>
+        </div>
+        <div class="hero-kanan">
+          <p id="kalimat" class="kalimat"></p>
+          <div class="tombol-hero">
+            <button id="buka-bagikan" type="button" class="aksen">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"></path></svg>
+              Bagikan hasil
+            </button>
+            <a id="lagi" class="tombol garis-hero" href="/">Latihan lagi</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div id="status" class="status"></div>
+    <div class="wadah tata">
+      <section class="kartu skor-tes" aria-labelledby="judul-skor-tes">
+        <h2 id="judul-skor-tes">Skor per tes</h2>
+        <div id="batang" class="tumpuk"></div>
+        <p id="catatan-proyeksi" class="redup kecil"></p>
+        <dl class="angka">
+          <div><dt>Akurasi</dt><dd id="akurasi"></dd></div>
+          <div><dt>Rata-rata per soal</dt><dd id="rata"></dd></div>
+          <div><dt>Benar · salah · kosong</dt><dd id="bsk"></dd></div>
+        </dl>
+        <a id="lihat-bahas" href="#pembahasan" class="tombol">Lihat pembahasan</a>
+      </section>
 
-    <dl class="angka">
-      <div><dt>Akurasi</dt><dd id="akurasi"></dd></div>
-      <div><dt>Rata-rata per soal</dt><dd id="rata"></dd></div>
-      <div><dt>Total waktu</dt><dd id="total"></dd></div>
-    </dl>
-
-    <h2>Per sub-tipe</h2>
-    <div class="tabel">
-      <table>
-        <thead>
-          <tr><th>Sub-tipe</th><th>Benar</th><th>Akurasi</th><th>Rata-rata</th></tr>
-        </thead>
-        <tbody id="subtipe"></tbody>
-      </table>
+      <div class="samping">
+        <section id="langkah" class="kartu saran" hidden>
+          <span class="judul-kecil">Langkah berikutnya</span>
+          <p id="langkah-teks"></p>
+          <a id="langkah-latih" class="tombol utama" href="/"></a>
+        </section>
+        <section class="kartu" aria-labelledby="judul-sub">
+          <h2 id="judul-sub">Per sub-materi</h2>
+          <ul id="subtipe" class="sub-daftar"></ul>
+          <a href="/statistik/" class="kecil tebal">Lihat statistik semua latihan</a>
+        </section>
+      </div>
     </div>
 
-    <div class="aksi">
-      <a id="lagi" class="tombol utama" href="/">Latihan lagi</a>
-      <a class="tombol" href="/">Beranda</a>
+    <div class="wadah">
+      {
+        TRAKTIR_URL && (
+          <aside class="traktir">
+            <p>Situs ini gratis. Kalau terbantu, kamu bisa traktir pembuatnya.</p>
+            <a class="tombol" href={TRAKTIR_URL} target="_blank" rel="noopener">
+              Traktir
+            </a>
+          </aside>
+        )
+      }
+
+      <h2 class="judul-bahas">Pembahasan</h2>
+      <ol id="pembahasan" class="pembahasan"></ol>
     </div>
+  </div>
 
-    {
-      TRAKTIR_URL && (
-        <aside class="traktir">
-          <p>Situs ini gratis. Kalau terbantu, kamu bisa traktir pembuatnya.</p>
-          <a class="tombol" href={TRAKTIR_URL} target="_blank" rel="noopener">
-            Traktir
-          </a>
-        </aside>
-      )
-    }
-
-    <h2>Pembahasan</h2>
-    <ol id="pembahasan" class="pembahasan"></ol>
-  </section>
+  <dialog id="dialog-bagikan" class="lembar" aria-labelledby="judul-bagikan">
+    <div class="pegangan" aria-hidden="true"></div>
+    <img id="pratinjau" class="pratinjau" alt="" width="1080" height="1080" />
+    <div class="kendali">
+      <h2 id="judul-bagikan">Bagikan hasil</h2>
+      <p class="redup kecil">Gambar ini ikut terkirim bersama tautan TembusSKD.</p>
+      <label class="centang"><input id="sembunyi" type="checkbox" /> Sembunyikan angka skor, tampilkan status lolos saja</label>
+      <button id="bagikan" type="button" class="utama besar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"></path></svg>
+        <span id="bagikan-label">Bagikan ke WhatsApp</span>
+      </button>
+      <div class="dua">
+        <a id="unduh" class="tombol" download="hasil-tembusskd.png" href="#">Unduh gambar</a>
+        <button id="salin" type="button">Salin tautan</button>
+      </div>
+      <p id="pesan-bagikan" class="kecil" role="status"></p>
+      <form method="dialog"><button class="teks-tutup">Tutup</button></form>
+    </div>
+  </dialog>
 </Base>
 
 <script>
   import { urlLapor } from '../lib/config';
-  import { INFO_MODUL, LABEL_SUBTIPE, poin } from '../lib/soal';
   import { figur, gambarPertanyaan } from '../lib/gambar';
-  import { KUNCI_HASIL, ringkas, type HasilSesi } from '../lib/hasil';
+  import { KUNCI_HASIL, ringkas, urutTerlemah, type HasilSesi } from '../lib/hasil';
+  import { gambarKartu, type IsiKartu } from '../lib/kartu';
+  import { judulPilihan, type Pilihan } from '../lib/sesi';
+  import { INFO_MODUL, LABEL_SUBTIPE, modulDari, poin } from '../lib/soal';
+  import { batangSkor, el } from '../lib/tampil';
 
-  const $ = (id: string) => document.getElementById(id)!;
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const HURUF = ['A', 'B', 'C', 'D', 'E'];
-
-  function el<K extends keyof HTMLElementTagNameMap>(tag: K, kelas = '', ...isi: (Node | string)[]) {
-    const e = document.createElement(tag);
-    if (kelas) e.className = kelas;
-    e.append(...isi);
-    return e;
-  }
-
   const persen = (x: number) => `${Math.round(x * 100)}%`;
   const detik = (x: number) => `${Math.round(x)} dtk`;
-  const mmss = (x: number) => {
-    const d = Math.round(x);
-    return `${Math.floor(d / 60)} mnt ${d % 60} dtk`;
-  };
+  const daftarKata = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} dan ${xs.at(-1)}`);
 
   let data: HasilSesi | null = null;
   try {
@@ -86,40 +120,77 @@ import { TRAKTIR_URL } from '../lib/config';
   } else {
     const { soal, jawaban, pilihan } = data;
     const r = ringkas(jawaban);
+    const n = soal.length;
+    const menit = Math.round(jawaban.reduce((a, j) => a + j.detik, 0) / 60);
+    const simulasi = pilihan === 'simulasi';
 
-    $('skor').textContent = `Skor ${r.skor} · benar ${r.benar}, salah ${r.salah}, kosong ${r.kosong}`;
-    $('status').className = `status ${r.perModul.every((m) => m.lulus) ? 'aman' : 'rawan'}`;
-    $('status').append(
+    $('label-hasil').textContent = `Hasil ${judulPilihan(pilihan as Pilihan)} · ${n} soal · ${menit} menit`;
+    $('skor').textContent = String(r.skor);
+    $('maks').textContent = `/ ${n * 5}`;
+    const belum = r.perModul.filter((m) => !m.lulus).map((m) => INFO_MODUL[m.modul].label);
+    $('kalimat').textContent = !belum.length
+      ? r.perModul.length === 3
+        ? 'Lolos ketiga ambang batas. Pertahankan dengan simulasi rutin.'
+        : 'Proyeksi skormu sudah di atas ambang batas. Pertahankan!'
+      : `Belum lolos: ${daftarKata(belum)} masih di bawah ambang batas.${r.perModul.length === 3 ? ' Lolos SKD butuh ketiganya.' : ''}`;
+
+    $('batang').replaceChildren(
       ...r.perModul.map((m) => {
-        const { label, soal: n, ambang } = INFO_MODUL[m.modul];
-        const perlu = m.modul === 'tkp' ? `rata-rata ${(ambang / n).toFixed(1).replace('.', ',')} poin per soal` : `${Math.ceil(ambang / 5)} dari ${n} soal benar`;
-        return el(
-          'p',
-          '',
-          el('strong', '', `Proyeksi ${label}: ${m.proyeksi}`),
-          m.lulus ? ` — memenuhi ambang batas ${ambang}.` : ` — di bawah ambang batas ${ambang}. Perlu ${perlu}.`,
-        );
+        const b = batangSkor(m.modul, m.proyeksi, true);
+        const { ambang, soal: jml } = INFO_MODUL[m.modul];
+        const catatan =
+          m.modul === 'tkp'
+            ? `Ambang ${ambang} · rata-rata ${(ambang / jml).toFixed(1).replace('.', ',')} poin per soal`
+            : m.lulus
+              ? `Ambang ${ambang} · lebih ${m.proyeksi - ambang}`
+              : `Ambang ${ambang} · setara ${Math.ceil((ambang - m.proyeksi) / 5)} soal benar lagi`;
+        b.append(el('span', 'redup kecil', catatan));
+        return b;
       }),
-      el('small', '', 'Perkiraan dari capaian sesi ini dikali jumlah soal tiap modul di SKD. Bukan nilai resmi.'),
     );
+    $('catatan-proyeksi').textContent = simulasi
+      ? 'Skor per tes dihitung ke jumlah soal SKD asli (TWK 30, TIU 35, TKP 45). Bukan nilai resmi.'
+      : 'Proyeksi: capaian sesi ini dikali jumlah soal tiap tes di SKD. Bukan nilai resmi.';
     $('akurasi').textContent = persen(r.akurasi);
     $('rata').textContent = detik(r.rataDetik);
-    $('total').textContent = mmss(jawaban.reduce((a, j) => a + j.detik, 0));
+    $('bsk').textContent = `${r.benar} · ${r.salah} · ${r.kosong}`;
+    $('lihat-bahas').textContent = `Lihat pembahasan ${n} soal`;
 
-    $('subtipe').append(
-      ...r.perSubtipe.map((s) =>
-        el(
-          'tr',
+    const urut = urutTerlemah(r.perSubtipe);
+    const lemah = urut[0];
+    if (lemah && lemah.akurasi < 1) {
+      const nama = LABEL_SUBTIPE[lemah.subtipe];
+      const tkp = modulDari(lemah.subtipe) === 'tkp';
+      const b = el('strong', '', nama);
+      $('langkah-teks').replaceChildren(
+        'Materi terlemahmu ',
+        b,
+        tkp ? ` (rata-rata ${(lemah.akurasi * 5).toFixed(1).replace('.', ',')} poin).` : ` (${lemah.benar} dari ${lemah.jumlah} benar).`,
+        ` Menaikkannya paling cepat menutup kekurangan ${INFO_MODUL[modulDari(lemah.subtipe)].label}.`,
+      );
+      const a = $<HTMLAnchorElement>('langkah-latih');
+      a.href = `/latihan/?pilih=${lemah.subtipe}`;
+      a.textContent = `Latih ${nama}`;
+      $('langkah').hidden = false;
+    }
+    $('subtipe').replaceChildren(
+      ...urut.map((s) => {
+        const isi = el('div', 'mini-isi');
+        isi.style.width = persen(s.akurasi);
+        if (s.akurasi >= 0.6) isi.classList.add('baik');
+        return el(
+          'li',
           '',
-          el('td', '', LABEL_SUBTIPE[s.subtipe]),
-          el('td', '', `${s.benar}/${s.jumlah}`),
-          el('td', '', persen(s.akurasi)),
-          el('td', '', detik(s.rataDetik)),
-        ),
-      ),
+          el('span', '', LABEL_SUBTIPE[s.subtipe]),
+          el('strong', '', persen(s.akurasi)),
+          el('span', 'redup kecil', `${s.benar}/${s.jumlah} · ${detik(s.rataDetik)}/soal`),
+          el('div', 'mini', isi),
+        );
+      }),
     );
 
-    ($('lagi') as HTMLAnchorElement).href = pilihan === 'simulasi' ? '/#simulasi' : `/latihan/?pilih=${encodeURIComponent(pilihan)}`;
+    ($('lagi') as HTMLAnchorElement).href = simulasi ? '/#simulasi' : pilihan === 'ulang' ? '/' : `/latihan/?pilih=${encodeURIComponent(pilihan)}`;
+    if (simulasi) $('lagi').textContent = 'Simulasi lagi';
 
     $('pembahasan').append(
       ...soal.map((q, i) => {
@@ -131,9 +202,7 @@ import { TRAKTIR_URL } from '../lib/config';
           ...q.opsi.map((teks, k) => {
             // TKP tidak punya kunci tunggal: tiap opsi diberi poin, poin 5 ditandai seperti kunci.
             const terbaik = q.skor ? q.skor[k] === 5 : k === q.kunci;
-            const tanda = q.skor
-              ? ` ${q.skor[k]} poin${k === j.dipilih ? ' · jawabanmu' : ''}`
-              : terbaik ? ' ✓ kunci' : k === j.dipilih ? ' ✗ jawabanmu' : '';
+            const tanda = q.skor ? ` ${q.skor[k]} poin${k === j.dipilih ? ' · jawabanmu' : ''}` : terbaik ? ' ✓ kunci' : k === j.dipilih ? ' ✗ jawabanmu' : '';
             const li = el('li', terbaik ? 'kunci' : k === j.dipilih ? 'salah' : '', `${HURUF[k]}. `, ...(q.gambar ? [figur(q.gambar.opsi[k]!), el('span', 'alt', teks)] : [teks]));
             if (tanda) li.append(el('span', 'tanda', tanda));
             return li;
@@ -160,46 +229,165 @@ import { TRAKTIR_URL } from '../lib/config';
     );
 
     $('hasil').hidden = false;
+
+    // Bagikan: kartu gambar 1080×1080 untuk status WhatsApp/Instagram.
+    const isiKartu = (sembunyi: boolean): IsiKartu => ({
+      judul: simulasi ? 'Skor simulasi SKD-ku' : `Skor latihan ${judulPilihan(pilihan as Pilihan)}`,
+      skor: r.skor,
+      maks: n * 5,
+      sembunyi,
+      tes: r.perModul.map((m) => ({ modul: m.modul, nilai: m.proyeksi })),
+      situs: location.host,
+    });
+    const dialog = $<HTMLDialogElement>('dialog-bagikan');
+    let berkas: Blob | null = null;
+    async function perbarui() {
+      const isi = isiKartu($<HTMLInputElement>('sembunyi').checked);
+      berkas = await gambarKartu(isi);
+      const src = URL.createObjectURL(berkas);
+      const img = $<HTMLImageElement>('pratinjau');
+      URL.revokeObjectURL(img.src);
+      img.src = src;
+      img.alt = isi.sembunyi
+        ? `Kartu hasil: ${isi.tes.map((t) => `${INFO_MODUL[t.modul].label} ${t.nilai >= INFO_MODUL[t.modul].ambang ? 'lolos' : 'belum lolos'}`).join(', ')}`
+        : `Kartu hasil: skor ${isi.skor} dari ${isi.maks}; ${isi.tes.map((t) => `${INFO_MODUL[t.modul].label} ${t.nilai}`).join(', ')}`;
+      $<HTMLAnchorElement>('unduh').href = src;
+    }
+    const bisaBerkas = () => !!berkas && !!navigator.canShare?.({ files: [new File([berkas], 'hasil-tembusskd.png', { type: 'image/png' })] });
+    const teksAjak = () => `Latihan SKD CPNS gratis tanpa daftar di TembusSKD: ${location.origin}`;
+
+    $('buka-bagikan').onclick = async () => {
+      $('pesan-bagikan').textContent = '';
+      dialog.showModal();
+      await perbarui();
+      $('bagikan-label').textContent = bisaBerkas() ? 'Bagikan gambar' : 'Bagikan ke WhatsApp';
+    };
+    $('sembunyi').onchange = perbarui;
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+    $('bagikan').onclick = async () => {
+      if (berkas && bisaBerkas()) {
+        try {
+          await navigator.share({ files: [new File([berkas], 'hasil-tembusskd.png', { type: 'image/png' })], text: teksAjak() });
+        } catch {} // dibatalkan pengguna
+      } else {
+        open(`https://wa.me/?text=${encodeURIComponent(teksAjak())}`, '_blank', 'noopener');
+      }
+    };
+    $('salin').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.origin);
+        $('pesan-bagikan').textContent = 'Tautan disalin.';
+      } catch {
+        $('pesan-bagikan').textContent = `Salin manual: ${location.origin}`;
+      }
+    };
   }
 </script>
 
 <style>
-  .skor {
-    font-size: 1.25rem;
+  .kosong {
+    padding-block: 2rem;
+  }
+  .hero {
+    background: var(--hero);
+    color: #fff;
+  }
+  .hero-isi {
+    padding-block: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .label-hasil {
+    font-size: 0.8125rem;
     font-weight: 600;
+    color: var(--hero-redup);
   }
-  .status {
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    border: 1px solid;
+  .angka-skor {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
   }
-  .status :global(p) {
+  .skor {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .maks {
+    font-size: 1.125rem;
+    color: var(--hero-redup);
+  }
+  .kalimat {
+    margin: 0;
+    color: var(--hero-teks);
+  }
+  .hero-kanan {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .tombol-hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tombol-hero > * {
+    flex: 1 1 auto;
+  }
+  .garis-hero {
+    background: none;
+    border: 1.5px solid var(--hero-garis);
+    color: #fff;
+  }
+  .garis-hero:hover {
+    color: #fff;
+  }
+  .tata {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+  .samping {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .kartu h2 {
+    margin: 0 0 0.875rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+  }
+  .skor-tes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .skor-tes h2 {
     margin: 0;
   }
-  .status :global(small) {
-    display: block;
-    margin-top: 0.25rem;
-    color: var(--redup);
+  .tumpuk {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
   }
-  .status.aman {
-    background: #e8f5ec;
-    border-color: #2e7d4f;
+  .tebal {
+    font-weight: 600;
   }
-  .status.rawan {
-    background: #fdecea;
-    border-color: #b3261e;
+  .skor-tes p {
+    margin: 0;
   }
   .angka {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
-    margin: 1rem 0;
+    margin: 0;
   }
   .angka div {
-    background: #fff;
-    border: 1px solid var(--garis);
-    border-radius: 0.5rem;
-    padding: 0.5rem;
+    background: var(--latar);
+    border-radius: 0.625rem;
+    padding: 0.5rem 0.625rem;
   }
   .angka dt {
     font-size: 0.75rem;
@@ -207,48 +395,94 @@ import { TRAKTIR_URL } from '../lib/config';
   }
   .angka dd {
     margin: 0;
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-size: 1.0625rem;
+    font-weight: 700;
   }
-  .tabel {
-    overflow-x: auto;
+  .saran {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
+  .saran p {
+    margin: 0;
+  }
+  .judul-kecil {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ragu-teks);
+  }
+  .sub-daftar {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .sub-daftar :global(li) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.125rem 0.625rem;
+    align-items: center;
     font-size: 0.875rem;
   }
-  th,
-  td {
-    text-align: left;
-    padding: 0.375rem 0.25rem;
-    border-bottom: 1px solid var(--garis);
+  .sub-daftar :global(.kecil) {
+    grid-column: 1 / -1;
   }
-  .aksi {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    margin: 1.25rem 0;
+  .sub-daftar :global(.mini) {
+    grid-column: 1 / -1;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--garis);
+  }
+  .sub-daftar :global(.mini-isi) {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--kurang);
+  }
+  .sub-daftar :global(.mini-isi.baik) {
+    background: var(--utama);
   }
   .traktir {
-    background: var(--utama-muda);
-    border-radius: 0.5rem;
-    padding: 0.75rem 1rem;
+    margin-top: 0.5rem;
+    background: var(--ragu-kartu);
+    color: var(--ragu-kartu-teks);
+    border-radius: var(--r-kartu);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
   }
   .traktir p {
-    margin-top: 0;
+    margin: 0;
+  }
+  .traktir .tombol {
+    align-self: flex-start;
+    background: none;
+    border: 1.5px solid var(--ragu-garis);
+    color: var(--ragu-kartu-teks);
+    font-weight: 700;
+  }
+  .judul-bahas {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--merek);
+    scroll-margin-top: 1rem;
   }
   .pembahasan {
     list-style: none;
     padding: 0;
+    margin: 0;
     display: grid;
     gap: 0.5rem;
+    scroll-margin-top: 4rem;
   }
   .pembahasan :global(details) {
-    background: #fff;
-    border: 1px solid var(--garis);
-    border-radius: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    background: var(--kartu);
+    border: 1px solid var(--garis-kartu);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.875rem;
   }
   .pembahasan :global(summary) {
     cursor: pointer;
@@ -266,18 +500,18 @@ import { TRAKTIR_URL } from '../lib/config';
     color: #fff;
   }
   .pembahasan :global(.benar .label) {
-    background: #2e7d4f;
+    background: #1f7a4d;
   }
   .pembahasan :global(.salah .label) {
     background: #b3261e;
   }
   .pembahasan :global(.kosong .label) {
-    background: var(--redup);
+    background: #4f5b69;
   }
   .pembahasan :global(.tanya) {
     white-space: pre-line;
     overflow-wrap: anywhere;
-    font-weight: 500;
+    font-weight: 600;
   }
   .pembahasan :global(.opsi) {
     list-style: none;
@@ -292,11 +526,11 @@ import { TRAKTIR_URL } from '../lib/config';
     font-size: 0.875rem;
   }
   .pembahasan :global(.opsi li.kunci) {
-    color: #2e7d4f;
-    font-weight: 600;
+    color: var(--benar);
+    font-weight: 700;
   }
   .pembahasan :global(.opsi li.salah) {
-    color: #b3261e;
+    color: var(--salah);
   }
   .pembahasan :global(.tanda) {
     font-size: 0.8125rem;
@@ -313,5 +547,158 @@ import { TRAKTIR_URL } from '../lib/config';
     border-left: 3px solid var(--utama);
     padding: 0.5rem 0.75rem;
     margin-bottom: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Dialog bagikan: lembar bawah di HP, kotak dua kolom di desktop. */
+  .lembar {
+    width: 100%;
+    max-width: 30rem;
+    max-height: 100dvh;
+    margin: auto auto 0;
+    border: 0;
+    border-radius: var(--r-dialog) var(--r-dialog) 0 0;
+    padding: 0.75rem 1rem 1.5rem;
+    background: var(--kartu);
+    color: var(--teks);
+  }
+  .lembar[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    animation: naik 200ms ease-out;
+  }
+  .lembar::backdrop {
+    background: var(--tirai);
+  }
+  @keyframes naik {
+    from {
+      transform: translateY(1.5rem);
+      opacity: 0;
+    }
+  }
+  .pegangan {
+    align-self: center;
+    width: 2.5rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: var(--garis-kartu);
+  }
+  .pratinjau {
+    width: 100%;
+    max-width: 20.5rem;
+    height: auto;
+    align-self: center;
+    border-radius: 1rem;
+    background: var(--navy);
+  }
+  .kendali {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .kendali h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--merek);
+  }
+  .kendali p {
+    margin: 0;
+  }
+  .centang {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+  }
+  .centang input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--utama);
+  }
+  .besar {
+    min-height: 3.25rem;
+  }
+  .dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .kendali form {
+    display: flex;
+    justify-content: center;
+  }
+  .teks-tutup {
+    border: 0;
+    background: none;
+    color: var(--redup);
+  }
+
+  @media (min-width: 64rem) {
+    .hero-isi {
+      padding-block: 2.5rem;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .label-hasil {
+      font-size: 0.875rem;
+    }
+    .skor {
+      font-size: 4rem;
+    }
+    .maks {
+      font-size: 1.375rem;
+    }
+    .hero-kanan {
+      max-width: 28.75rem;
+    }
+    .kalimat {
+      font-size: 1.125rem;
+    }
+    .tombol-hero > * {
+      flex: 0 0 auto;
+    }
+    .tata {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 1.5rem;
+      align-items: start;
+      padding-block: 2rem;
+    }
+    .samping {
+      gap: 1.5rem;
+    }
+    .kartu h2 {
+      font-size: 1.25rem;
+    }
+    .skor-tes .tombol {
+      align-self: flex-start;
+    }
+    .traktir {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 1.75rem;
+    }
+    .lembar {
+      max-width: 47.5rem;
+      margin: auto;
+      border-radius: var(--r-dialog);
+      padding: 1.75rem;
+      box-shadow: 0 1.25rem 3rem rgb(14 39 71 / 0.3);
+    }
+    .lembar[open] {
+      display: grid;
+      grid-template-columns: 20.5rem minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .pegangan {
+      display: none;
+    }
   }
 </style>

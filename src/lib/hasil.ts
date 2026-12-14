@@ -8,6 +8,8 @@ export interface HasilSesi {
   pilihan: string;
   soal: Soal[];
   jawaban: Jawaban[];
+  /** Batas waktu simulasi (detik); tidak ada untuk latihan biasa. */
+  batasDetik?: number;
 }
 
 export interface RincianSubtipe {
@@ -103,4 +105,22 @@ export function bacaRiwayat(json: string | null): Jawaban[] {
 export function gabungRiwayat(lama: Jawaban[], baru: Jawaban[]): Jawaban[] {
   const ada = new Set(lama.map((j) => `${j.soalId}|${j.waktu}`));
   return [...lama, ...baru.filter((j) => !ada.has(`${j.soalId}|${j.waktu}`))].sort((a, b) => a.waktu.localeCompare(b.waktu));
+}
+
+/** Sub-tipe dari yang paling lemah: akurasi terendah dulu, lalu yang paling lambat. */
+export const urutTerlemah = (xs: RincianSubtipe[]): RincianSubtipe[] =>
+  [...xs].sort((a, b) => a.akurasi - b.akurasi || b.rataDetik - a.rataDetik);
+
+/**
+ * Id soal TWK/TIU yang jawaban terakhirnya salah atau kosong, terbaru dulu, paling banyak `maks`.
+ * TKP tidak ikut karena tidak punya jawaban salah.
+ */
+export function soalSalah(riwayat: Jawaban[], maks = 10): string[] {
+  const terakhir = new Map<string, Jawaban>();
+  for (const x of [...riwayat].sort((a, b) => a.waktu.localeCompare(b.waktu))) terakhir.set(x.soalId, x);
+  return [...terakhir.values()]
+    .filter((x) => modulDari(x.subtipe) !== 'tkp' && !x.benar)
+    .sort((a, b) => b.waktu.localeCompare(a.waktu))
+    .slice(0, maks)
+    .map((x) => x.soalId);
 }

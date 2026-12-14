@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Soal } from './soal';
-import { buatSesi, JUMLAH_SOAL, komposisi, pilih, tandaiRagu, pindah, pulihkan, selesai, subtipeTersedia, totalDetik } from './sesi';
+import { buatSesi, buatSesiUlang, judulPilihan, JUMLAH_SOAL, komposisi, pilih, tandaiRagu, pindah, pulihkan, selesai, soalDariId, subtipeTersedia, totalDetik } from './sesi';
 
 const manual = (subtipe: Soal['subtipe'], n: number): Soal[] =>
   Array.from({ length: n }, (_, i) => ({
@@ -140,5 +140,29 @@ describe('pulihkan', () => {
     expect(pulihkan('bukan json', 0)).toBeNull();
     expect(pulihkan(JSON.stringify({ soal: 'x' }), 0)).toBeNull();
     expect(pulihkan(null, 0)).toBeNull();
+  });
+});
+
+describe('sesi ulang', () => {
+  it('soalDariId membuat ulang soal generated dan mencari soal manual', () => {
+    const m = manual('silogisme', 2);
+    expect(soalDariId('deret-angka:42', m)?.id).toBe('deret-angka:42');
+    expect(soalDariId('deret-angka:42', m)).toEqual(soalDariId('deret-angka:42', []));
+    expect(soalDariId('silogisme-1', m)?.pertanyaan).toBe('p1');
+    expect(soalDariId('tidak-ada', m)).toBeNull();
+    expect(soalDariId('silogisme:1', m)).toBeNull(); // silogisme tidak punya generator
+  });
+
+  it('buatSesiUlang melewati id yang hilang; null jika kosong', () => {
+    const s = buatSesiUlang(['berhitung:7', 'hilang', 'silogisme-0'], manual('silogisme', 1), 0);
+    expect(s?.pilihan).toBe('ulang');
+    expect(s?.soal.map((q) => q.id)).toEqual(['berhitung:7', 'silogisme-0']);
+    expect(s?.ragu).toEqual([false, false]);
+    expect(buatSesiUlang(['hilang'], [], 0)).toBeNull();
+  });
+
+  it('judulPilihan', () => {
+    expect(judulPilihan('simulasi')).toBe('Simulasi SKD');
+    expect(judulPilihan('deret-angka')).toBe('Deret Angka');
   });
 });

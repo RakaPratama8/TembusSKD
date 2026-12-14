@@ -1,0 +1,17 @@
+{
+  "name": "TembusSKD — Latihan SKD CPNS",
+  "short_name": "TembusSKD",
+  "description": "Latihan SKD CPNS gratis tanpa daftar: soal orisinal, timer seperti CAT, dan pembahasan.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5F6F8",
+  "theme_color": "#163A6B",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

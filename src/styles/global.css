@@ -1,0 +1,377 @@
+/*
+ * Token desain arah A (canvas "Mockup TembusSKD arah A", halaman Panduan).
+ * Warna komponen selalu lewat token ini; mode gelap hanya mengganti nilainya.
+ */
+:root {
+  --navy: #163a6b;
+  --navy-tua: #0e2747;
+  --amber: #f2a93b;
+  --pada-amber: #2a1a00;
+
+  --latar: #f5f6f8;
+  --kartu: #ffffff;
+  --teks: #17202c;
+  --redup: #4f5b69;
+  /* Batas tombol dan kotak opsi: ≥ 3:1 terhadap latar (WCAG 1.4.11). --garis hanya untuk pemisah. */
+  --garis-kontrol: #7b8594;
+  --garis-kartu: #d5dae1;
+  --garis: #e3e7ec;
+  --merek: #163a6b;
+  --amber-teks: #a86100;
+
+  --utama: #163a6b;
+  --utama-tua: #0e2747;
+  --pada-utama: #ffffff;
+  --utama-muda: #eaf0f8;
+
+  --benar: #1f7a4d;
+  --benar-muda: #e8f5ec;
+  --salah: #b3261e;
+  --salah-muda: #fdecea;
+  /* Batang skor di bawah ambang: amber tua, bukan merah, agar tidak terasa menghukum. */
+  --kurang: #b26b00;
+  --kurang-teks: #8a4b00;
+  --ragu-latar: #fff4d6;
+  --ragu-garis: #a86100;
+  --ragu-teks: #6b4300;
+  --ragu-kartu: #fff4d6;
+  --ragu-kartu-garis: #e9cf8e;
+  --ragu-kartu-teks: #3d2a00;
+
+  --hero: #163a6b;
+  --hero-teks: #d5deea;
+  --hero-redup: #b9c7da;
+  --hero-garis: #8fa6c4;
+  --hero-jalur: #2d5288;
+  --kaki: #0e2747;
+  --tirai: rgb(14 39 71 / 0.62);
+
+  --r-tombol: 0.625rem;
+  --r-kartu: 0.875rem;
+  --r-dialog: 1.25rem;
+
+  color-scheme: light;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--teks);
+  background: var(--latar);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Mode gelap: mengikuti HP kecuali pengguna memilih sendiri lewat tombol bulan (data-tema). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) {
+    --latar: #0b1626;
+    --kartu: #13233a;
+    --teks: #e6ecf3;
+    --redup: #a9b6c6;
+    --garis-kontrol: #5a6b80;
+    --garis-kartu: #23364f;
+    --garis: #23364f;
+    --merek: #e6ecf3;
+    --amber-teks: #f2a93b;
+    --utama: #8fb4e8;
+    --utama-tua: #b7cff0;
+    --pada-utama: #0b1626;
+    --utama-muda: #1c3456;
+    --benar: #5ccf95;
+    --benar-muda: #12352a;
+    --salah: #f28b82;
+    --salah-muda: #3b1a1a;
+    --kurang: #e0a040;
+    --kurang-teks: #f2c37a;
+    --ragu-latar: #3a2a0a;
+    --ragu-garis: #f2a93b;
+    --ragu-teks: #f2c37a;
+    --ragu-kartu: #2b2310;
+    --ragu-kartu-garis: #5a4515;
+    --ragu-kartu-teks: #f3e2bd;
+    --hero: #13233a;
+    --hero-jalur: #23364f;
+    --kaki: #08111e;
+    --tirai: rgb(0 0 0 / 0.66);
+    color-scheme: dark;
+  }
+}
+:root[data-tema='gelap'] {
+  --latar: #0b1626;
+  --kartu: #13233a;
+  --teks: #e6ecf3;
+  --redup: #a9b6c6;
+  --garis-kontrol: #5a6b80;
+  --garis-kartu: #23364f;
+  --garis: #23364f;
+  --merek: #e6ecf3;
+  --amber-teks: #f2a93b;
+  --utama: #8fb4e8;
+  --utama-tua: #b7cff0;
+  --pada-utama: #0b1626;
+  --utama-muda: #1c3456;
+  --benar: #5ccf95;
+  --benar-muda: #12352a;
+  --salah: #f28b82;
+  --salah-muda: #3b1a1a;
+  --kurang: #e0a040;
+  --kurang-teks: #f2c37a;
+  --ragu-latar: #3a2a0a;
+  --ragu-garis: #f2a93b;
+  --ragu-teks: #f2c37a;
+  --ragu-kartu: #2b2310;
+  --ragu-kartu-garis: #5a4515;
+  --ragu-kartu-teks: #f3e2bd;
+  --hero: #13233a;
+  --hero-jalur: #23364f;
+  --kaki: #08111e;
+  --tirai: rgb(0 0 0 / 0.66);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+}
+a {
+  color: var(--utama);
+}
+a:hover {
+  color: var(--utama-tua);
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+img,
+svg {
+  flex: none;
+}
+
+/* Lebar isi: 1120 px di desktop, dengan jarak tepi 16 px di HP. */
+.wadah {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+button,
+.tombol {
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--garis-kontrol);
+  border-radius: var(--r-tombol);
+  background: var(--kartu);
+  color: var(--teks);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out,
+    transform 120ms ease-out;
+}
+.tombol:hover {
+  color: var(--teks);
+}
+button:active:not(:disabled),
+.tombol:active {
+  transform: scale(0.98);
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+button.utama,
+.tombol.utama {
+  background: var(--utama);
+  border-color: var(--utama);
+  color: var(--pada-utama);
+  font-weight: 700;
+}
+.tombol.utama:hover {
+  color: var(--pada-utama);
+  background: var(--utama-tua);
+}
+button.aksen,
+.tombol.aksen {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--pada-amber);
+  font-weight: 700;
+}
+.tombol.aksen:hover {
+  color: var(--pada-amber);
+}
+button.bahaya,
+.tombol.bahaya {
+  border: 1.5px solid var(--salah);
+  color: var(--salah);
+  font-weight: 700;
+}
+button.ikon {
+  width: 2.75rem;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--utama);
+  outline-offset: 2px;
+}
+
+.kartu {
+  background: var(--kartu);
+  border: 1px solid var(--garis-kartu);
+  border-radius: var(--r-kartu);
+  padding: 1rem;
+}
+@media (min-width: 64rem) {
+  .kartu {
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+}
+.kartu.saran {
+  background: var(--ragu-kartu);
+  border-color: var(--ragu-kartu-garis);
+  color: var(--ragu-kartu-teks);
+}
+.redup {
+  color: var(--redup);
+}
+.kecil {
+  font-size: 0.8125rem;
+}
+
+/* Tombol tema: ikon bulan di mode terang, matahari di mode gelap. */
+.ganti-tema .matahari,
+[data-tema='gelap'] .ganti-tema .bulan {
+  display: none;
+}
+[data-tema='gelap'] .ganti-tema .matahari {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) .ganti-tema .bulan {
+    display: none;
+  }
+  :root:not([data-tema='terang']) .ganti-tema .matahari {
+    display: block;
+  }
+}
+
+/* Batang skor dengan garis ambang batas (beranda, hasil). */
+.batang-skor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.kepala-batang {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+.kepala-batang .redup {
+  font-weight: 500;
+}
+.kepala-batang .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  text-align: right;
+}
+.status.lolos {
+  color: var(--benar);
+}
+.status.kurang {
+  color: var(--kurang-teks);
+}
+.jalur {
+  position: relative;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--garis);
+}
+.jalur .isi {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--kurang);
+}
+.jalur .isi.lolos {
+  background: var(--utama);
+}
+.jalur .ambang {
+  position: absolute;
+  top: -0.3125rem;
+  bottom: -0.3125rem;
+  width: 2px;
+  background: var(--teks);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Soal figural (src/lib/gambar.ts). SVG digambar hitam; di mode gelap diberi latar putih agar tetap terbaca. */
+.deret-gambar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.5rem 0;
+}
+.figur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: none;
+  vertical-align: middle;
+  background: #fff;
+  color: #17202c;
+  border-radius: 0.375rem;
+}
+.figur.tanya {
+  border: 2px dashed currentColor;
+  border-radius: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Semua gerak mati jika pengguna memilih "kurangi gerakan". */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:active:not(:disabled),
+  .tombol:active {
+    transform: none;
+  }
+}

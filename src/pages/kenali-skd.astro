@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import { INFO_MODUL, MODUL } from '../lib/soal';
+import { SIMULASI } from '../lib/sesi';
+
+const NAMA = { twk: 'Wawasan Kebangsaan', tiu: 'Intelegensia Umum', tkp: 'Karakteristik Pribadi' } as const;
+const maks = (m: (typeof MODUL)[number]) => INFO_MODUL[m].soal * 5;
+const total = MODUL.reduce((a, m) => a + maks(m), 0);
+const detikPerSoal = Math.round((SIMULASI.menit * 60) / SIMULASI.soal);
+---
+
+<Base title="Kenali SKD CPNS — TembusSKD" penuh>
+  <div class="wadah halaman">
+    <div class="pembuka">
+      <h1>Kenali SKD CPNS</h1>
+      <p class="redup">Seleksi Kompetensi Dasar dikerjakan di komputer (CAT). Ini aturan yang perlu kamu tahu sebelum latihan.</p>
+    </div>
+
+    <div class="kisi">
+      <div class="kolom">
+        <section class="kartu">
+          <h2>Susunan tes</h2>
+          {
+            MODUL.map((m) => (
+              <div class="tes">
+                <strong>{INFO_MODUL[m].label}</strong>
+                <span>{NAMA[m]}</span>
+                <strong>{INFO_MODUL[m].soal} soal</strong>
+              </div>
+            ))
+          }
+          <p class="sorot">
+            <strong>{SIMULASI.soal} soal dalam {SIMULASI.menit} menit</strong>, kira-kira {detikPerSoal} detik per soal.
+          </p>
+        </section>
+
+        <section class="kartu">
+          <h2>Cara penilaian</h2>
+          <p><strong>TWK dan TIU:</strong> benar 5 poin, salah atau kosong 0 poin.</p>
+          <p><strong>TKP:</strong> tidak ada jawaban salah. Tiap pilihan bernilai 1 sampai 5 poin; kosong 0 poin.</p>
+          <p class="redup kecil">
+            Skor maksimal: {MODUL.map((m) => `${INFO_MODUL[m].label} ${maks(m)}`).join(', ')}, total {total}.
+          </p>
+        </section>
+      </div>
+
+      <div class="kolom">
+        <section class="kartu">
+          <h2>Ambang batas</h2>
+          <div class="ambang">
+            {
+              MODUL.map((m) => (
+                <div>
+                  <span>{INFO_MODUL[m].label}</span>
+                  <strong>{INFO_MODUL[m].ambang}</strong>
+                </div>
+              ))
+            }
+          </div>
+          <p>Kamu harus mencapai <strong>ketiganya</strong>. Skor total tinggi tetap gugur jika satu tes di bawah ambang.</p>
+          <p class="redup kecil">Sumber: Keputusan MenPANRB Nomor 674 Tahun 2026 tentang nilai ambang batas SKD. Angka bisa berubah tiap tahun.</p>
+        </section>
+
+        <section class="kartu">
+          <h2>Tips di hari ujian</h2>
+          <ol>
+            <li>Isi semua soal. Jawaban salah tidak mengurangi nilai.</li>
+            <li>Kerjakan yang mudah dulu, tandai yang ragu, lalu kembali di akhir.</li>
+            <li>Jangan habiskan lebih dari 2 menit di satu soal hitungan.</li>
+            <li>Di TKP, pilih sikap yang paling profesional dan melayani, bukan yang paling aman untuk diri sendiri.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <a class="tombol aksen besar" href="/latihan/?pilih=simulasi">Coba simulasi {SIMULASI.soal} soal</a>
+  </div>
+</Base>
+
+<style>
+  .halaman {
+    padding-block: 1.5rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .pembuka {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: 800;
+    color: var(--merek);
+    letter-spacing: -0.02em;
+  }
+  .pembuka p {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .kisi,
+  .kolom {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    line-height: 1.55;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--merek);
+  }
+  .kartu p {
+    margin: 0;
+  }
+  .tes {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 0.625rem;
+    align-items: center;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--garis);
+    font-size: 0.875rem;
+  }
+  .sorot {
+    font-size: 0.875rem;
+    background: var(--utama-muda);
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--r-tombol);
+  }
+  .ambang {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .ambang div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.25rem;
+    border-radius: 0.75rem;
+    background: var(--latar);
+  }
+  .ambang span {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--redup);
+  }
+  .ambang strong {
+    font-size: 1.5rem;
+    color: var(--merek);
+  }
+  ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .besar {
+    min-height: 3.25rem;
+    font-size: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .halaman {
+      padding-block: 3rem 0;
+      gap: 1.5rem;
+    }
+    .pembuka {
+      max-width: 45rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    .pembuka p {
+      font-size: 1.125rem;
+    }
+    .kisi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .kolom {
+      gap: 1.5rem;
+    }
+    .besar {
+      align-self: flex-start;
+      padding-inline: 1.75rem;
+      font-size: 1.0625rem;
+    }
+  }
+</style>

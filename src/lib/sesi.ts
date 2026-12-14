@@ -1,4 +1,4 @@
-import { INFO_MODUL, MODUL, modulDari, poin, SUBTIPE, type Modul, type Soal, type Subtipe } from './soal';
+import { INFO_MODUL, LABEL_SUBTIPE, MODUL, modulDari, poin, SUBTIPE, type Modul, type Soal, type Subtipe } from './soal';
 import { buatSoal as buatBerhitung } from './generator/berhitung';
 import { buatSoal as buatDeret } from './generator/deret-angka';
 import { buatSoal as buatFigural } from './generator/figural';
@@ -12,9 +12,20 @@ export const KUNCI_RIWAYAT = 'tembusskd:riwayat';
 
 /**
  * `campuran`: semua sub-tipe TIU; `twk`/`tkp`: semua sub-tipe modul itu;
- * `rawan`: drill dari sub-tipe berstatus rawan di statistik; `simulasi`: TWK, TIU, TKP berurutan seperti CAT.
+ * `rawan`: drill dari sub-tipe berstatus rawan di statistik; `simulasi`: TWK, TIU, TKP berurutan seperti CAT;
+ * `ulang`: soal yang terakhir dijawab salah atau dikosongkan (lihat `soalSalah` di hasil.ts).
  */
-export type Pilihan = Subtipe | Exclude<Modul, 'tiu'> | 'campuran' | 'rawan' | 'simulasi';
+export type Pilihan = Subtipe | Exclude<Modul, 'tiu'> | 'campuran' | 'rawan' | 'simulasi' | 'ulang';
+
+const JUDUL: Record<Exclude<Pilihan, Subtipe>, string> = {
+  campuran: 'Campuran TIU',
+  twk: 'Campuran TWK',
+  tkp: 'Campuran TKP',
+  rawan: 'Drill sub-tipe rawan',
+  simulasi: 'Simulasi SKD',
+  ulang: 'Ulangi soal yang salah',
+};
+export const judulPilihan = (p: Pilihan): string => (p in JUDUL ? JUDUL[p as keyof typeof JUDUL] : LABEL_SUBTIPE[p as Subtipe]);
 
 /** Simulasi CAT penuh: 110 soal dalam 100 menit. */
 export const SIMULASI = { soal: 110, menit: 100 };
@@ -88,7 +99,7 @@ function ambil(rng: ReturnType<typeof buatRng>, cakupan: readonly Subtipe[], man
 
 /** `simulasi`: `opsi.soal` soal dalam `opsi.menit` menit. */
 export function buatSesi(
-  pilihan: Pilihan,
+  pilihan: Exclude<Pilihan, 'ulang'>,
   manual: Soal[],
   seed: number,
   nowMs: number,
@@ -114,6 +125,30 @@ export function buatSesi(
     aktif: 0,
     masukMs: nowMs,
     ...(pilihan === 'simulasi' && { batasDetik: opsi.menit * 60 }),
+  };
+}
+
+/** Soal dari id-nya: id generated `<subtipe>:<seed>` dibuat ulang dari generator, id manual dicari di daftar manual. */
+export function soalDariId(id: string, manual: Soal[]): Soal | null {
+  const [subtipe, seed] = id.split(':');
+  if (seed === undefined) return manual.find((s) => s.id === id) ?? null;
+  const gen = GENERATOR[subtipe as Subtipe];
+  const n = Number(seed);
+  return gen && Number.isInteger(n) ? gen(n) : null;
+}
+
+/** Sesi `ulang` berisi soal dengan id tertentu (urutan dipertahankan); id yang tidak dikenali dilewati. */
+export function buatSesiUlang(ids: string[], manual: Soal[], nowMs: number): Sesi | null {
+  const soal = ids.flatMap((id) => soalDariId(id, manual) ?? []);
+  if (!soal.length) return null;
+  return {
+    pilihan: 'ulang',
+    soal,
+    dipilih: soal.map(() => null),
+    detik: soal.map(() => 0),
+    ragu: soal.map(() => false),
+    aktif: 0,
+    masukMs: nowMs,
   };
 }
 

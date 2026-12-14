@@ -1,0 +1,18 @@
+---
+/** Logo TembusSKD: panah amber menembus sasaran. `terbalik` untuk latar gelap (ubin putih). */
+interface Props {
+  ukuran?: number;
+  terbalik?: boolean;
+}
+const { ukuran = 28, terbalik = false } = Astro.props;
+const ubin = terbalik ? '#FFFFFF' : '#163A6B';
+const garis = terbalik ? '#163A6B' : '#FFFFFF';
+const panah = terbalik ? '#A86100' : '#F2A93B';
+---
+
+<svg class="logo" width={ukuran} height={ukuran} viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill={ubin}></rect>
+  <circle cx="15" cy="17" r="9" fill="none" stroke={garis} stroke-width="2"></circle>
+  <circle cx="15" cy="17" r="4" fill="none" stroke={garis} stroke-width="2"></circle>
+  <path d="M7 25 26 6m0 0h-6.5M26 6v6.5" fill="none" stroke={panah} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

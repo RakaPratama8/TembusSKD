@@ -11,7 +11,7 @@ import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
     <a class="tombol utama" href="/">Mulai latihan</a>
   </section>
 
-  <section id="isi" hidden>
+  <section id="statistik" hidden>
     <p id="ringkasan" class="ringkasan"></p>
     <p class="redup">
       Sub-tipe ditandai <strong>rawan</strong> jika akurasi di bawah {Math.round(RAWAN_AKURASI * 100)}% atau rata-rata lebih dari {RAWAN_DETIK} detik per soal.
@@ -46,7 +46,7 @@ import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
   function tampil() {
     const riwayat = baca();
     $('kosong').hidden = riwayat.length > 0;
-    $('isi').hidden = riwayat.length === 0;
+    $('statistik').hidden = riwayat.length === 0;
     ($('ekspor') as HTMLButtonElement).disabled = riwayat.length === 0;
     if (riwayat.length) {
       const r = ringkas(riwayat);
@@ -119,6 +119,16 @@ import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
 </script>
 
 <style>
+  h1 {
+    margin: 0.25rem 0 1rem;
+    font-size: 1.625rem;
+    font-weight: 800;
+    color: var(--merek);
+  }
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
   .pindah {
     margin-top: 2rem;
   }
@@ -145,17 +155,17 @@ import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
     gap: 0.5rem;
   }
   .daftar :global(li) {
-    background: #fff;
-    border: 1px solid var(--garis);
+    background: var(--kartu);
+    border: 1px solid var(--garis-kartu);
     border-left-width: 4px;
-    border-radius: 0.5rem;
+    border-radius: 0.75rem;
     padding: 0.75rem;
   }
   .daftar :global(li.rawan) {
-    border-left-color: #b3261e;
+    border-left-color: var(--salah);
   }
   .daftar :global(li.aman) {
-    border-left-color: #2e7d4f;
+    border-left-color: var(--benar);
   }
   .daftar :global(.kepala) {
     display: flex;
@@ -173,7 +183,7 @@ import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
     background: #b3261e;
   }
   .daftar :global(.aman .label) {
-    background: #2e7d4f;
+    background: #1f7a4d;
   }
   .daftar :global(p) {
     margin: 0.375rem 0 0.5rem;

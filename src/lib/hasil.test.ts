@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bacaRiwayat, gabungRiwayat, rawan, ringkas, subtipeRawan } from './hasil';
+import { bacaRiwayat, gabungRiwayat, rawan, ringkas, soalSalah, subtipeRawan, urutTerlemah } from './hasil';
 import type { Jawaban } from './sesi';
 
 const j = (subtipe: Jawaban['subtipe'], benar: boolean, detik: number, dipilih: number | null = benar ? 0 : 1): Jawaban => ({
@@ -110,5 +110,39 @@ describe('gabungRiwayat', () => {
     const b = { ...j('berhitung', false, 20), waktu: '2026-12-02T00:00:00Z' };
     const c = { ...j('deret-angka', true, 30), waktu: '2026-11-30T00:00:00Z' };
     expect(gabungRiwayat([a, b], [b, c])).toEqual([c, a, b]);
+  });
+});
+
+describe('urutTerlemah', () => {
+  it('akurasi terendah dulu, seri: yang lebih lambat dulu', () => {
+    const r = ringkas([j('deret-angka', true, 10), j('berhitung', false, 20), j('silogisme', false, 90), j('figural', true, 5)]);
+    expect(urutTerlemah(r.perSubtipe).map((x) => x.subtipe)).toEqual(['silogisme', 'berhitung', 'deret-angka', 'figural']);
+  });
+});
+
+describe('soalSalah', () => {
+  const x = (soalId: string, benar: boolean, waktu: string, subtipe: Jawaban['subtipe'] = 'deret-angka'): Jawaban => ({
+    soalId,
+    subtipe,
+    dipilih: 0,
+    benar,
+    detik: 10,
+    waktu,
+  });
+
+  it('memakai jawaban terakhir tiap soal, terbaru dulu, tanpa TKP', () => {
+    const riwayat = [
+      x('a', false, '2027-01-01'),
+      x('a', true, '2027-01-02'), // sudah dibetulkan
+      x('b', false, '2027-01-03'),
+      x('c', false, '2027-01-04'),
+      x('t', false, '2027-01-05', 'pelayanan-publik'),
+    ];
+    expect(soalSalah(riwayat)).toEqual(['c', 'b']);
+  });
+
+  it('dibatasi maks', () => {
+    const riwayat = Array.from({ length: 15 }, (_, i) => x(`s${i}`, false, `2027-01-${String(i + 1).padStart(2, '0')}`));
+    expect(soalSalah(riwayat, 3)).toEqual(['s14', 's13', 's12']);
   });
 });

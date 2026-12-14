@@ -90,7 +90,7 @@ interface Jawaban {        // disimpan di localStorage
 | P0-5 | Statistik per sub-tipe | Dihitung dari `localStorage`. Status **rawan** sesuai aturan di §6. Tampilan kosong yang jelas jika belum ada riwayat. |
 | P0-6 | Tombol "Laporkan soal" | Membuka form eksternal dengan `soalId` sudah terisi. |
 | P0-7 | Tampil baik di layar 360 px | Semua alur bisa diselesaikan di HP tanpa scroll horizontal. |
-| P0-8 | Deploy ke Cloudflare Pages | Setiap push ke `main` ter-deploy otomatis. |
+| P0-8 | Deploy ke Cloudflare Workers (static assets, `wrangler.jsonc`) | Setiap push ke `main` ter-deploy otomatis. |
 
 ### P1 — setelah rilis
 
@@ -120,7 +120,7 @@ interface Jawaban {        // disimpan di localStorage
 | Pertanyaan | Penjawab | Memblokir? |
 |---|---|---|
 | Form laporan: Google Form atau Tally? | Raka | Tidak |
-| Nama domain: subdomain `pages.dev` atau beli domain? | Raka | Tidak |
+| Nama domain: tetap `tembusskd.praaatama-raka.workers.dev` atau beli domain? | Raka | Tidak |
 | Batas angka dan tingkat kesulitan generator agar mirip ujian? | Raka, uji dengan PDF | Ya, untuk P0-1 |
 | Apakah soal manual perlu ditinjau orang lain sebelum rilis? | Raka | Tidak |
 

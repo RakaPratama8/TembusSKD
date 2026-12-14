@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Laporkan soal lewat formulir (tanpa akun GitHub)
+    url: https://tally.so/r/2j45KD
+    about: Cara tercepat bagi pengguna situs untuk melaporkan soal yang keliru.
+  - name: Laporkan celah keamanan
+    url: https://github.com/RakaPratama8/TembusSKD/security/advisories/new
+    about: Laporkan secara privat, jangan lewat issue publik.

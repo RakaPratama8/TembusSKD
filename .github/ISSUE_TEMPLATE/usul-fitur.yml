@@ -1,0 +1,26 @@
+name: Usul fitur
+description: Usulkan fitur atau perbaikan baru
+title: "[Usul] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lingkup situs dijaga ketat agar tetap ringan dan gratis (lihat `docs/spec-mvp-tiu.md`). Usulan yang menjelaskan masalah nyata lebih mudah disetujui.
+  - type: textarea
+    id: masalah
+    attributes:
+      label: Masalah apa yang ingin diselesaikan?
+      description: Ceritakan situasimu saat berlatih, bukan langsung solusinya.
+    validations:
+      required: true
+  - type: textarea
+    id: usulan
+    attributes:
+      label: Usulan solusi
+    validations:
+      required: true
+  - type: textarea
+    id: alternatif
+    attributes:
+      label: Alternatif yang sudah dipertimbangkan

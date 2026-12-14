@@ -1,0 +1,42 @@
+name: Laporkan soal
+description: Kunci salah, opsi ganda benar, fakta keliru, atau pembahasan membingungkan
+title: "[Soal] "
+labels: ["konten"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih sudah teliti! Kamu juga bisa melapor langsung dari situs: tekan **Laporkan soal** di halaman latihan atau pembahasan.
+  - type: input
+    id: soal
+    attributes:
+      label: Id soal
+      description: Tertera di tautan laporan, misalnya `silogisme-004` atau `deret-angka:1234`.
+    validations:
+      required: true
+  - type: dropdown
+    id: jenis
+    attributes:
+      label: Jenis masalah
+      options:
+        - Kunci jawaban salah
+        - Lebih dari satu opsi benar
+        - Fakta atau data keliru
+        - Skor TKP kurang tepat
+        - Pembahasan membingungkan
+        - Salah ketik atau tampilan
+        - Lainnya
+    validations:
+      required: true
+  - type: textarea
+    id: rincian
+    attributes:
+      label: Rincian
+      description: Apa yang salah, dan seharusnya bagaimana?
+    validations:
+      required: true
+  - type: input
+    id: sumber
+    attributes:
+      label: Sumber rujukan
+      description: Pasal, undang-undang, atau sumber resmi yang mendukung laporanmu (jika ada).

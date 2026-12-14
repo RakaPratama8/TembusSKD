@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AMBANG_TIU, bacaRiwayat, gabungRiwayat, rawan, ringkas, subtipeRawan } from './hasil';
+import { bacaRiwayat, gabungRiwayat, rawan, ringkas, subtipeRawan } from './hasil';
 import type { Jawaban } from './sesi';
 
 const j = (subtipe: Jawaban['subtipe'], benar: boolean, detik: number, dipilih: number | null = benar ? 0 : 1): Jawaban => ({
@@ -40,24 +40,39 @@ describe('ringkas', () => {
   });
 
   it('proyeksi TIU = akurasi × 35 soal × 5, dibulatkan ke kelipatan 5', () => {
-    expect(r.proyeksi).toBe(90); // round(0.5 × 35) = 18 soal → 90
-    expect(r.lulus).toBe(true);
+    expect(r.perModul).toEqual([{ modul: 'tiu', jumlah: 4, proyeksi: 90, lulus: true }]); // round(0.5 × 35) = 18 soal → 90
   });
 
-  it('status lulus mengikuti ambang 80', () => {
-    expect(AMBANG_TIU).toBe(80);
+  it('status lulus TIU mengikuti ambang 80', () => {
     // 16/35 benar → 80 (pas ambang = lulus); 15/35 → 75
     const pas = ringkas([...Array(16)].map(() => j('berhitung', true, 1)).concat([...Array(19)].map(() => j('berhitung', false, 1))));
-    expect(pas.proyeksi).toBe(80);
-    expect(pas.lulus).toBe(true);
+    expect(pas.perModul[0]).toMatchObject({ proyeksi: 80, lulus: true });
     const kurang = ringkas([...Array(15)].map(() => j('berhitung', true, 1)).concat([...Array(20)].map(() => j('berhitung', false, 1))));
-    expect(kurang.proyeksi).toBe(75);
-    expect(kurang.lulus).toBe(false);
+    expect(kurang.perModul[0]).toMatchObject({ proyeksi: 75, lulus: false });
   });
 
   it('daftar kosong tidak menghasilkan NaN', () => {
     const k = ringkas([]);
-    expect([k.akurasi, k.rataDetik, k.proyeksi]).toEqual([0, 0, 0]);
+    expect([k.akurasi, k.rataDetik, k.skor, k.perModul]).toEqual([0, 0, 0, []]);
+  });
+
+  it('TKP memakai poin per opsi, TWK ambang 65; tiap modul dinilai terpisah', () => {
+    const tkp = (poin: number) => ({ ...j('pelayanan-publik', poin === 5, 10), poin });
+    // rata-rata poin TKP 3,6 × 45 = 162 < 166; TWK 13/30 benar → 65 = ambang
+    const r = ringkas([tkp(5), tkp(4), tkp(3), tkp(3), tkp(3), j('nasionalisme', true, 5), j('nasionalisme', false, 5), j('berhitung', true, 5)]);
+    expect(r.skor).toBe(18 + 5 + 5);
+    expect(r.perModul).toEqual([
+      { modul: 'twk', jumlah: 2, proyeksi: 75, lulus: true },
+      { modul: 'tiu', jumlah: 1, proyeksi: 175, lulus: true },
+      { modul: 'tkp', jumlah: 5, proyeksi: 162, lulus: false },
+    ]);
+    expect(r.perSubtipe.find((s) => s.subtipe === 'pelayanan-publik')!.akurasi).toBeCloseTo(18 / 25);
+  });
+
+  it('riwayat lama tanpa `poin` dihitung dari `benar`', () => {
+    const lama = bacaRiwayat(JSON.stringify([{ soalId: 'x', subtipe: 'berhitung', dipilih: 0, benar: true, detik: 3, waktu: 'w' }]));
+    expect(ringkas(lama).skor).toBe(5);
+    expect(bacaRiwayat(JSON.stringify([{ ...lama[0], poin: 9 }]))).toEqual([]);
   });
 });
 

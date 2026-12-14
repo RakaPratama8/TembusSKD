@@ -34,7 +34,7 @@ describe('soal soal-cerita', () => {
 
   it.each(Object.keys(JAWABAN))('%s: opsi kunci sama dengan hasil hitung ulang', (id) => {
     const s = soal.find((x) => x.id === id)!;
-    expect(s.opsi[s.kunci]).toBe(JAWABAN[id]);
+    expect(s.opsi[s.kunci!]).toBe(JAWABAN[id]);
     expect(s.opsi.filter((o) => o === JAWABAN[id])).toHaveLength(1);
   });
 });

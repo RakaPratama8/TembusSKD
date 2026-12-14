@@ -55,8 +55,8 @@ import { TRAKTIR_URL } from '../lib/config';
 
 <script>
   import { urlLapor } from '../lib/config';
-  import { LABEL_SUBTIPE } from '../lib/soal';
-  import { AMBANG_TIU, KUNCI_HASIL, ringkas, type HasilSesi } from '../lib/hasil';
+  import { INFO_MODUL, LABEL_SUBTIPE, poin } from '../lib/soal';
+  import { KUNCI_HASIL, ringkas, type HasilSesi } from '../lib/hasil';
 
   const $ = (id: string) => document.getElementById(id)!;
   const HURUF = ['A', 'B', 'C', 'D', 'E'];
@@ -87,17 +87,19 @@ import { TRAKTIR_URL } from '../lib/config';
     const r = ringkas(jawaban);
 
     $('skor').textContent = `Skor ${r.skor} · benar ${r.benar}, salah ${r.salah}, kosong ${r.kosong}`;
-    $('status').className = `status ${r.lulus ? 'aman' : 'rawan'}`;
+    $('status').className = `status ${r.perModul.every((m) => m.lulus) ? 'aman' : 'rawan'}`;
     $('status').append(
-      el('strong', '', `Proyeksi TIU: ${r.proyeksi}`),
-      el(
-        'span',
-        '',
-        r.lulus
-          ? ` — di atas ambang batas ${AMBANG_TIU}.`
-          : ` — di bawah ambang batas ${AMBANG_TIU}. Perlu ${Math.ceil(AMBANG_TIU / 5)} dari 35 soal benar.`,
-      ),
-      el('small', '', `Perkiraan dari akurasi ${soal.length} soal ini dikali 35 soal TIU. Bukan nilai resmi.`),
+      ...r.perModul.map((m) => {
+        const { label, soal: n, ambang } = INFO_MODUL[m.modul];
+        const perlu = m.modul === 'tkp' ? `rata-rata ${(ambang / n).toFixed(1).replace('.', ',')} poin per soal` : `${Math.ceil(ambang / 5)} dari ${n} soal benar`;
+        return el(
+          'p',
+          '',
+          el('strong', '', `Proyeksi ${label}: ${m.proyeksi}`),
+          m.lulus ? ` — memenuhi ambang batas ${ambang}.` : ` — di bawah ambang batas ${ambang}. Perlu ${perlu}.`,
+        );
+      }),
+      el('small', '', 'Perkiraan dari capaian sesi ini dikali jumlah soal tiap modul di SKD. Bukan nilai resmi.'),
     );
     $('akurasi').textContent = persen(r.akurasi);
     $('rata').textContent = detik(r.rataDetik);
@@ -121,20 +123,24 @@ import { TRAKTIR_URL } from '../lib/config';
     $('pembahasan').append(
       ...soal.map((q, i) => {
         const j = jawaban[i]!;
-        const status = j.dipilih === null ? 'Kosong' : j.benar ? 'Benar' : 'Salah';
+        const status = j.dipilih === null ? 'Kosong' : q.skor ? `${poin(q, j.dipilih)} poin` : j.benar ? 'Benar' : 'Salah';
         const opsi = el(
           'ol',
           'opsi',
           ...q.opsi.map((teks, k) => {
-            const tanda = k === q.kunci ? ' ✓ kunci' : k === j.dipilih ? ' ✗ jawabanmu' : '';
-            const li = el('li', k === q.kunci ? 'kunci' : k === j.dipilih ? 'salah' : '', `${HURUF[k]}. ${teks}`);
+            // TKP tidak punya kunci tunggal: tiap opsi diberi poin, poin 5 ditandai seperti kunci.
+            const terbaik = q.skor ? q.skor[k] === 5 : k === q.kunci;
+            const tanda = q.skor
+              ? ` ${q.skor[k]} poin${k === j.dipilih ? ' · jawabanmu' : ''}`
+              : terbaik ? ' ✓ kunci' : k === j.dipilih ? ' ✗ jawabanmu' : '';
+            const li = el('li', terbaik ? 'kunci' : k === j.dipilih ? 'salah' : '', `${HURUF[k]}. ${teks}`);
             if (tanda) li.append(el('span', 'tanda', tanda));
             return li;
           }),
         );
         const d = el(
           'details',
-          status.toLowerCase(),
+          q.skor ? (j.benar ? 'benar' : j.dipilih === null ? 'kosong' : 'salah') : status.toLowerCase(),
           el('summary', '', el('span', 'label', status), ` Soal ${i + 1} · ${LABEL_SUBTIPE[q.subtipe]} · ${detik(j.detik)}`),
           el('p', 'tanya', q.pertanyaan),
           opsi,
@@ -164,6 +170,9 @@ import { TRAKTIR_URL } from '../lib/config';
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
     border: 1px solid;
+  }
+  .status :global(p) {
+    margin: 0;
   }
   .status :global(small) {
     display: block;

@@ -75,7 +75,7 @@ describe('buatSoal perbandingan-kuantitatif', () => {
 
   it('pembahasan menyebut jawaban', () => {
     for (const { seed, soal } of semua) {
-      const jawab = soal.opsi[soal.kunci]!.toLowerCase();
+      const jawab = soal.opsi[soal.kunci!]!.toLowerCase();
       expect(soal.pembahasan.toLowerCase().includes(jawab), `seed ${seed}`).toBe(true);
     }
   });

@@ -56,7 +56,7 @@ describe('buatSoal soal-cerita', () => {
 
   it('kunci sama dengan jawaban yang dihitung ulang dari teks soal', () => {
     for (const { seed, soal } of semua) {
-      expect(soal.opsi[soal.kunci], `seed ${seed}: ${soal.pertanyaan}`).toBe(jawabanDariTeks(soal.pertanyaan));
+      expect(soal.opsi[soal.kunci!], `seed ${seed}: ${soal.pertanyaan}`).toBe(jawabanDariTeks(soal.pertanyaan));
     }
   });
 

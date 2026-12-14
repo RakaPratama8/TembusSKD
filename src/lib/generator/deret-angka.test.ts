@@ -48,7 +48,7 @@ describe('buatSoal', () => {
       const { pola, tampil } = soal.meta;
       const deret = suku(pola, tampil + 1);
       expect(soal.pertanyaan, `seed ${seed}`).toBe(`${deret.slice(0, tampil).join(', ')}, ....`);
-      expect(soal.opsi[soal.kunci], `seed ${seed}`).toBe(String(deret[tampil]));
+      expect(soal.opsi[soal.kunci!], `seed ${seed}`).toBe(String(deret[tampil]));
     }
   });
 
@@ -75,7 +75,7 @@ describe('buatSoal', () => {
 
   it('pembahasan menyebut jawaban', () => {
     for (const { seed, soal } of semua) {
-      expect(soal.pembahasan.includes(soal.opsi[soal.kunci]), `seed ${seed}`).toBe(true);
+      expect(soal.pembahasan.includes(soal.opsi[soal.kunci!]), `seed ${seed}`).toBe(true);
     }
   });
 });

@@ -1,9 +1,6 @@
-import { SUBTIPE, type Soal, type Subtipe } from './soal';
+import { INFO_MODUL, MODUL, modulDari, SUBTIPE, type Modul, type Soal, type Subtipe } from './soal';
 import type { Jawaban } from './sesi';
 
-/** Nilai ambang batas TIU (KepmenPANRB 674/2026). */
-export const AMBANG_TIU = 80;
-const SOAL_TIU = 35;
 export const KUNCI_HASIL = 'tembusskd:hasil';
 
 /** Hasil sesi terakhir, disimpan agar halaman /hasil bisa menampilkan pembahasan. */
@@ -21,29 +18,46 @@ export interface RincianSubtipe {
   rataDetik: number;
 }
 
+export interface RincianModul {
+  modul: Modul;
+  jumlah: number;
+  /** Nilai modul jika semua soalnya dikerjakan dengan rata-rata poin yang sama. Bukan nilai resmi. */
+  proyeksi: number;
+  lulus: boolean;
+}
+
 const rata = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+const poinDari = (x: Jawaban) => x.poin ?? (x.benar ? 5 : 0);
+/** Akurasi = poin ÷ poin maksimum (5 per soal); untuk TWK/TIU sama dengan benar ÷ jumlah. */
+const akurasiDari = (xs: Jawaban[]) => (xs.length ? xs.reduce((a, x) => a + poinDari(x), 0) / (5 * xs.length) : 0);
 
 export function ringkas(jawaban: Jawaban[]) {
   const benar = jawaban.filter((x) => x.benar).length;
   const kosong = jawaban.filter((x) => x.dipilih === null).length;
-  const akurasi = jawaban.length ? benar / jawaban.length : 0;
-  const proyeksi = Math.round(akurasi * SOAL_TIU) * 5;
   const perSubtipe: RincianSubtipe[] = SUBTIPE.flatMap((subtipe) => {
     const xs = jawaban.filter((x) => x.subtipe === subtipe);
     if (!xs.length) return [];
     const b = xs.filter((x) => x.benar).length;
-    return [{ subtipe, jumlah: xs.length, benar: b, akurasi: b / xs.length, rataDetik: rata(xs.map((x) => x.detik)) }];
+    return [{ subtipe, jumlah: xs.length, benar: b, akurasi: akurasiDari(xs), rataDetik: rata(xs.map((x) => x.detik)) }];
+  });
+  const perModul: RincianModul[] = MODUL.flatMap((modul) => {
+    const xs = jawaban.filter((x) => modulDari(x.subtipe) === modul);
+    if (!xs.length) return [];
+    const { soal, ambang } = INFO_MODUL[modul];
+    // TWK/TIU: nilai kelipatan 5 (jumlah benar × 5); TKP: jumlah poin.
+    const langkah = modul === 'tkp' ? 1 : 5;
+    const proyeksi = Math.round((rata(xs.map(poinDari)) / langkah) * soal) * langkah;
+    return [{ modul, jumlah: xs.length, proyeksi, lulus: proyeksi >= ambang }];
   });
   return {
     benar,
     salah: jawaban.length - benar - kosong,
     kosong,
-    skor: benar * 5,
-    akurasi,
+    skor: jawaban.reduce((a, x) => a + poinDari(x), 0),
+    akurasi: akurasiDari(jawaban),
     rataDetik: rata(jawaban.map((x) => x.detik)),
     perSubtipe,
-    proyeksi,
-    lulus: proyeksi >= AMBANG_TIU,
+    perModul,
   };
 }
 
@@ -66,6 +80,7 @@ const jawabanSah = (x: unknown): x is Jawaban => {
     (SUBTIPE as readonly string[]).includes(j.subtipe) &&
     typeof j.benar === 'boolean' &&
     typeof j.waktu === 'string' &&
+    (j.poin === undefined || (Number.isInteger(j.poin) && j.poin >= 0 && j.poin <= 5)) &&
     Number.isFinite(j.detik) &&
     j.detik >= 0 &&
     (j.dipilih === null || Number.isInteger(j.dipilih))

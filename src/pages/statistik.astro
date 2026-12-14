@@ -36,7 +36,7 @@ import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
 </Base>
 
 <script>
-  import { LABEL_SUBTIPE } from '../lib/soal';
+  import { INFO_MODUL, LABEL_SUBTIPE } from '../lib/soal';
   import { bacaRiwayat, gabungRiwayat, rawan, ringkas } from '../lib/hasil';
   import { KUNCI_RIWAYAT } from '../lib/sesi';
 
@@ -50,7 +50,7 @@ import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
     ($('ekspor') as HTMLButtonElement).disabled = riwayat.length === 0;
     if (riwayat.length) {
       const r = ringkas(riwayat);
-      $('ringkasan').textContent = `${riwayat.length} soal dikerjakan · akurasi ${Math.round(r.akurasi * 100)}% · proyeksi TIU ${r.proyeksi}`;
+      $('ringkasan').textContent = `${riwayat.length} soal dikerjakan · akurasi ${Math.round(r.akurasi * 100)}% · proyeksi ${r.perModul.map((m) => `${INFO_MODUL[m.modul].label} ${m.proyeksi}`).join(', ')}`;
 
       $('drill').hidden = !r.perSubtipe.some(rawan);
 

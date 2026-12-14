@@ -1,4 +1,4 @@
-import { SUBTIPE, type Soal, type Subtipe } from './soal';
+import { modulDari, poin, SUBTIPE, type Soal, type Subtipe } from './soal';
 import { buatSoal as buatBerhitung } from './generator/berhitung';
 import { buatSoal as buatDeret } from './generator/deret-angka';
 import { buatSoal as buatPerbandingan } from './generator/perbandingan-kuantitatif';
@@ -17,7 +17,10 @@ export interface Jawaban {
   soalId: string;
   subtipe: Subtipe;
   dipilih: number | null;
+  /** TKP: poin 5. */
   benar: boolean;
+  /** Poin 0–5; tidak ada di riwayat lama (sebelum TKP), dihitung dari `benar`. */
+  poin?: number;
   detik: number;
   waktu: string;
 }
@@ -52,7 +55,7 @@ export function subtipeTersedia(manual: Soal[]): Subtipe[] {
 
 export function buatSesi(pilihan: Pilihan, manual: Soal[], seed: number, nowMs: number, rawan: Subtipe[] = []): Sesi {
   const rng = buatRng(seed);
-  const cakupan: readonly Subtipe[] = pilihan === 'campuran' ? SUBTIPE : pilihan === 'rawan' ? rawan : [pilihan];
+  const cakupan: readonly Subtipe[] = pilihan === 'campuran' ? SUBTIPE.filter((t) => modulDari(t) === 'tiu') : pilihan === 'rawan' ? rawan : [pilihan];
   const gens = cakupan.flatMap((t) => GENERATOR[t] ?? []);
   const pool = rng.acak(manual.filter((s) => cakupan.includes(s.subtipe)));
   // Bila ada generator, separuh sesi campuran dari soal manual; sisanya dari generator.
@@ -98,7 +101,8 @@ export function selesai(s: Sesi, nowMs: number, waktu: string): Jawaban[] {
     soalId: q.id,
     subtipe: q.subtipe,
     dipilih: s.dipilih[i]!,
-    benar: s.dipilih[i] === q.kunci,
+    benar: poin(q, s.dipilih[i]!) === 5,
+    poin: poin(q, s.dipilih[i]!),
     detik: Math.round(detik[i]! * 10) / 10,
     waktu,
   }));

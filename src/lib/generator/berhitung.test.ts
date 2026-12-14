@@ -21,7 +21,7 @@ describe('buatSoal berhitung', () => {
   it('kunci sama dengan hasil hitung ulang ekspresi', () => {
     for (const { seed, soal } of semua) {
       const hasil = hitung(soal.pertanyaan);
-      expect(Math.abs(hasil - angka(soal.opsi[soal.kunci]!)), `seed ${seed}: ${soal.pertanyaan}`).toBeLessThan(1e-9);
+      expect(Math.abs(hasil - angka(soal.opsi[soal.kunci!]!)), `seed ${seed}: ${soal.pertanyaan}`).toBeLessThan(1e-9);
     }
   });
 
@@ -42,7 +42,7 @@ describe('buatSoal berhitung', () => {
 
   it('pembahasan menyebut jawaban', () => {
     for (const { seed, soal } of semua) {
-      expect(soal.pembahasan.includes(soal.opsi[soal.kunci]!), `seed ${seed}`).toBe(true);
+      expect(soal.pembahasan.includes(soal.opsi[soal.kunci!]!), `seed ${seed}`).toBe(true);
     }
   });
 });

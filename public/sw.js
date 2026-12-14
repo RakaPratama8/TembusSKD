@@ -1,5 +1,5 @@
 // Service worker TembusSKD: situs tetap bisa dipakai saat offline.
-// __VERSI__ dan __ASET__ diisi saat build (astro.config.mjs) dengan daftar semua berkas di dist.
+// Versi dan daftar aset di bawah diisi saat build (astro.config.mjs) dengan semua berkas di dist.
 const VERSI = '__VERSI__';
 const ASET = __ASET__;
 

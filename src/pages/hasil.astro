@@ -134,7 +134,7 @@ import { TRAKTIR_URL } from '../lib/config';
             const tanda = q.skor
               ? ` ${q.skor[k]} poin${k === j.dipilih ? ' · jawabanmu' : ''}`
               : terbaik ? ' ✓ kunci' : k === j.dipilih ? ' ✗ jawabanmu' : '';
-            const li = el('li', terbaik ? 'kunci' : k === j.dipilih ? 'salah' : '', `${HURUF[k]}. `, ...(q.gambar ? [figur(q.gambar.opsi[k]!), ` ${teks}`] : [teks]));
+            const li = el('li', terbaik ? 'kunci' : k === j.dipilih ? 'salah' : '', `${HURUF[k]}. `, ...(q.gambar ? [figur(q.gambar.opsi[k]!), el('span', 'alt', teks)] : [teks]));
             if (tanda) li.append(el('span', 'tanda', tanda));
             return li;
           }),
@@ -285,6 +285,11 @@ import { TRAKTIR_URL } from '../lib/config';
   }
   .pembahasan :global(.opsi li) {
     padding: 0.25rem 0;
+  }
+  /* Opsi figural: gambar di atas, teks alternatifnya di bawah dengan huruf kecil. */
+  .pembahasan :global(.opsi .alt) {
+    display: block;
+    font-size: 0.875rem;
   }
   .pembahasan :global(.opsi li.kunci) {
     color: #2e7d4f;

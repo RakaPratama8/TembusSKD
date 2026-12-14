@@ -40,6 +40,8 @@ export interface Sesi {
   aktif: number;
   /** Waktu (ms) soal aktif mulai dilihat. */
   masukMs: number;
+  /** Soal yang ditandai ragu-ragu (seperti CAT BKN); tidak memengaruhi nilai. */
+  ragu: boolean[];
   /** Batas waktu sesi (detik); sesi berhenti otomatis saat habis. */
   batasDetik?: number;
 }
@@ -108,6 +110,7 @@ export function buatSesi(
     soal,
     dipilih: soal.map(() => null),
     detik: soal.map(() => 0),
+    ragu: soal.map(() => false),
     aktif: 0,
     masukMs: nowMs,
     ...(pilihan === 'simulasi' && { batasDetik: opsi.menit * 60 }),
@@ -118,6 +121,13 @@ export function pilih(s: Sesi, opsi: number | null): Sesi {
   const dipilih = [...s.dipilih];
   dipilih[s.aktif] = opsi;
   return { ...s, dipilih };
+}
+
+/** Balik tanda ragu-ragu pada soal aktif. */
+export function tandaiRagu(s: Sesi): Sesi {
+  const ragu = [...s.ragu];
+  ragu[s.aktif] = !ragu[s.aktif];
+  return { ...s, ragu };
 }
 
 function catatWaktu(s: Sesi, nowMs: number): number[] {
@@ -158,7 +168,8 @@ export function pulihkan(json: string | null, nowMs: number): Sesi | null {
     const n = s.soal?.length;
     const ok =
       Array.isArray(s.soal) && n > 0 && s.dipilih?.length === n && s.detik?.length === n && Number.isInteger(s.aktif) && s.aktif >= 0 && s.aktif < n;
-    return ok ? { ...s, masukMs: nowMs } : null;
+    // Sesi tersimpan sebelum ada fitur ragu-ragu belum punya `ragu`.
+    return ok ? { ...s, ragu: s.ragu?.length === n ? s.ragu : s.soal.map(() => false), masukMs: nowMs } : null;
   } catch {
     return null;
   }

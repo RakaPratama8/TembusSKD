@@ -17,13 +17,20 @@ const manual = await soalManual();
     <details id="daftar" open>
       <summary id="ringkas-nomor">Daftar soal</summary>
       <nav id="nomor" aria-label="Nomor soal"></nav>
+      <ul class="legenda" aria-hidden="true">
+        <li><span class="contoh terjawab"></span>Terjawab</li>
+        <li><span class="contoh ragu"></span>Ragu-ragu</li>
+        <li><span class="contoh"></span>Belum</li>
+      </ul>
     </details>
+    <p id="umum" class="sr-only" aria-live="polite"></p>
 
     <p id="posisi" class="redup"></p>
     <p id="pertanyaan" class="pertanyaan"></p>
     <div id="gambar"></div>
     <div id="opsi" role="radiogroup" aria-labelledby="pertanyaan"></div>
 
+    <button id="ragu" type="button" class="lebar" aria-pressed="false">Ragu-ragu</button>
     <div class="baris-teks">
       <button id="kosongkan" type="button" class="teks">Kosongkan jawaban</button>
       <a id="lapor" class="teks" target="_blank" rel="noopener" hidden>Laporkan soal</a>
@@ -52,6 +59,7 @@ const manual = await soalManual();
     pulihkan,
     selesai,
     subtipeTersedia,
+    tandaiRagu,
     totalDetik,
     type Pilihan,
     type Sesi,
@@ -117,8 +125,9 @@ const manual = await soalManual();
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = String(i + 1);
-        b.className = [i === sesi.aktif && 'aktif', sesi.dipilih[i] !== null && 'terjawab'].filter(Boolean).join(' ');
-        b.setAttribute('aria-label', `Soal ${i + 1}${sesi.dipilih[i] !== null ? ', terjawab' : ''}`);
+        const status = sesi.ragu[i] ? 'ragu' : sesi.dipilih[i] !== null ? 'terjawab' : '';
+        b.className = [i === sesi.aktif && 'aktif', status].filter(Boolean).join(' ');
+        b.setAttribute('aria-label', `Soal ${i + 1}${status === 'ragu' ? ', ragu-ragu' : status ? ', terjawab' : ''}`);
         if (i === sesi.aktif) b.setAttribute('aria-current', 'true');
         b.onclick = () => ubah(pindah(sesi, i, Date.now()));
         return b;
@@ -142,6 +151,8 @@ const manual = await soalManual();
     );
 
     $<HTMLButtonElement>('kosongkan').disabled = sesi.dipilih[sesi.aktif] === null;
+    $('ragu').setAttribute('aria-pressed', String(sesi.ragu[sesi.aktif]));
+    $('ragu').textContent = sesi.ragu[sesi.aktif] ? 'Batal ragu-ragu' : 'Ragu-ragu';
     const lapor = urlLapor(q.id);
     const tautan = $<HTMLAnchorElement>('lapor');
     tautan.hidden = !lapor;
@@ -166,15 +177,21 @@ const manual = await soalManual();
     $('timer').setAttribute('aria-label', 'Sisa waktu');
     $('timer').textContent = mmss(Math.max(0, sisa));
     $('timer').classList.toggle('mepet', sisa <= 5 * 60);
+    // Timer tidak dibacakan tiap detik; pembaca layar cukup diberi tahu sekali di 5 dan 1 menit terakhir.
+    const pesan = sisa <= 60 ? 'Sisa waktu 1 menit.' : sisa <= 5 * 60 ? 'Sisa waktu 5 menit.' : '';
+    if (sisa > 0 && pesan && $('umum').textContent !== pesan) $('umum').textContent = pesan;
     if (sisa <= 0) akhiri();
   }
 
   $('kosongkan').onclick = () => ubah(pilih(sesi, null));
+  $('ragu').onclick = () => ubah(tandaiRagu(sesi));
   $('sebelumnya').onclick = () => ubah(pindah(sesi, sesi.aktif - 1, Date.now()));
   $('berikutnya').onclick = () => ubah(pindah(sesi, sesi.aktif + 1, Date.now()));
   $('selesai').onclick = () => {
     const kosong = sesi.dipilih.filter((d) => d === null).length;
-    if (kosong > 0 && !confirm(`Masih ada ${kosong} soal kosong. Selesai sekarang?`)) return;
+    const ragu = sesi.ragu.filter(Boolean).length;
+    const catatan = [kosong && `${kosong} soal kosong`, ragu && `${ragu} soal ditandai ragu-ragu`].filter(Boolean).join(' dan ');
+    if (catatan && !confirm(`Masih ada ${catatan}. Selesai sekarang?`)) return;
     akhiri();
   };
 
@@ -239,9 +256,45 @@ const manual = await soalManual();
   #nomor :global(button) {
     padding: 0;
   }
-  #nomor :global(button.terjawab) {
+  /* Status grid dibedakan bentuk garis, bukan warna saja: terjawab garis tebal, ragu-ragu garis putus. */
+  #nomor :global(button.terjawab),
+  .contoh.terjawab {
     background: var(--utama-muda);
-    border-color: var(--utama);
+    border: 2px solid var(--utama);
+  }
+  #nomor :global(button.ragu),
+  .contoh.ragu {
+    background: #fff4d6;
+    border: 2px dashed #8a5a00;
+  }
+  .legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    color: var(--redup);
+  }
+  .legenda li {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .contoh {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--garis-kontrol);
+    background: #fff;
+  }
+  #ragu {
+    margin-top: 0.75rem;
+  }
+  #ragu[aria-pressed='true'] {
+    background: #fff4d6;
+    border: 2px dashed #8a5a00;
   }
   #nomor :global(button.aktif) {
     outline: 2px solid var(--teks);
@@ -269,8 +322,14 @@ const manual = await soalManual();
   }
   #opsi :global(button[aria-checked='true']) {
     background: var(--utama-muda);
-    border-color: var(--utama);
+    border: 2px solid var(--utama);
     font-weight: 600;
+  }
+  /* Penanda bentuk selain warna: lingkaran huruf terisi. */
+  #opsi :global(button[aria-checked='true'] .huruf) {
+    background: var(--utama);
+    border-color: var(--utama);
+    color: #fff;
   }
   #opsi :global(.huruf) {
     flex: none;

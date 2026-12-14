@@ -40,6 +40,8 @@ const { title } = Astro.props;
     --teks: #1a1a1a;
     --redup: #5c5c5c;
     --garis: #d4d4d4;
+    /* Batas tombol dan kotak opsi: ≥ 3:1 terhadap latar (WCAG 1.4.11). --garis hanya untuk pemisah dekoratif. */
+    --garis-kontrol: #8a8a8a;
     --latar: #fafafa;
     --utama: #0b5cad;
     --utama-muda: #e6f0fa;
@@ -82,7 +84,7 @@ const { title } = Astro.props;
     font: inherit;
     min-height: 2.75rem;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--garis);
+    border: 1px solid var(--garis-kontrol);
     border-radius: 0.5rem;
     background: #fff;
     color: var(--teks);
@@ -102,6 +104,14 @@ const { title } = Astro.props;
   .tombol:focus-visible {
     outline: 3px solid var(--utama);
     outline-offset: 2px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   /* Soal figural (src/lib/gambar.ts) */
   .deret-gambar {

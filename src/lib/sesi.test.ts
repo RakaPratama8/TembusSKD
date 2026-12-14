@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Soal } from './soal';
-import { buatSesi, JUMLAH_SOAL, komposisi, pilih, pindah, pulihkan, selesai, subtipeTersedia, totalDetik } from './sesi';
+import { buatSesi, JUMLAH_SOAL, komposisi, pilih, tandaiRagu, pindah, pulihkan, selesai, subtipeTersedia, totalDetik } from './sesi';
 
 const manual = (subtipe: Soal['subtipe'], n: number): Soal[] =>
   Array.from({ length: n }, (_, i) => ({
@@ -89,6 +89,19 @@ describe('jawaban dan waktu', () => {
     expect(s.dipilih[0]).toBe(3);
     s = pilih(s, null);
     expect(s.dipilih[0]).toBeNull();
+  });
+
+  it('tanda ragu-ragu bisa dipasang dan dilepas per soal', () => {
+    let s = tandaiRagu(awal());
+    expect(s.ragu).toEqual([true, false, false]);
+    s = tandaiRagu(pindah(s, 2, 0));
+    s = tandaiRagu(pindah(s, 0, 0));
+    expect(s.ragu).toEqual([false, false, true]);
+  });
+
+  it('sesi lama tanpa `ragu` dipulihkan dengan ragu kosong', () => {
+    const { ragu: _r, ...lama } = awal();
+    expect(pulihkan(JSON.stringify(lama), 5)?.ragu).toEqual([false, false, false]);
   });
 
   it('waktu per soal terakumulasi walau bolak-balik', () => {

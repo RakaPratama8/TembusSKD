@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Rina menyimpulkan bahwa membaca buku 30 menit sebelum tidur membuat orang tidur lebih nyenyak. Ia mendasarkan kesimpulan itu pada lima temannya yang merasa tidur lebih nyenyak setelah sebulan rutin membaca sebelum tidur. Pernyataan yang paling memperlemah kesimpulan Rina adalah ....",
+  "opsi": [
+    "Kelima teman Rina menyukai novel.",
+    "Sebagian teman Rina membaca buku elektronik.",
+    "Selama sebulan itu, kelima teman Rina juga berhenti minum kopi pada sore hari.",
+    "Membaca dapat menambah wawasan.",
+    "Kelima teman Rina tidur pada jam yang sama setiap malam."
+  ],
+  "kunci": 2,
+  "pembahasan": "Berhenti minum kopi sore hari adalah penyebab lain yang bisa membuat tidur lebih nyenyak, sehingga peran membaca menjadi diragukan. Opsi lain tidak memberi penjelasan alternatif atas tidur yang lebih nyenyak."
+}

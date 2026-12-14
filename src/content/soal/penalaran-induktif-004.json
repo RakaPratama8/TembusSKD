@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Sebuah dinas menyatakan bahwa program bersepeda ke kantor menurunkan tingkat absen karena sakit. Buktinya, pegawai yang mengikuti program memiliki tingkat absen sakit lebih rendah daripada pegawai yang tidak ikut. Pernyataan yang paling memperkuat klaim tersebut adalah ....",
+  "opsi": [
+    "Pegawai yang mengikuti program rata-rata tinggal lebih dekat dengan kantor.",
+    "Sebagian peserta program berhenti bersepeda setelah satu bulan.",
+    "Harga sepeda di kota tersebut naik tahun ini.",
+    "Pegawai yang tidak ikut program lebih sering lembur.",
+    "Sebelum program dimulai, tingkat absen sakit kedua kelompok hampir sama."
+  ],
+  "kunci": 4,
+  "pembahasan": "Jika sebelum program kedua kelompok sama, maka perbedaan setelah program lebih mungkin disebabkan oleh program itu sendiri. Opsi A dan D justru memberi penyebab lain sehingga melemahkan klaim, opsi B juga melemahkan, dan opsi C tidak relevan."
+}

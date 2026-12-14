@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Perpustakaan Kecamatan Cempaka, Melati, dan Kenanga memperpanjang jam buka hingga pukul 20.00. Dalam tiga bulan, jumlah kunjungan pelajar di ketiga perpustakaan itu naik. Perpustakaan Kecamatan Anggrek tidak mengubah jam bukanya, dan jumlah kunjungan pelajarnya hampir tidak berubah. Generalisasi yang paling tepat adalah ....",
+  "opsi": [
+    "Memperpanjang jam buka perpustakaan cenderung meningkatkan kunjungan pelajar.",
+    "Memperpanjang jam buka pasti meningkatkan kunjungan semua jenis pengunjung.",
+    "Pelajar hanya mau datang ke perpustakaan pada malam hari.",
+    "Koleksi buku Perpustakaan Anggrek lebih sedikit daripada perpustakaan lain.",
+    "Kunjungan pelajar hanya dipengaruhi oleh jam buka perpustakaan."
+  ],
+  "kunci": 0,
+  "pembahasan": "Tiga perpustakaan yang memperpanjang jam buka mengalami kenaikan, sedangkan yang tidak mengubah jam buka tidak naik. Generalisasi yang baik bersifat hati-hati (\"cenderung\"). Opsi B dan E terlalu mutlak, opsi C tidak didukung data, dan opsi D tidak dibahas sama sekali."
+}

@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Setiap kali pasar mingguan digelar di alun-alun, kemacetan di Jalan Merdeka meningkat. Pada minggu ketika pasar dipindahkan ke lapangan stadion, lalu lintas di Jalan Merdeka normal, tetapi kemacetan terjadi di jalan sekitar stadion. Kesimpulan yang paling mungkin adalah ....",
+  "opsi": [
+    "Jalan Merdeka selalu macet setiap hari.",
+    "Lapangan stadion terlalu kecil untuk pasar mingguan.",
+    "Kemacetan disebabkan oleh pertandingan di stadion.",
+    "Pasar mingguan sebaiknya ditiadakan.",
+    "Pasar mingguan kemungkinan menjadi salah satu penyebab kemacetan di jalan sekitar lokasinya."
+  ],
+  "kunci": 4,
+  "pembahasan": "Kemacetan berpindah mengikuti lokasi pasar: ada di Jalan Merdeka saat pasar di alun-alun, lalu ada di sekitar stadion saat pasar dipindah. Pola ini menunjukkan pasar mingguan kemungkinan menjadi salah satu penyebab kemacetan. Opsi D adalah saran, bukan kesimpulan dari data."
+}

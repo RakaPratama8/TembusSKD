@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Andi, Bela, dan Citra lulus program magang di sebuah dinas, dan ketiganya cepat beradaptasi ketika diangkat menjadi pegawai di dinas tersebut. Dodi baru saja lulus dari program magang yang sama dan akan diangkat di dinas itu. Kesimpulan yang paling mungkin adalah ....",
+  "opsi": [
+    "Dodi pasti menjadi pegawai paling berprestasi.",
+    "Pegawai yang tidak mengikuti magang pasti lambat beradaptasi.",
+    "Program magang tidak berpengaruh pada adaptasi pegawai.",
+    "Dodi kemungkinan besar akan cepat beradaptasi.",
+    "Dodi akan diangkat lebih cepat daripada Andi, Bela, dan Citra."
+  ],
+  "kunci": 3,
+  "pembahasan": "Analogi: tiga lulusan program yang sama cepat beradaptasi, sehingga Dodi kemungkinan besar juga cepat beradaptasi. Opsi A dan E tidak didukung data, opsi B adalah kesimpulan tentang kelompok yang tidak diamati, dan opsi C bertentangan dengan pola yang ada."
+}

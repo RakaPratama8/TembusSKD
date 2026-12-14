@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Empat kantor yang menerapkan kerja hibrida mencatat kenaikan kepuasan pegawai. Dua kantor layanan tatap muka yang tugasnya tidak memungkinkan kerja jarak jauh tidak menerapkan kerja hibrida, dan kepuasan pegawainya tetap. Kesimpulan yang paling tepat adalah ....",
+  "opsi": [
+    "Kerja hibrida cenderung meningkatkan kepuasan pegawai di kantor yang tugasnya memungkinkan kerja jarak jauh.",
+    "Kantor layanan tatap muka sebaiknya ditutup.",
+    "Kerja hibrida pasti meningkatkan kinerja semua pegawai.",
+    "Pegawai kantor layanan tatap muka tidak puas dengan pekerjaannya.",
+    "Kepuasan pegawai hanya ditentukan oleh lokasi kerja."
+  ],
+  "kunci": 0,
+  "pembahasan": "Kenaikan kepuasan terjadi di kantor yang menerapkan kerja hibrida, sedangkan kantor yang tidak menerapkannya tetap. Kesimpulan yang tepat dibatasi pada kantor yang tugasnya memungkinkan kerja jarak jauh. Opsi C membahas kinerja yang tidak diukur, opsi D bertentangan dengan data \"tetap\", dan opsi E terlalu mutlak."
+}

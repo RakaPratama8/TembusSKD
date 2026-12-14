@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Petani di Desa Sumber, Desa Wates, dan Desa Karang menanam padi varietas tahan kering. Saat kemarau panjang, hasil panen ketiga desa itu tetap stabil. Tahun ini Desa Rejo, yang kondisi tanah dan cuacanya serupa, akan menanam varietas yang sama menjelang kemarau. Kesimpulan yang paling mungkin adalah ....",
+  "opsi": [
+    "Hasil panen Desa Rejo pasti naik dua kali lipat.",
+    "Desa Rejo tidak akan mengalami kemarau tahun ini.",
+    "Hasil panen Desa Rejo kemungkinan besar tetap stabil saat kemarau.",
+    "Varietas tahan kering hanya cocok untuk Desa Sumber, Wates, dan Karang.",
+    "Petani Desa Rejo akan beralih menanam jagung."
+  ],
+  "kunci": 2,
+  "pembahasan": "Ini penalaran analogi: tiga desa dengan kondisi serupa memberi hasil yang sama, sehingga hasil di Desa Rejo kemungkinan besar sama. Kata \"kemungkinan besar\" tepat karena kesimpulan induktif bersifat peluang. Opsi A berlebihan, sedangkan opsi B, D, dan E tidak didukung informasi."
+}

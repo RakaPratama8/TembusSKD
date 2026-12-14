@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Aplikasi layanan pajak daerah versi 1, 2, dan 3 masing-masing mengalami gangguan pada minggu pertama rilis karena lonjakan jumlah pengguna. Versi 4 akan dirilis bulan depan dengan kapasitas server yang sama. Kesimpulan yang paling mungkin adalah ....",
+  "opsi": [
+    "Versi 4 pasti tidak dapat dibuka sama sekali.",
+    "Jumlah pengguna versi 4 akan turun.",
+    "Gangguan pada versi sebelumnya disebabkan oleh kesalahan pengguna.",
+    "Versi 4 tidak perlu dirilis.",
+    "Versi 4 berisiko mengalami gangguan pada minggu pertama rilis."
+  ],
+  "kunci": 4,
+  "pembahasan": "Tiga rilis sebelumnya terganggu karena lonjakan pengguna, dan kapasitas server tidak berubah. Dengan analogi, versi 4 berisiko mengalami gangguan yang sama. Opsi A terlalu mutlak, dan opsi C bertentangan dengan penyebab yang disebutkan."
+}

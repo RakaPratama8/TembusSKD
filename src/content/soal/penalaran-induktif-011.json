@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Dua kelas pelatihan menerima materi yang sama. Peserta kedua kelas dipilih secara acak dan memiliki latar belakang serupa. Kelas A diberi kuis singkat setiap akhir sesi, sedangkan kelas B tidak. Rata-rata nilai ujian akhir kelas A lebih tinggi. Kesimpulan yang paling tepat adalah ....",
+  "opsi": [
+    "Kuis singkat di akhir sesi kemungkinan membantu meningkatkan hasil ujian.",
+    "Peserta kelas A lebih pintar daripada peserta kelas B.",
+    "Materi pelatihan kelas B lebih sulit.",
+    "Kuis singkat pasti meningkatkan nilai setiap peserta.",
+    "Nilai ujian tidak dipengaruhi oleh cara belajar."
+  ],
+  "kunci": 0,
+  "pembahasan": "Peserta dipilih acak dan materinya sama, jadi perbedaan utamanya adalah kuis. Opsi B dan C bertentangan dengan informasi bahwa latar belakang dan materi serupa. Opsi D terlalu mutlak karena data hanya berupa rata-rata kelas."
+}

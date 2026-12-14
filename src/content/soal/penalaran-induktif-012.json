@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Tiga warung makan di dekat kampus mulai menyediakan pembayaran nontunai. Dalam dua bulan, jumlah pembeli dari kalangan mahasiswa di ketiga warung itu naik. Generalisasi yang paling tepat adalah ....",
+  "opsi": [
+    "Semua mahasiswa tidak pernah membawa uang tunai.",
+    "Menyediakan pembayaran nontunai cenderung menarik lebih banyak pembeli mahasiswa ke warung di dekat kampus.",
+    "Warung yang tidak menyediakan pembayaran nontunai pasti tutup.",
+    "Pembayaran nontunai menurunkan harga makanan.",
+    "Hanya tiga warung itu yang disukai mahasiswa."
+  ],
+  "kunci": 1,
+  "pembahasan": "Pola pada tiga warung mendukung generalisasi yang hati-hati: pembayaran nontunai cenderung menarik pembeli mahasiswa. Opsi A dan C terlalu mutlak, opsi D tidak dibahas, dan opsi E tidak didukung data."
+}

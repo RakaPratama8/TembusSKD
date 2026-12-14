@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Setelah lampu jalan baru dipasang di Kelurahan Mawar, kasus pencurian sepeda motor di kelurahan itu turun 40%. Lurah menyimpulkan bahwa lampu jalan baru menurunkan pencurian. Pernyataan yang paling memperlemah kesimpulan tersebut adalah ....",
+  "opsi": [
+    "Lampu jalan baru memakai tenaga surya.",
+    "Di kelurahan tetangga yang tidak memasang lampu baru, kasus pencurian tidak turun.",
+    "Warga merasa lebih aman berjalan pada malam hari.",
+    "Pada waktu yang sama, Kelurahan Mawar juga menambah pos ronda dan patroli malam.",
+    "Penurunan kasus pencurian terutama terjadi pada malam hari."
+  ],
+  "kunci": 3,
+  "pembahasan": "Penambahan pos ronda dan patroli pada waktu yang sama adalah penyebab lain yang bisa menjelaskan turunnya pencurian, sehingga kesimpulan bahwa lampu adalah penyebabnya menjadi lemah. Opsi B dan E justru memperkuat, opsi C cenderung mendukung, dan opsi A tidak relevan."
+}

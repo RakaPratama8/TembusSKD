@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Sebuah kantor memiliki 500 pegawai. Dari 50 pegawai yang dipilih secara acak untuk disurvei, 40 orang menyatakan lebih suka rapat daring. Kesimpulan yang paling tepat adalah ....",
+  "opsi": [
+    "Tepat 400 pegawai kantor itu lebih suka rapat daring.",
+    "Semua kantor lain juga lebih suka rapat daring.",
+    "Sebagian besar pegawai kantor itu kemungkinan lebih suka rapat daring.",
+    "Sepuluh pegawai yang disurvei tidak suka rapat sama sekali.",
+    "Hasil survei tidak dapat dipakai untuk menyimpulkan apa pun."
+  ],
+  "kunci": 2,
+  "pembahasan": "Sampel acak menunjukkan 80% responden lebih suka rapat daring, sehingga sebagian besar pegawai kemungkinan juga demikian. Opsi A terlalu pasti untuk hasil sampel, opsi B melampaui populasi yang diteliti, dan opsi D salah tafsir: sepuluh orang itu hanya tidak memilih rapat daring."
+}

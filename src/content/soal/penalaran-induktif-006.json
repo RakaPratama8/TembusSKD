@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Dalam sebuah percobaan di rumah kaca, tanaman cabai, tomat, dan terong yang diberi pupuk kompos tumbuh lebih tinggi daripada tanaman sejenis yang tidak diberi kompos. Kondisi air dan cahaya semua tanaman sama. Generalisasi yang paling tepat adalah ....",
+  "opsi": [
+    "Semua jenis tanaman pasti tumbuh lebih tinggi jika diberi kompos.",
+    "Pemberian kompos cenderung membantu pertumbuhan tanaman sayuran seperti cabai, tomat, dan terong.",
+    "Hanya cabai, tomat, dan terong yang dapat menyerap kompos.",
+    "Tanaman tanpa kompos akan mati.",
+    "Kompos membuat buah cabai dan tomat lebih manis."
+  ],
+  "kunci": 1,
+  "pembahasan": "Ketiga tanaman yang diberi kompos tumbuh lebih tinggi dengan kondisi lain yang sama, sehingga generalisasi yang wajar adalah kompos cenderung membantu pertumbuhan tanaman sejenis. Opsi A terlalu luas, opsi C terlalu sempit, sedangkan opsi D dan E tidak diamati dalam percobaan."
+}

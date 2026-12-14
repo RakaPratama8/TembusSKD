@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Sebuah kantor pelayanan kependudukan menerapkan sistem antrean daring. Setelah itu, rata-rata waktu tunggu warga turun dari 3 jam menjadi 40 menit. Selama periode yang sama, jumlah petugas dan jumlah pemohon per hari tidak berubah. Kesimpulan yang paling tepat adalah ....",
+  "opsi": [
+    "Petugas bekerja dua kali lebih cepat setelah sistem diterapkan.",
+    "Sistem antrean daring kemungkinan menjadi penyebab utama turunnya waktu tunggu.",
+    "Jumlah pemohon per hari berkurang drastis.",
+    "Sistem antrean daring pasti menghapus antrean di semua kantor pelayanan.",
+    "Turunnya waktu tunggu hanya kebetulan."
+  ],
+  "kunci": 1,
+  "pembahasan": "Dua faktor lain yang mungkin berpengaruh, yaitu jumlah petugas dan jumlah pemohon, tetap sama. Perubahan yang terjadi hanyalah sistem antrean daring, sehingga sistem itu kemungkinan menjadi penyebab utama. Opsi C bertentangan dengan data, dan opsi D terlalu luas."
+}

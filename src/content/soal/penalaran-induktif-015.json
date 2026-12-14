@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-induktif",
+  "pertanyaan": "Selama lima tahun terakhir, jumlah pelamar CPNS di sebuah kabupaten selalu naik pada tahun ketika formasi guru dibuka, dan turun pada tahun ketika formasi guru tidak dibuka. Tahun lalu formasi guru tidak dibuka, sedangkan tahun ini formasi guru dibuka. Kesimpulan yang paling mungkin adalah ....",
+  "opsi": [
+    "Jumlah pelamar tahun ini pasti dua kali lipat tahun lalu.",
+    "Formasi guru adalah satu-satunya alasan orang melamar CPNS.",
+    "Jumlah pelamar tahun ini akan sama dengan tahun lalu.",
+    "Jumlah pelamar CPNS di kabupaten itu tahun ini kemungkinan naik dibanding tahun lalu.",
+    "Tahun depan formasi guru tidak akan dibuka."
+  ],
+  "kunci": 3,
+  "pembahasan": "Pola lima tahun menunjukkan jumlah pelamar naik setiap kali formasi guru dibuka. Tahun ini formasi guru dibuka, jadi jumlah pelamar kemungkinan naik. Opsi A dan B terlalu mutlak, sedangkan opsi C bertentangan dengan pola."
+}

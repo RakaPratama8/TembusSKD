@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Semua peserta yang lulus SKD mengikuti SKB. Sebagian pelamar formasi BPS lulus SKD. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Semua pelamar formasi BPS mengikuti SKB.",
+    "Sebagian pelamar formasi BPS mengikuti SKB.",
+    "Semua yang mengikuti SKB adalah pelamar formasi BPS.",
+    "Tidak ada pelamar formasi BPS yang mengikuti SKB.",
+    "Sebagian pelamar formasi BPS tidak lulus SKD."
+  ],
+  "kunci": 1,
+  "pembahasan": "Premis 1: lulus SKD → ikut SKB. Premis 2: sebagian pelamar BPS lulus SKD. Maka sebagian pelamar BPS (yang lulus SKD) ikut SKB. Opsi E tidak pasti: premis tidak menyebut pelamar yang tidak lulus."
+}

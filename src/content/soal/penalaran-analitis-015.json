@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Ujian lima mata pelajaran, yaitu Matematika, Fisika, Kimia, Biologi, dan Bahasa, dijadwalkan dari Senin sampai Jumat, satu mata pelajaran setiap hari. Ketentuannya:\n1) Kimia diujikan tepat sehari setelah Fisika.\n2) Bahasa diujikan pada hari Jumat.\n3) Matematika tidak diujikan pada hari yang berdekatan dengan Bahasa.\n4) Biologi diujikan sebelum Fisika.\n5) Matematika tidak diujikan pada hari Senin.\nMata pelajaran yang diujikan pada hari Rabu adalah ....",
+  "opsi": [
+    "Biologi",
+    "Matematika",
+    "Fisika",
+    "Kimia",
+    "Bahasa"
+  ],
+  "kunci": 2,
+  "pembahasan": "Bahasa di Jumat, jadi Matematika bukan Kamis dan bukan Senin: Matematika di Selasa atau Rabu. Jika Matematika di Rabu, Fisika–Kimia harus di Senin–Selasa, padahal Biologi harus sebelum Fisika. Jadi Matematika di Selasa, Fisika–Kimia di Rabu–Kamis, dan Biologi di Senin."
+}

@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima orang, yaitu Ani, Budi, Cahya, Dini, dan Eko, duduk berjajar di lima kursi bernomor 1 sampai 5 dari kiri ke kanan. Ketentuannya:\n1) Budi duduk di kursi nomor 3.\n2) Ani duduk tepat di sebelah kiri Dini.\n3) Eko tidak duduk di kursi paling ujung.\n4) Cahya duduk di sebelah kanan Budi, tidak harus bersebelahan.\nSiapa yang duduk di kursi nomor 1?",
+  "opsi": [
+    "Budi",
+    "Cahya",
+    "Ani",
+    "Dini",
+    "Eko"
+  ],
+  "kunci": 2,
+  "pembahasan": "Budi di kursi 3, dan Cahya di kanannya (kursi 4 atau 5). Pasangan Ani–Dini harus di kursi 1–2 atau 4–5. Jika di 4–5, Cahya tidak kebagian kursi, jadi Ani di 1 dan Dini di 2. Eko tidak di ujung, jadi Eko di 4 dan Cahya di 5. Urutan: Ani, Dini, Budi, Eko, Cahya."
+}

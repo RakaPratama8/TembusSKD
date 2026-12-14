@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima peserta tes, yaitu Fani, Gilang, Hana, Indra, dan Joko, memperoleh nilai yang berbeda-beda. Diketahui:\n1) Nilai Hana lebih tinggi daripada nilai Gilang.\n2) Nilai Indra lebih rendah daripada nilai Fani, tetapi lebih tinggi daripada nilai Hana.\n3) Joko tidak memperoleh nilai tertinggi maupun terendah.\nPernyataan yang pasti benar adalah ....",
+  "opsi": [
+    "Joko berada di peringkat ketiga.",
+    "Hana berada di peringkat kedua.",
+    "Nilai Gilang lebih tinggi daripada nilai Joko.",
+    "Nilai Indra lebih rendah daripada nilai Joko.",
+    "Fani memperoleh nilai tertinggi."
+  ],
+  "kunci": 4,
+  "pembahasan": "Dari ketentuan 1 dan 2 didapat urutan Fani > Indra > Hana > Gilang. Joko tidak tertinggi maupun terendah, jadi ia berada di antara Fani dan Gilang, tetapi letak pastinya bisa di peringkat 2, 3, atau 4. Fani selalu tertinggi dan Gilang selalu terendah. Opsi lain bergantung pada posisi Joko."
+}

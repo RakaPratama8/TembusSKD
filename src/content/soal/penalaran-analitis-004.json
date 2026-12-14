@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima kantor, yaitu Arsip, Bendahara, Diklat, Perizinan, dan Sekretariat, menempati gedung lima lantai. Setiap lantai ditempati satu kantor. Ketentuannya:\n1) Perizinan berada di lantai 1 agar mudah dijangkau warga.\n2) Sekretariat berada tepat satu lantai di atas Bendahara.\n3) Arsip tidak berada di lantai paling atas.\n4) Diklat berada di atas Sekretariat.\n5) Bendahara tidak berada di lantai 2.\nKantor yang berada di lantai 4 adalah ....",
+  "opsi": [
+    "Arsip",
+    "Bendahara",
+    "Diklat",
+    "Perizinan",
+    "Sekretariat"
+  ],
+  "kunci": 4,
+  "pembahasan": "Perizinan di lantai 1. Pasangan Bendahara–Sekretariat tidak boleh di lantai 2–3 (ketentuan 5) dan tidak boleh di 4–5 karena Diklat harus di atas Sekretariat. Jadi Bendahara di lantai 3 dan Sekretariat di lantai 4. Diklat di lantai 5 dan Arsip di lantai 2."
+}

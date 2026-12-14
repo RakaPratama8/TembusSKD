@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima mobil berwarna merah, putih, hitam, biru, dan abu-abu diparkir berjajar di slot 1 sampai 5. Ketentuannya:\n1) Mobil hitam diparkir di salah satu ujung.\n2) Mobil putih dan mobil biru diparkir bersebelahan.\n3) Mobil merah diparkir di slot 3.\n4) Mobil abu-abu diparkir bersebelahan dengan mobil hitam.\nPernyataan yang pasti benar adalah ....",
+  "opsi": [
+    "Mobil hitam diparkir di slot 1.",
+    "Mobil abu-abu diparkir bersebelahan dengan mobil merah.",
+    "Mobil putih diparkir di salah satu ujung.",
+    "Mobil biru diparkir bersebelahan dengan mobil merah.",
+    "Mobil putih diparkir di slot 4."
+  ],
+  "kunci": 1,
+  "pembahasan": "Mobil hitam di slot 1 atau 5, dan abu-abu tepat di sebelahnya, yaitu slot 2 atau 4. Putih dan biru mengisi dua slot di sisi lain merah. Ada empat susunan yang mungkin, tetapi abu-abu selalu berada di slot 2 atau 4, yaitu bersebelahan dengan merah di slot 3."
+}

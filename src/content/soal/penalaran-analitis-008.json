@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima buku, yaitu kamus, novel, atlas, komik, dan ensiklopedia, diletakkan di rak lima tingkat, satu buku setiap tingkat. Tingkat 1 adalah yang paling atas. Ketentuannya:\n1) Ensiklopedia berada di tingkat paling bawah.\n2) Kamus berada di atas novel.\n3) Komik tidak bersebelahan dengan ensiklopedia.\n4) Atlas berada tepat di bawah kamus.\n5) Komik tidak berada di tingkat paling atas.\nBuku yang berada di tingkat 2 adalah ....",
+  "opsi": [
+    "Atlas",
+    "Kamus",
+    "Novel",
+    "Komik",
+    "Ensiklopedia"
+  ],
+  "kunci": 0,
+  "pembahasan": "Ensiklopedia di tingkat 5, sehingga komik tidak di tingkat 4 dan tidak di tingkat 1: komik di tingkat 2 atau 3. Kamus–atlas berurutan dan novel di bawah kamus. Jika komik di tingkat 2, kamus–atlas di 3–4 dan novel tidak punya tempat di bawah kamus. Jadi komik di tingkat 3, kamus di 1, atlas di 2, dan novel di 4."
+}

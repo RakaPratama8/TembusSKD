@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima anak, yaitu Ayu, Bimo, Cici, Dewa, dan Elsa, diurutkan berdasarkan tinggi badan dan tidak ada yang sama tinggi. Diketahui:\n1) Bimo lebih tinggi daripada Ayu.\n2) Cici lebih pendek daripada Dewa.\n3) Elsa lebih tinggi daripada Bimo, tetapi lebih pendek daripada Dewa.\nPernyataan yang pasti benar adalah ....",
+  "opsi": [
+    "Dewa adalah anak yang paling tinggi.",
+    "Ayu adalah anak yang paling pendek.",
+    "Cici lebih tinggi daripada Elsa.",
+    "Bimo berada di urutan ketiga dari yang tertinggi.",
+    "Elsa berada di urutan kedua dari yang tertinggi."
+  ],
+  "kunci": 0,
+  "pembahasan": "Dari ketentuan 1 dan 3: Dewa > Elsa > Bimo > Ayu. Cici lebih pendek daripada Dewa, tetapi posisinya terhadap Elsa, Bimo, dan Ayu tidak diketahui. Satu-satunya yang pasti adalah Dewa paling tinggi, karena semua anak lain lebih pendek daripadanya."
+}

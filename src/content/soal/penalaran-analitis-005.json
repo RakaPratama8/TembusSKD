@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Enam orang, yaitu Kiki, Lina, Mira, Nino, Oki, dan Putu, mengantre di sebuah loket. Ketentuannya:\n1) Nino berada di urutan ke-2.\n2) Mira berada tepat di belakang Oki.\n3) Putu berada di belakang Lina, tetapi tidak tepat di belakangnya.\n4) Kiki berada di urutan terakhir.\n5) Oki tidak berada tepat di belakang Nino.\nSiapa yang berada di urutan ke-5?",
+  "opsi": [
+    "Oki",
+    "Putu",
+    "Lina",
+    "Mira",
+    "Kiki"
+  ],
+  "kunci": 3,
+  "pembahasan": "Nino di urutan 2 dan Kiki di urutan 6, sehingga tersisa urutan 1, 3, 4, dan 5. Oki tidak boleh di urutan 3, jadi pasangan Oki–Mira berada di urutan 4–5. Lina dan Putu mengisi urutan 1 dan 3, dengan Putu di belakang Lina dan tidak bersebelahan: Lina 1, Putu 3. Urutan ke-5 adalah Mira."
+}

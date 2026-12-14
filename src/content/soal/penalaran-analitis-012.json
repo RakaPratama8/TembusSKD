@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima pegawai, yaitu Lukman, Mega, Nanda, Oka, dan Pras, ditugaskan ke lima kecamatan, yaitu Barat, Timur, Utara, Selatan, dan Tengah, satu orang di setiap kecamatan. Ketentuannya:\n1) Mega bertugas di Kecamatan Utara.\n2) Lukman tidak bertugas di Kecamatan Barat maupun Timur.\n3) Nanda bertugas di Kecamatan Barat atau Selatan.\n4) Oka tidak bertugas di Kecamatan Tengah.\n5) Jika Nanda bertugas di Kecamatan Barat, Pras bertugas di Kecamatan Timur.\nSiapa yang pasti bertugas di Kecamatan Tengah?",
+  "opsi": [
+    "Lukman",
+    "Mega",
+    "Nanda",
+    "Oka",
+    "Pras"
+  ],
+  "kunci": 0,
+  "pembahasan": "Mega di Utara, jadi Lukman di Selatan atau Tengah. Jika Nanda di Barat, Pras di Timur, dan Oka (bukan Tengah) di Selatan, sehingga Lukman di Tengah. Jika Nanda di Selatan, Lukman pasti di Tengah. Pada semua kemungkinan, Lukman bertugas di Kecamatan Tengah."
+}

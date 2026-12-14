@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima pelamar, yaitu Alif, Bunga, Candra, Dian, dan Erik, mengumpulkan berkas secara bergantian. Diketahui:\n1) Bunga mengumpulkan berkas sebelum Candra.\n2) Dian mengumpulkan berkas setelah Alif.\n3) Erik mengumpulkan berkas pada urutan ke-3.\nPernyataan yang tidak mungkin benar adalah ....",
+  "opsi": [
+    "Alif berada di urutan pertama.",
+    "Candra berada di urutan kedua.",
+    "Bunga berada di urutan keempat.",
+    "Dian berada di urutan pertama.",
+    "Alif berada di urutan keempat."
+  ],
+  "kunci": 3,
+  "pembahasan": "Dian harus mengumpulkan setelah Alif, jadi Dian tidak mungkin berada di urutan pertama. Opsi lain mungkin, misalnya Bunga, Candra, Erik, Alif, Dian (opsi B dan E) atau Alif, Dian, Erik, Bunga, Candra (opsi A dan C)."
+}

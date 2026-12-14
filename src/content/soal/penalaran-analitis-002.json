@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Seorang kepala bagian menjadwalkan rapat dengan lima bidang, yaitu Kepegawaian, Logistik, Humas, Pengawasan, dan Teknologi, dari Senin sampai Jumat. Setiap hari hanya ada satu rapat. Ketentuannya:\n1) Rapat dengan bidang Humas dilakukan pada hari Kamis.\n2) Rapat dengan bidang Logistik dilakukan sebelum rapat dengan bidang Kepegawaian.\n3) Rapat dengan bidang Teknologi dilakukan tepat dua hari setelah rapat dengan bidang Logistik.\n4) Rapat dengan bidang Pengawasan tidak dilakukan pada hari Senin.\n5) Rapat dengan bidang Kepegawaian tidak dilakukan pada hari Jumat.\nRapat pada hari Selasa dilakukan dengan bidang ....",
+  "opsi": [
+    "Logistik",
+    "Kepegawaian",
+    "Teknologi",
+    "Pengawasan",
+    "Humas"
+  ],
+  "kunci": 1,
+  "pembahasan": "Kamis sudah terisi Humas, jadi pasangan Logistik–Teknologi hanya bisa Senin–Rabu atau Rabu–Jumat. Jika Rabu–Jumat, Senin dan Selasa diisi Kepegawaian dan Pengawasan; Pengawasan tidak boleh Senin, sehingga Kepegawaian di Senin, padahal Kepegawaian harus setelah Logistik (Rabu). Tidak mungkin. Jadi Logistik Senin dan Teknologi Rabu. Selasa dan Jumat untuk Kepegawaian dan Pengawasan; Kepegawaian tidak boleh Jumat, sehingga Kepegawaian hari Selasa."
+}

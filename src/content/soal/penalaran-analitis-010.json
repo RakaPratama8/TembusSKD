@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima peserta, yaitu Fikri, Gita, Hadi, Intan, dan Joni, akan tampil berurutan dalam lomba pidato. Ketentuannya:\n1) Gita tampil pertama atau terakhir.\n2) Jika Gita tampil pertama, Hadi tampil terakhir.\n3) Intan tampil tepat sebelum Joni.\n4) Fikri tampil di urutan ke-3.\nSiapa yang tampil di urutan ke-2?",
+  "opsi": [
+    "Intan",
+    "Joni",
+    "Hadi",
+    "Gita",
+    "Fikri"
+  ],
+  "kunci": 1,
+  "pembahasan": "Jika Gita pertama, Hadi terakhir dan Fikri ketiga, sehingga Intan–Joni harus di urutan 2 dan 4 yang tidak berurutan. Tidak mungkin. Jadi Gita tampil terakhir. Urutan 1, 2, dan 4 diisi Intan, Joni, dan Hadi; Intan–Joni berurutan di 1–2, dan Hadi di 4. Urutan ke-2 adalah Joni."
+}

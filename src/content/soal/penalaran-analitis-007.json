@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima pegawai, yaitu Rani, Sandi, Tari, Umar, dan Vina, mendapat jadwal piket dari Senin sampai Jumat, satu orang setiap hari. Ketentuannya:\n1) Rani piket sebelum Tari.\n2) Umar piket pada hari Rabu.\n3) Sandi tidak piket pada hari yang berdekatan dengan hari piket Umar.\n4) Vina tidak piket pada hari Senin.\nPernyataan yang tidak mungkin benar adalah ....",
+  "opsi": [
+    "Rani piket pada hari Senin.",
+    "Sandi piket pada hari Jumat.",
+    "Tari piket pada hari Selasa.",
+    "Vina piket pada hari Kamis.",
+    "Tari piket pada hari Senin."
+  ],
+  "kunci": 4,
+  "pembahasan": "Tari harus piket setelah Rani, sehingga Tari tidak mungkin piket pada hari pertama (Senin). Opsi lain mungkin, misalnya Sandi Senin, Rani Selasa, Umar Rabu, Tari Kamis, Vina Jumat; atau Rani Senin, Tari Selasa, Umar Rabu, Vina Kamis, Sandi Jumat."
+}

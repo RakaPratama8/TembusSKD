@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima pelari, yaitu Gani, Hari, Ilham, Jaka, dan Koko, mengikuti lomba lari dan tidak ada yang finis bersamaan. Diketahui:\n1) Hari finis tepat setelah Gani.\n2) Ilham finis sebelum Gani.\n3) Jaka tidak finis pertama dan tidak finis terakhir.\n4) Koko finis setelah Hari.\nPernyataan yang pasti benar adalah ....",
+  "opsi": [
+    "Gani finis kedua.",
+    "Jaka finis keempat.",
+    "Ilham finis pertama.",
+    "Hari finis ketiga.",
+    "Jaka finis sebelum Gani."
+  ],
+  "kunci": 2,
+  "pembahasan": "Urutan yang pasti: Ilham, lalu Gani–Hari berurutan, lalu Koko. Jaka tidak pertama, jadi Ilham finis pertama; Jaka tidak terakhir, jadi Koko terakhir. Jaka bisa di urutan 2 (Gani 3, Hari 4) atau di urutan 4 (Gani 2, Hari 3). Hanya Ilham finis pertama yang benar di kedua kemungkinan."
+}

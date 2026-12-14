@@ -1,0 +1,13 @@
+{
+  "subtipe": "penalaran-analitis",
+  "pertanyaan": "Lima tamu, yaitu Wawan, Yudi, Zaki, Bayu, dan Dodi, menginap di kamar 101 sampai 105, satu orang setiap kamar. Ketentuannya:\n1) Yudi menempati kamar bernomor genap.\n2) Nomor kamar Zaki dan Dodi berurutan.\n3) Wawan menempati kamar 105.\n4) Nomor kamar Bayu lebih kecil daripada nomor kamar Yudi.\n5) Zaki menempati kamar bernomor ganjil.\n6) Dodi tidak menempati kamar 102.\nSiapa yang menempati kamar 103?",
+  "opsi": [
+    "Bayu",
+    "Yudi",
+    "Dodi",
+    "Zaki",
+    "Wawan"
+  ],
+  "kunci": 3,
+  "pembahasan": "Wawan di 105, jadi Zaki (ganjil) di 101 atau 103. Jika Zaki di 101, Dodi harus di 102, padahal dilarang. Jadi Zaki di 103 dan Dodi di 102 atau 104; karena 102 dilarang, Dodi di 104. Yudi di kamar genap yang tersisa, yaitu 102, dan Bayu di 101."
+}

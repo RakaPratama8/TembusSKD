@@ -52,7 +52,7 @@ export const LABEL_SUBTIPE: Record<Subtipe, string> = {
   integritas: 'Integritas',
   'bela-negara': 'Bela Negara',
   'pilar-negara': 'Pilar Negara',
-  'bahasa-negara': 'Bahasa Negara',
+  'bahasa-negara': 'Bahasa Indonesia',
   'pelayanan-publik': 'Pelayanan Publik',
   'jejaring-kerja': 'Jejaring Kerja',
   'sosial-budaya': 'Sosial Budaya',
@@ -92,6 +92,12 @@ export const soalSchema = z
   .refine((s) => (modulDari(s.subtipe) === 'tkp' ? s.skor && s.kunci === undefined : s.kunci !== undefined && !s.skor), {
     message: 'soal TKP wajib `skor` tanpa `kunci`; soal TWK/TIU wajib `kunci` tanpa `skor`',
   });
+
+/** Soal bacaan: paragraf terakhir (dipisah baris kosong) adalah pertanyaan, paragraf sebelumnya teks bacaan. */
+export function pisahBacaan(teks: string): { bacaan: string | null; tanya: string } {
+  const i = teks.lastIndexOf('\n\n');
+  return i < 0 ? { bacaan: null, tanya: teks } : { bacaan: teks.slice(0, i), tanya: teks.slice(i + 2) };
+}
 
 /** Poin satu jawaban: TKP = skor opsi terpilih, TWK/TIU = 5 jika benar. Kosong = 0. */
 export const poin = (q: Pick<Soal, 'kunci' | 'skor'>, dipilih: number | null): number =>

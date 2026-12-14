@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Bacalah teks berikut.\n\nBanyak desa kini memiliki situs web sendiri. Melalui situs itu, warga dapat membaca rencana anggaran, jadwal posyandu, hingga laporan pembangunan jalan. Keterbukaan ini membuat warga lebih mudah mengawasi penggunaan dana desa. Namun, manfaat tersebut baru terasa jika informasi diperbarui secara rutin dan ditulis dengan bahasa yang mudah dipahami.\n\nGagasan utama paragraf tersebut adalah ....",
+  "opsi": [
+    "Situs web desa berisi jadwal posyandu dan laporan pembangunan jalan.",
+    "Warga desa wajib mengawasi penggunaan dana desa setiap bulan.",
+    "Situs web desa membantu keterbukaan informasi asalkan dikelola dengan baik.",
+    "Bahasa yang mudah dipahami lebih penting daripada isi informasi.",
+    "Banyak desa belum memperbarui situs webnya secara rutin."
+  ],
+  "kunci": 2,
+  "pembahasan": "Kalimat pertama sampai ketiga menyebut manfaat situs web desa bagi keterbukaan, dan kalimat terakhir memberi syaratnya (diperbarui rutin, bahasa mudah). Gagasan yang merangkum keduanya adalah opsi C. Opsi A hanya rincian isi situs. Opsi B dan D tidak dinyatakan dalam teks. Opsi E tidak dinyatakan: teks hanya menyebut syarat, bukan fakta bahwa banyak desa lalai."
+}

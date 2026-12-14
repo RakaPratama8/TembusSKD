@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { modulDari, poin, soalSchema } from './soal';
+import { modulDari, pisahBacaan, poin, soalSchema } from './soal';
 
 const valid = {
   subtipe: 'silogisme',
@@ -8,6 +8,13 @@ const valid = {
   kunci: 0,
   pembahasan: 'x',
 };
+
+describe('pisahBacaan', () => {
+  it('memisah teks bacaan dari pertanyaan di paragraf terakhir', () => {
+    expect(pisahBacaan('Bacalah.\n\nTeks satu.\nlanjut\n\nTanya?')).toEqual({ bacaan: 'Bacalah.\n\nTeks satu.\nlanjut', tanya: 'Tanya?' });
+    expect(pisahBacaan('Premis 1\nPremis 2')).toEqual({ bacaan: null, tanya: 'Premis 1\nPremis 2' });
+  });
+});
 
 describe('soalSchema', () => {
   it('menerima soal valid', () => {

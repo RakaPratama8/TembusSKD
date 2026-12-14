@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Bacalah teks berikut.\n\n(1) Para nelayan di pesisir utara mulai memakai aplikasi cuaca dari lembaga pemerintah. (2) Aplikasi itu memuat perkiraan tinggi gelombang dan arah angin setiap enam jam. (3) Dengan informasi tersebut, mereka dapat menentukan waktu melaut yang lebih aman. (4) Sebelumnya, mereka hanya mengandalkan pengalaman membaca tanda alam.\n\nKata \"mereka\" pada kalimat (3) merujuk pada ....",
+  "opsi": [
+    "lembaga pemerintah",
+    "para nelayan di pesisir utara",
+    "pembuat aplikasi cuaca",
+    "warga yang membaca tanda alam",
+    "petugas pengukur gelombang"
+  ],
+  "kunci": 1,
+  "pembahasan": "Kalimat (1) memperkenalkan para nelayan sebagai pihak yang memakai aplikasi, dan kalimat (3) menjelaskan manfaat aplikasi bagi pemakainya, yaitu menentukan waktu melaut. Jadi \"mereka\" merujuk pada para nelayan di pesisir utara. Lembaga pemerintah dan pembuat aplikasi tidak melaut. Opsi D dan E tidak disebut sebagai pihak dalam teks."
+}

@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Bacalah teks berikut.\n\nPemerintah kota membuka layanan pengaduan melalui aplikasi pesan. Setiap aduan diberi nomor tiket dan wajib ditanggapi petugas paling lambat tiga hari kerja. Jika aduan menyangkut keselamatan, seperti lampu lalu lintas mati atau pohon tumbang, petugas harus datang ke lokasi pada hari yang sama. Warga dapat memantau perkembangan aduannya dengan nomor tiket tersebut.\n\nPernyataan yang sesuai dengan isi teks adalah ....",
+  "opsi": [
+    "Aduan tentang pohon tumbang harus didatangi petugas pada hari aduan masuk.",
+    "Semua aduan wajib diselesaikan dalam tiga hari kerja.",
+    "Warga harus datang ke kantor untuk mengambil nomor tiket.",
+    "Aduan tentang lampu lalu lintas ditanggapi paling lambat tiga hari kerja.",
+    "Layanan pengaduan hanya menerima aduan yang menyangkut keselamatan."
+  ],
+  "kunci": 0,
+  "pembahasan": "Teks menyatakan aduan keselamatan (contohnya pohon tumbang) harus didatangi pada hari yang sama, jadi opsi A sesuai. Opsi B keliru karena tiga hari kerja adalah batas menanggapi, bukan menyelesaikan. Opsi C keliru karena nomor tiket diberikan lewat aplikasi. Opsi D keliru karena lampu lalu lintas mati termasuk aduan keselamatan yang ditangani hari itu juga. Opsi E keliru karena layanan menerima semua aduan."
+}

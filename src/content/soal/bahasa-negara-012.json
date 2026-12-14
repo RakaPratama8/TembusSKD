@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Bacalah teks berikut.\n\nSeorang penulis berpendapat bahwa rapat daring sebaiknya menggantikan semua rapat tatap muka di instansi pemerintah. Alasannya, rapat daring menghemat biaya perjalanan dan waktu. Ia mencontohkan satu kantor dinas yang berhasil memangkas anggaran perjalanan dinas hingga separuh setelah beralih ke rapat daring.\n\nKelemahan utama argumen penulis adalah ....",
+  "opsi": [
+    "Penulis tidak menyebutkan nama kantor dinas yang dijadikan contoh.",
+    "Penulis tidak menjelaskan aplikasi rapat daring yang digunakan.",
+    "Penulis menarik kesimpulan untuk semua instansi hanya dari satu contoh.",
+    "Penulis tidak menyebutkan besar anggaran perjalanan dinas.",
+    "Penulis menyetujui penghematan biaya perjalanan."
+  ],
+  "kunci": 2,
+  "pembahasan": "Penulis menyimpulkan bahwa \"semua\" rapat tatap muka sebaiknya diganti, tetapi buktinya hanya satu kantor dinas. Itu generalisasi yang tergesa-gesa (opsi C). Nama kantor, aplikasi, dan besar anggaran (opsi A, B, D) hanyalah rincian yang tidak mengubah kekuatan penalaran. Opsi E bukan kelemahan argumen."
+}

@@ -52,6 +52,7 @@ const ikonTema = {
 
       <section class="soal" aria-labelledby="pertanyaan">
         <span id="subtipe" class="subtipe"></span>
+        <p id="bacaan" class="bacaan" hidden></p>
         <p id="pertanyaan" class="pertanyaan"></p>
         <div id="gambar"></div>
         <div id="opsi" class="opsi" role="radiogroup" aria-labelledby="pertanyaan"></div>
@@ -99,7 +100,7 @@ const ikonTema = {
 <script>
   import { urlLapor } from '../lib/config';
   import { figur, gambarPertanyaan } from '../lib/gambar';
-  import { INFO_MODUL, LABEL_SUBTIPE, modulDari, type Modul, type Soal } from '../lib/soal';
+  import { INFO_MODUL, LABEL_SUBTIPE, modulDari, pisahBacaan, type Modul, type Soal } from '../lib/soal';
   import { bacaRiwayat, soalSalah, subtipeRawan } from '../lib/hasil';
   import {
     KUNCI_RIWAYAT,
@@ -198,7 +199,10 @@ const ikonTema = {
     $('judul').textContent = judulPilihan(pilihan);
     $('posisi').textContent = `Soal ${sesi.aktif + 1} dari ${n} · ${modul}`;
     $('subtipe').textContent = LABEL_SUBTIPE[q.subtipe];
-    $('pertanyaan').textContent = q.pertanyaan;
+    const { bacaan, tanya } = pisahBacaan(q.pertanyaan);
+    $('bacaan').textContent = bacaan ?? '';
+    $('bacaan').hidden = !bacaan;
+    $('pertanyaan').textContent = tanya;
     $('gambar').replaceChildren(...gambarPertanyaan(q));
 
     const terjawab = sesi.dipilih.filter((d) => d !== null).length;
@@ -519,6 +523,17 @@ const ikonTema = {
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--redup);
+  }
+.bacaan {
+    margin: 0;
+    padding: 0.875rem 1rem;
+    border-left: 3px solid var(--utama);
+    border-radius: 0 0.5rem 0.5rem 0;
+    background: var(--utama-muda);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
   }
   .pertanyaan {
     margin: 0;

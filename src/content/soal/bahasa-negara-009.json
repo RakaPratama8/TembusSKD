@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Bacalah teks berikut.\n\nPetugas perpustakaan daerah mencatat jumlah pengunjung menurun selama tiga tahun terakhir. Untuk ... minat baca, perpustakaan membuka kelas mendongeng setiap Sabtu dan menyediakan pojok baca di taman kota. Hasilnya, jumlah anggota baru pada semester ini naik dua kali lipat.\n\nKata yang paling tepat untuk mengisi bagian yang rumpang adalah ....",
+  "opsi": [
+    "meredam",
+    "mengukur",
+    "menyaring",
+    "mewariskan",
+    "membangkitkan"
+  ],
+  "kunci": 4,
+  "pembahasan": "Teks membahas upaya mengatasi turunnya pengunjung, sehingga minat baca perlu dihidupkan kembali: kata yang tepat adalah \"membangkitkan\". \"Meredam\" berarti menekan, berlawanan dengan maksud teks. \"Mengukur\" dan \"menyaring\" tidak sesuai dengan kegiatan yang disebut. \"Mewariskan\" tidak cocok dipadukan dengan minat baca dalam konteks ini."
+}

@@ -101,7 +101,7 @@ import { TRAKTIR_URL } from '../lib/config';
   import { KUNCI_HASIL, ringkas, urutTerlemah, type HasilSesi } from '../lib/hasil';
   import { gambarKartu, type IsiKartu } from '../lib/kartu';
   import { judulPilihan, type Pilihan } from '../lib/sesi';
-  import { INFO_MODUL, LABEL_SUBTIPE, modulDari, poin } from '../lib/soal';
+  import { INFO_MODUL, LABEL_SUBTIPE, modulDari, pisahBacaan, poin } from '../lib/soal';
   import { batangSkor, el } from '../lib/tampil';
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -212,7 +212,7 @@ import { TRAKTIR_URL } from '../lib/config';
           'details',
           q.skor ? (j.benar ? 'benar' : j.dipilih === null ? 'kosong' : 'salah') : status.toLowerCase(),
           el('summary', '', el('span', 'label', status), ` Soal ${i + 1} · ${LABEL_SUBTIPE[q.subtipe]} · ${detik(j.detik)}`),
-          el('p', 'tanya', q.pertanyaan),
+          ...(({ bacaan, tanya }) => (bacaan ? [el('p', 'bacaan', bacaan)] : []).concat(el('p', 'tanya', tanya)))(pisahBacaan(q.pertanyaan)),
           ...gambarPertanyaan(q),
           opsi,
           el('p', 'bahas', q.pembahasan),
@@ -507,6 +507,11 @@ import { TRAKTIR_URL } from '../lib/config';
   }
   .pembahasan :global(.kosong .label) {
     background: #4f5b69;
+  }
+  .pembahasan :global(.bacaan) {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    color: var(--redup);
   }
   .pembahasan :global(.tanya) {
     white-space: pre-line;

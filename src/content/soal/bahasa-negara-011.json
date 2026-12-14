@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Bacalah teks berikut.\n\nSebuah kecamatan menerapkan jadwal pengangkutan sampah terpilah: sampah organik diangkut Senin dan Kamis, sampah anorganik setiap Sabtu. Setelah enam bulan, volume sampah yang dikirim ke tempat pembuangan akhir turun 30 persen. Sebagian sampah organik diolah menjadi kompos oleh kelompok warga, sedangkan sampah anorganik dijual ke bank sampah.\n\nSimpulan yang paling tepat berdasarkan teks adalah ....",
+  "opsi": [
+    "Semua kecamatan wajib menerapkan jadwal pengangkutan yang sama.",
+    "Sampah anorganik lebih berbahaya daripada sampah organik.",
+    "Bank sampah menjadi sumber pendapatan utama warga kecamatan.",
+    "Pemilahan sampah yang disertai pengolahan dapat mengurangi sampah yang dibuang ke tempat pembuangan akhir.",
+    "Tempat pembuangan akhir akan kosong dalam enam bulan berikutnya."
+  ],
+  "kunci": 3,
+  "pembahasan": "Teks menyebut pemilahan, pengolahan kompos, dan penjualan ke bank sampah, lalu volume sampah ke tempat pembuangan akhir turun 30 persen; simpulan yang didukung data adalah opsi D. Opsi A berupa saran yang terlalu luas. Opsi B dan C tidak dibahas dalam teks. Opsi E berlebihan karena teks hanya menyebut penurunan 30 persen."
+}

@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Nilai rata-rata 8 peserta pelatihan adalah 75. Setelah satu peserta baru bergabung, nilai rata-rata menjadi 76. Nilai peserta baru tersebut adalah ....",
+  "opsi": [
+    "84",
+    "76",
+    "80",
+    "85",
+    "88"
+  ],
+  "kunci": 0,
+  "pembahasan": "Jumlah nilai 8 peserta = 8 × 75 = 600. Jumlah nilai 9 peserta = 9 × 76 = 684. Nilai peserta baru = 684 − 600 = 84."
+}

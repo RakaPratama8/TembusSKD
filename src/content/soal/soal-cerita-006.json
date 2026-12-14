@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Sebuah koperasi membeli 40 kg beras dengan harga Rp12.000 per kg, lalu menjual seluruhnya dengan harga Rp13.500 per kg. Persentase keuntungan koperasi adalah ....",
+  "opsi": [
+    "10%",
+    "15%",
+    "25%",
+    "11,1%",
+    "12,5%"
+  ],
+  "kunci": 4,
+  "pembahasan": "Untung per kg = Rp13.500 − Rp12.000 = Rp1.500. Persentase untung dihitung dari harga beli: 1.500 : 12.000 × 100% = 12,5%. Jumlah 40 kg tidak memengaruhi persentase. Opsi 11,1% keliru karena dihitung dari harga jual."
+}

@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Dana bantuan sebesar Rp4.500.000 dibagikan kepada tiga kelompok tani, yaitu A, B, dan C, dengan perbandingan 2 : 3 : 4. Bagian kelompok C adalah ....",
+  "opsi": [
+    "Rp1.000.000",
+    "Rp1.500.000",
+    "Rp1.800.000",
+    "Rp2.000.000",
+    "Rp2.250.000"
+  ],
+  "kunci": 3,
+  "pembahasan": "Jumlah perbandingan = 2 + 3 + 4 = 9. Bagian C = 4/9 × Rp4.500.000 = Rp2.000.000."
+}

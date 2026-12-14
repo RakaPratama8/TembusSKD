@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Rani dapat menyelesaikan rekap data seorang diri dalam 10 jam, sedangkan Tono dalam 15 jam. Jika mereka bekerja bersama, rekap data itu selesai dalam waktu ....",
+  "opsi": [
+    "5 jam",
+    "6 jam",
+    "7,5 jam",
+    "12,5 jam",
+    "25 jam"
+  ],
+  "kunci": 1,
+  "pembahasan": "Dalam 1 jam, Rani menyelesaikan 1/10 bagian dan Tono 1/15 bagian. Bersama: 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6 bagian per jam. Jadi pekerjaan selesai dalam 6 jam."
+}

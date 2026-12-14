@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Harga sebuah printer Rp2.500.000. Toko memberi diskon 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Harga yang harus dibayar adalah ....",
+  "opsi": [
+    "Rp1.750.000",
+    "Rp2.000.000",
+    "Rp1.850.000",
+    "Rp1.700.000",
+    "Rp1.800.000"
+  ],
+  "kunci": 4,
+  "pembahasan": "Setelah diskon 20%: 80% × Rp2.500.000 = Rp2.000.000. Setelah diskon tambahan 10%: 90% × Rp2.000.000 = Rp1.800.000. Diskon bertingkat tidak sama dengan diskon 30% sekaligus (Rp1.750.000)."
+}

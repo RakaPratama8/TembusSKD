@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Umur seorang ayah sekarang 4 kali umur anaknya. Lima tahun lagi, umur ayah menjadi 3 kali umur anaknya. Umur anak sekarang adalah ....",
+  "opsi": [
+    "10 tahun",
+    "5 tahun",
+    "8 tahun",
+    "12 tahun",
+    "15 tahun"
+  ],
+  "kunci": 0,
+  "pembahasan": "Misalkan umur anak x, maka umur ayah 4x. Lima tahun lagi: 4x + 5 = 3(x + 5) → 4x + 5 = 3x + 15 → x = 10. Umur anak sekarang 10 tahun (ayah 40 tahun)."
+}

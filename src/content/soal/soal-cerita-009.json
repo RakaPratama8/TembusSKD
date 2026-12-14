@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Sebuah pekerjaan dapat diselesaikan oleh 12 pekerja dalam 15 hari. Agar pekerjaan itu selesai dalam 10 hari, banyak pekerja tambahan yang diperlukan adalah ....",
+  "opsi": [
+    "3 orang",
+    "4 orang",
+    "6 orang",
+    "8 orang",
+    "18 orang"
+  ],
+  "kunci": 2,
+  "pembahasan": "Perbandingan berbalik nilai: 12 × 15 = n × 10, sehingga n = 18 pekerja. Pekerja tambahan = 18 − 12 = 6 orang. Opsi 18 orang adalah jumlah total pekerja, bukan tambahannya."
+}

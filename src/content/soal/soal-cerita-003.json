@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Sebuah mobil dinas berangkat pukul 07.15 dan menempuh jarak 150 km dengan kecepatan rata-rata 60 km/jam tanpa berhenti. Mobil itu tiba di tujuan pukul ....",
+  "opsi": [
+    "09.15",
+    "09.30",
+    "09.45",
+    "10.00",
+    "10.15"
+  ],
+  "kunci": 2,
+  "pembahasan": "Waktu tempuh = jarak : kecepatan = 150 : 60 = 2,5 jam = 2 jam 30 menit. Pukul 07.15 + 2 jam 30 menit = pukul 09.45."
+}

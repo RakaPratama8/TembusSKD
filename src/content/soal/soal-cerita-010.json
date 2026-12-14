@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Dari 240 peserta tes, 60% lulus TWK. Di antara peserta yang lulus TWK, 75% juga lulus TIU. Banyak peserta yang lulus TWK sekaligus TIU adalah ....",
+  "opsi": [
+    "72 orang",
+    "96 orang",
+    "144 orang",
+    "108 orang",
+    "180 orang"
+  ],
+  "kunci": 3,
+  "pembahasan": "Peserta lulus TWK = 60% × 240 = 144 orang. Yang juga lulus TIU = 75% × 144 = 108 orang."
+}

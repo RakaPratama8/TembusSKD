@@ -1,0 +1,13 @@
+{
+  "subtipe": "soal-cerita",
+  "pertanyaan": "Pak Hasan menabung Rp6.000.000 di bank dengan bunga tunggal 6% per tahun. Jumlah tabungan Pak Hasan setelah 8 bulan adalah ....",
+  "opsi": [
+    "Rp6.120.000",
+    "Rp6.240.000",
+    "Rp6.300.000",
+    "Rp6.360.000",
+    "Rp6.480.000"
+  ],
+  "kunci": 1,
+  "pembahasan": "Bunga 8 bulan = 8/12 × 6% × Rp6.000.000 = 4% × Rp6.000.000 = Rp240.000. Jumlah tabungan = Rp6.000.000 + Rp240.000 = Rp6.240.000. Opsi Rp6.360.000 adalah tabungan setelah 12 bulan."
+}

@@ -1,0 +1,8 @@
+{
+  // Situs statis: Worker hanya menyajikan hasil `npm run build` dari ./dist.
+  "name": "tembusskd",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -41,7 +41,7 @@ describe('buatSesi', () => {
 
 describe('subtipeTersedia', () => {
   it('generator + sub-tipe yang punya soal manual, urut sesuai SUBTIPE', () => {
-    expect(subtipeTersedia(manual('silogisme', 1))).toEqual(['deret-angka', 'berhitung', 'silogisme']);
+    expect(subtipeTersedia(manual('silogisme', 1))).toEqual(['deret-angka', 'berhitung', 'perbandingan-kuantitatif', 'silogisme']);
   });
 });
 

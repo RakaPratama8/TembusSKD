@@ -1,6 +1,7 @@
 import { SUBTIPE, type Soal, type Subtipe } from './soal';
 import { buatSoal as buatBerhitung } from './generator/berhitung';
 import { buatSoal as buatDeret } from './generator/deret-angka';
+import { buatSoal as buatPerbandingan } from './generator/perbandingan-kuantitatif';
 import { buatRng } from './generator/rng';
 
 export const JUMLAH_SOAL = 10;
@@ -39,6 +40,7 @@ const tanpaMeta =
 const GENERATOR: Partial<Record<Subtipe, (seed: number) => Soal>> = {
   'deret-angka': tanpaMeta(buatDeret),
   berhitung: tanpaMeta(buatBerhitung),
+  'perbandingan-kuantitatif': tanpaMeta(buatPerbandingan),
 };
 
 export function subtipeTersedia(manual: Soal[]): Subtipe[] {

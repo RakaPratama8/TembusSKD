@@ -1,4 +1,5 @@
 import type { Soal } from '../soal';
+import { susunOpsi, validAngka } from './opsi';
 import { buatRng, type Rng } from './rng';
 
 type PolaDasar = { jenis: 'aritmetika'; a: number; b: number } | { jenis: 'geometri'; a: number; r: number };
@@ -98,8 +99,6 @@ function acakPola(rng: Rng): Pola {
   }
 }
 
-const valid = (n: number) => Number.isInteger(n) && n > 0 && n <= 999_999;
-
 const tanda = (n: number) => (n < 0 ? `− ${-n}` : `+ ${n}`);
 
 function jelaskanDasar(p: PolaDasar): string {
@@ -132,19 +131,6 @@ function jelaskan(p: Pola, deret: number[], tampil: number): string {
   }
 }
 
-/** 4 pengecoh: kesalahan umum (lanjutkan selisih terakhir) lalu angka dekat jawaban. */
-function pengecoh(rng: Rng, deret: number[], tampil: number): number[] {
-  const jawab = deret[tampil]!;
-  const naif = 2 * deret[tampil - 1]! - deret[tampil - 2]!;
-  const dekat = rng.acak([jawab + 1, jawab - 1, jawab + 2, jawab - 2, jawab + 10, jawab - 10]);
-  const hasil: number[] = [];
-  for (const n of [naif, ...dekat, jawab + 3, jawab + 5, jawab + 7]) {
-    if (valid(n) && n !== jawab && !hasil.includes(n)) hasil.push(n);
-    if (hasil.length === 4) break;
-  }
-  return hasil;
-}
-
 export type SoalDeret = Soal & { meta: { pola: Pola; tampil: number } };
 
 export function buatSoal(seed: number): SoalDeret {
@@ -156,17 +142,18 @@ export function buatSoal(seed: number): SoalDeret {
     pola = acakPola(rng);
     tampil = TAMPIL[pola.jenis];
     deret = suku(pola, tampil + 1);
-  } while (!deret.every(valid) || new Set(deret).size < 3);
+  } while (!deret.every(validAngka) || new Set(deret).size < 3);
 
   const jawab = deret[tampil]!;
-  const opsi = rng.acak([jawab, ...pengecoh(rng, deret, tampil)]);
+  const naif = 2 * deret[tampil - 1]! - deret[tampil - 2]!; // lanjutkan selisih terakhir
+  const { opsi, kunci } = susunOpsi(rng, jawab, [naif]);
   return {
     id: `deret-angka:${seed}`,
     sumber: 'generated',
     subtipe: 'deret-angka',
     pertanyaan: `${deret.slice(0, tampil).join(', ')}, ....`,
-    opsi: opsi.map(String),
-    kunci: opsi.indexOf(jawab),
+    opsi,
+    kunci,
     pembahasan: jelaskan(pola, deret, tampil),
     meta: { pola, tampil },
   };

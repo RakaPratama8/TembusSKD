@@ -8,6 +8,7 @@ export const SUBTIPE = [
   'silogisme',
   'penalaran-induktif',
   'penalaran-analitis',
+  'figural',
   'nasionalisme',
   'integritas',
   'bela-negara',
@@ -46,6 +47,7 @@ export const LABEL_SUBTIPE: Record<Subtipe, string> = {
   silogisme: 'Silogisme',
   'penalaran-induktif': 'Penalaran Induktif',
   'penalaran-analitis': 'Penalaran Analitis',
+  figural: 'Figural',
   nasionalisme: 'Nasionalisme',
   integritas: 'Integritas',
   'bela-negara': 'Bela Negara',
@@ -77,6 +79,8 @@ export const soalSchema = z
       .refine((x) => [...x].sort().join() === '1,2,3,4,5', 'skor harus berisi 1–5 masing-masing tepat sekali')
       .optional(),
     pembahasan: z.string().min(1),
+    /** Soal figural: SVG untuk gambar di pertanyaan dan tiap opsi; teks `opsi` menjadi teks alternatifnya. */
+    gambar: z.object({ pertanyaan: z.array(z.string().startsWith('<svg')), opsi: z.array(z.string().startsWith('<svg')).length(5) }).optional(),
   })
   .refine((s) => (modulDari(s.subtipe) === 'tkp' ? s.skor && s.kunci === undefined : s.kunci !== undefined && !s.skor), {
     message: 'soal TKP wajib `skor` tanpa `kunci`; soal TWK/TIU wajib `kunci` tanpa `skor`',

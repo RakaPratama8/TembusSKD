@@ -56,6 +56,7 @@ import { TRAKTIR_URL } from '../lib/config';
 <script>
   import { urlLapor } from '../lib/config';
   import { INFO_MODUL, LABEL_SUBTIPE, poin } from '../lib/soal';
+  import { figur, gambarPertanyaan } from '../lib/gambar';
   import { KUNCI_HASIL, ringkas, type HasilSesi } from '../lib/hasil';
 
   const $ = (id: string) => document.getElementById(id)!;
@@ -133,7 +134,7 @@ import { TRAKTIR_URL } from '../lib/config';
             const tanda = q.skor
               ? ` ${q.skor[k]} poin${k === j.dipilih ? ' · jawabanmu' : ''}`
               : terbaik ? ' ✓ kunci' : k === j.dipilih ? ' ✗ jawabanmu' : '';
-            const li = el('li', terbaik ? 'kunci' : k === j.dipilih ? 'salah' : '', `${HURUF[k]}. ${teks}`);
+            const li = el('li', terbaik ? 'kunci' : k === j.dipilih ? 'salah' : '', `${HURUF[k]}. `, ...(q.gambar ? [figur(q.gambar.opsi[k]!), ` ${teks}`] : [teks]));
             if (tanda) li.append(el('span', 'tanda', tanda));
             return li;
           }),
@@ -143,6 +144,7 @@ import { TRAKTIR_URL } from '../lib/config';
           q.skor ? (j.benar ? 'benar' : j.dipilih === null ? 'kosong' : 'salah') : status.toLowerCase(),
           el('summary', '', el('span', 'label', status), ` Soal ${i + 1} · ${LABEL_SUBTIPE[q.subtipe]} · ${detik(j.detik)}`),
           el('p', 'tanya', q.pertanyaan),
+          ...gambarPertanyaan(q),
           opsi,
           el('p', 'bahas', q.pembahasan),
         );

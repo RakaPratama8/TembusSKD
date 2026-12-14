@@ -103,4 +103,26 @@ const { title } = Astro.props;
     outline: 3px solid var(--utama);
     outline-offset: 2px;
   }
+  /* Soal figural (src/lib/gambar.ts) */
+  .deret-gambar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0.5rem 0;
+  }
+  .figur {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: none;
+    vertical-align: middle;
+  }
+  .figur.tanya {
+    border: 2px dashed currentColor;
+    border-radius: 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
 </style>

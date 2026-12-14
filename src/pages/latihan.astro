@@ -21,6 +21,7 @@ const manual = await soalManual();
 
     <p id="posisi" class="redup"></p>
     <p id="pertanyaan" class="pertanyaan"></p>
+    <div id="gambar"></div>
     <div id="opsi" role="radiogroup" aria-labelledby="pertanyaan"></div>
 
     <div class="baris-teks">
@@ -38,6 +39,7 @@ const manual = await soalManual();
 
 <script>
   import { urlLapor } from '../lib/config';
+  import { figur, gambarPertanyaan } from '../lib/gambar';
   import { INFO_MODUL, LABEL_SUBTIPE, modulDari, type Soal, type Subtipe } from '../lib/soal';
   import { bacaRiwayat, KUNCI_HASIL, subtipeRawan, type HasilSesi } from '../lib/hasil';
   import {
@@ -105,6 +107,7 @@ const manual = await soalManual();
     $('judul').textContent = JUDUL[pilihan] ?? LABEL_SUBTIPE[pilihan as Subtipe];
     $('posisi').textContent = `Soal ${sesi.aktif + 1} dari ${n} · ${INFO_MODUL[modulDari(q.subtipe)].label} · ${LABEL_SUBTIPE[q.subtipe]}`;
     $('pertanyaan').textContent = q.pertanyaan;
+    $('gambar').replaceChildren(...gambarPertanyaan(q));
 
     const terjawab = sesi.dipilih.filter((d) => d !== null).length;
     $('ringkas-nomor').textContent = `Daftar soal · ${terjawab}/${n} terjawab`;
@@ -132,7 +135,7 @@ const manual = await soalManual();
         const huruf = document.createElement('span');
         huruf.className = 'huruf';
         huruf.textContent = HURUF[i]!;
-        b.append(huruf, document.createTextNode(teks));
+        b.append(huruf, q.gambar ? figur(q.gambar.opsi[i]!) : document.createTextNode(teks));
         b.onclick = () => ubah(pilih(sesi, i));
         return b;
       }),

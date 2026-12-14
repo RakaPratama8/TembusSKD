@@ -76,7 +76,7 @@ describe('simulasi', () => {
 
 describe('subtipeTersedia', () => {
   it('generator + sub-tipe yang punya soal manual, urut sesuai SUBTIPE', () => {
-    expect(subtipeTersedia(manual('silogisme', 1))).toEqual(['deret-angka', 'berhitung', 'perbandingan-kuantitatif', 'soal-cerita', 'silogisme']);
+    expect(subtipeTersedia(manual('silogisme', 1))).toEqual(['deret-angka', 'berhitung', 'perbandingan-kuantitatif', 'soal-cerita', 'silogisme', 'figural']);
   });
 });
 

@@ -9,3 +9,6 @@ export const LAPOR_URL = 'https://tally.so/r/2j45KD?soalId={soalId}';
 
 export const urlLapor = (soalId: string, templat = LAPOR_URL): string | null =>
   templat ? templat.replaceAll('{soalId}', encodeURIComponent(soalId)) : null;
+
+/** Token Cloudflare Web Analytics (tanpa cookie; token ini memang publik di halaman). Kosong = tidak dipasang. */
+export const CF_ANALYTICS_TOKEN = '';

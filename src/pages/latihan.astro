@@ -36,7 +36,7 @@ const manual = await soalManual();
 <script>
   import { urlLapor } from '../lib/config';
   import { LABEL_SUBTIPE, SUBTIPE, type Soal } from '../lib/soal';
-  import { bacaRiwayat, KUNCI_HASIL, type HasilSesi } from '../lib/hasil';
+  import { bacaRiwayat, KUNCI_HASIL, subtipeRawan, type HasilSesi } from '../lib/hasil';
   import {
     KUNCI_RIWAYAT,
     KUNCI_SESI,
@@ -56,7 +56,9 @@ const manual = await soalManual();
 
   const manual: Soal[] = JSON.parse($('data-soal').textContent ?? '[]');
   const param = new URLSearchParams(location.search).get('pilih');
-  const sah: string[] = ['campuran', ...subtipeTersedia(manual)];
+  const tersedia = subtipeTersedia(manual);
+  const rawan = subtipeRawan(bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT))).filter((t) => tersedia.includes(t));
+  const sah: string[] = ['campuran', ...tersedia, ...(rawan.length ? ['rawan'] : [])];
   if (!param || !sah.includes(param)) {
     location.replace('/');
     throw new Error(`pilihan tidak sah: ${param}`);
@@ -67,7 +69,7 @@ const manual = await soalManual();
   let sesi: Sesi =
     tersimpan?.pilihan === pilihan
       ? tersimpan
-      : buatSesi(pilihan, manual, Math.floor(Math.random() * 2 ** 31), Date.now());
+      : buatSesi(pilihan, manual, Math.floor(Math.random() * 2 ** 31), Date.now(), rawan);
 
   const simpan = () => localStorage.setItem(KUNCI_SESI, JSON.stringify(sesi));
 
@@ -79,7 +81,8 @@ const manual = await soalManual();
   function tampil() {
     const n = sesi.soal.length;
     const q = sesi.soal[sesi.aktif]!;
-    $('judul').textContent = pilihan === 'campuran' ? 'Campuran' : LABEL_SUBTIPE[pilihan as (typeof SUBTIPE)[number]];
+    $('judul').textContent =
+      pilihan === 'campuran' ? 'Campuran' : pilihan === 'rawan' ? 'Drill rawan' : LABEL_SUBTIPE[pilihan as (typeof SUBTIPE)[number]];
     $('posisi').textContent = `Soal ${sesi.aktif + 1} dari ${n} · ${LABEL_SUBTIPE[q.subtipe]}`;
     $('pertanyaan').textContent = q.pertanyaan;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AMBANG_TIU, bacaRiwayat, rawan, ringkas } from './hasil';
+import { AMBANG_TIU, bacaRiwayat, gabungRiwayat, rawan, ringkas, subtipeRawan } from './hasil';
 import type { Jawaban } from './sesi';
 
 const j = (subtipe: Jawaban['subtipe'], benar: boolean, detik: number, dipilih: number | null = benar ? 0 : 1): Jawaban => ({
@@ -78,5 +78,21 @@ describe('bacaRiwayat', () => {
     expect(bacaRiwayat('bukan json')).toEqual([]);
     expect(bacaRiwayat(JSON.stringify({ a: 1 }))).toEqual([]);
     expect(bacaRiwayat(null)).toEqual([]);
+  });
+});
+
+describe('subtipeRawan', () => {
+  it('mengambil sub-tipe yang rawan saja', () => {
+    const riwayat = [j('silogisme', false, 30), j('silogisme', true, 30), j('berhitung', true, 90), j('deret-angka', true, 20)];
+    expect(subtipeRawan(riwayat)).toEqual(['berhitung', 'silogisme']);
+  });
+});
+
+describe('gabungRiwayat', () => {
+  it('menambah jawaban baru, membuang duplikat, dan mengurutkan menurut waktu', () => {
+    const a = { ...j('silogisme', true, 10), waktu: '2026-12-01T00:00:00Z' };
+    const b = { ...j('berhitung', false, 20), waktu: '2026-12-02T00:00:00Z' };
+    const c = { ...j('deret-angka', true, 30), waktu: '2026-11-30T00:00:00Z' };
+    expect(gabungRiwayat([a, b], [b, c])).toEqual([c, a, b]);
   });
 });

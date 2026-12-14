@@ -39,9 +39,17 @@ describe('buatSesi', () => {
   });
 });
 
+describe('drill rawan', () => {
+  it('hanya memakai sub-tipe rawan, termasuk generatornya', () => {
+    const s = buatSesi('rawan', [...manual('silogisme', 20), ...manual('penalaran-induktif', 20)], 5, 0, ['berhitung', 'silogisme']);
+    expect(s.soal).toHaveLength(JUMLAH_SOAL);
+    expect(new Set(s.soal.map((q) => q.subtipe))).toEqual(new Set(['berhitung', 'silogisme']));
+  });
+});
+
 describe('subtipeTersedia', () => {
   it('generator + sub-tipe yang punya soal manual, urut sesuai SUBTIPE', () => {
-    expect(subtipeTersedia(manual('silogisme', 1))).toEqual(['deret-angka', 'berhitung', 'perbandingan-kuantitatif', 'silogisme']);
+    expect(subtipeTersedia(manual('silogisme', 1))).toEqual(['deret-angka', 'berhitung', 'perbandingan-kuantitatif', 'soal-cerita', 'silogisme']);
   });
 });
 

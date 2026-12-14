@@ -16,63 +16,121 @@ import { RAWAN_AKURASI, RAWAN_DETIK } from '../lib/hasil';
     <p class="redup">
       Sub-tipe ditandai <strong>rawan</strong> jika akurasi di bawah {Math.round(RAWAN_AKURASI * 100)}% atau rata-rata lebih dari {RAWAN_DETIK} detik per soal.
     </p>
+    <a id="drill" class="tombol utama" href="/latihan/?pilih=rawan" hidden>Drill semua sub-tipe rawan</a>
     <ul id="daftar" class="daftar"></ul>
-    <p class="redup">Data tersimpan hanya di perangkat dan browser ini.</p>
+  </section>
+
+  <section class="pindah">
+    <h2>Pindah perangkat</h2>
+    <p class="redup">
+      Data tersimpan hanya di perangkat dan browser ini. Ekspor riwayat sebagai file, lalu impor di perangkat lain; riwayat
+      digabung, tidak ditimpa.
+    </p>
+    <div class="aksi">
+      <button id="ekspor" type="button">Ekspor riwayat</button>
+      <button id="impor" type="button">Impor riwayat</button>
+    </div>
+    <input id="berkas" type="file" accept=".json,application/json" hidden />
+    <p id="pesan" role="status"></p>
   </section>
 </Base>
 
 <script>
   import { LABEL_SUBTIPE } from '../lib/soal';
-  import { bacaRiwayat, rawan, ringkas } from '../lib/hasil';
+  import { bacaRiwayat, gabungRiwayat, rawan, ringkas } from '../lib/hasil';
   import { KUNCI_RIWAYAT } from '../lib/sesi';
 
   const $ = (id: string) => document.getElementById(id)!;
-  const riwayat = bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT));
+  const baca = () => bacaRiwayat(localStorage.getItem(KUNCI_RIWAYAT));
 
-  if (!riwayat.length) {
-    $('kosong').hidden = false;
-  } else {
-    const r = ringkas(riwayat);
-    $('ringkasan').textContent = `${riwayat.length} soal dikerjakan · akurasi ${Math.round(r.akurasi * 100)}% · proyeksi TIU ${r.proyeksi}`;
+  function tampil() {
+    const riwayat = baca();
+    $('kosong').hidden = riwayat.length > 0;
+    $('isi').hidden = riwayat.length === 0;
+    ($('ekspor') as HTMLButtonElement).disabled = riwayat.length === 0;
+    if (riwayat.length) {
+      const r = ringkas(riwayat);
+      $('ringkasan').textContent = `${riwayat.length} soal dikerjakan · akurasi ${Math.round(r.akurasi * 100)}% · proyeksi TIU ${r.proyeksi}`;
 
-    // Sub-tipe rawan di atas agar terlihat lebih dulu.
-    const urut = [...r.perSubtipe].sort((a, b) => Number(rawan(b)) - Number(rawan(a)));
-    $('daftar').append(
-      ...urut.map((s) => {
-        const li = document.createElement('li');
-        li.className = rawan(s) ? 'rawan' : 'aman';
+      $('drill').hidden = !r.perSubtipe.some(rawan);
 
-        const kepala = document.createElement('div');
-        kepala.className = 'kepala';
-        const nama = document.createElement('strong');
-        nama.textContent = LABEL_SUBTIPE[s.subtipe];
-        const label = document.createElement('span');
-        label.className = 'label';
-        label.textContent = rawan(s) ? 'Rawan' : 'Aman';
-        kepala.append(nama, label);
+      // Sub-tipe rawan di atas agar terlihat lebih dulu.
+      const urut = [...r.perSubtipe].sort((a, b) => Number(rawan(b)) - Number(rawan(a)));
+      $('daftar').replaceChildren(
+        ...urut.map((s) => {
+          const li = document.createElement('li');
+          li.className = rawan(s) ? 'rawan' : 'aman';
 
-        const angka = document.createElement('p');
-        angka.textContent = `Akurasi ${Math.round(s.akurasi * 100)}% (${s.benar}/${s.jumlah}) · rata-rata ${Math.round(s.rataDetik)} dtk/soal`;
-        if (s.jumlah < 10) {
-          const catatan = document.createElement('small');
-          catatan.textContent = ` · baru ${s.jumlah} soal, belum cukup untuk disimpulkan`;
-          angka.append(catatan);
-        }
+          const kepala = document.createElement('div');
+          kepala.className = 'kepala';
+          const nama = document.createElement('strong');
+          nama.textContent = LABEL_SUBTIPE[s.subtipe];
+          const label = document.createElement('span');
+          label.className = 'label';
+          label.textContent = rawan(s) ? 'Rawan' : 'Aman';
+          kepala.append(nama, label);
 
-        const latih = document.createElement('a');
-        latih.className = 'tombol';
-        latih.href = `/latihan/?pilih=${s.subtipe}`;
-        latih.textContent = `Latihan ${LABEL_SUBTIPE[s.subtipe]}`;
+          const angka = document.createElement('p');
+          angka.textContent = `Akurasi ${Math.round(s.akurasi * 100)}% (${s.benar}/${s.jumlah}) · rata-rata ${Math.round(s.rataDetik)} dtk/soal`;
+          if (s.jumlah < 10) {
+            const catatan = document.createElement('small');
+            catatan.textContent = ` · baru ${s.jumlah} soal, belum cukup untuk disimpulkan`;
+            angka.append(catatan);
+          }
 
-        li.append(kepala, angka, latih);
-        return li;
-      }),
-    );
-    $('isi').hidden = false;
+          const latih = document.createElement('a');
+          latih.className = 'tombol';
+          latih.href = `/latihan/?pilih=${s.subtipe}`;
+          latih.textContent = `Latihan ${LABEL_SUBTIPE[s.subtipe]}`;
+
+          li.append(kepala, angka, latih);
+          return li;
+        }),
+      );
+    }
   }
+  tampil();
+
+  $('ekspor').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(baca())], { type: 'application/json' }));
+    a.download = `tembusskd-riwayat-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  const berkas = $('berkas') as HTMLInputElement;
+  $('impor').onclick = () => berkas.click();
+  berkas.onchange = async () => {
+    const f = berkas.files?.[0];
+    berkas.value = '';
+    if (!f) return;
+    const masuk = bacaRiwayat(await f.text());
+    if (!masuk.length) {
+      $('pesan').textContent = 'File ini tidak berisi riwayat TembusSKD yang valid.';
+      return;
+    }
+    const lama = baca();
+    const gabung = gabungRiwayat(lama, masuk);
+    localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify(gabung));
+    $('pesan').textContent = `${gabung.length - lama.length} jawaban ditambahkan dari ${masuk.length} jawaban di file.`;
+    tampil();
+  };
 </script>
 
 <style>
+  .pindah {
+    margin-top: 2rem;
+  }
+  .pindah .aksi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  #drill:not([hidden]) {
+    display: flex;
+    margin: 0.75rem 0;
+  }
   .ringkasan {
     font-weight: 600;
   }

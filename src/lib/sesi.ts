@@ -3,12 +3,14 @@ import { buatSoal as buatBerhitung } from './generator/berhitung';
 import { buatSoal as buatDeret } from './generator/deret-angka';
 import { buatSoal as buatPerbandingan } from './generator/perbandingan-kuantitatif';
 import { buatRng } from './generator/rng';
+import { buatSoal as buatCerita } from './generator/soal-cerita';
 
 export const JUMLAH_SOAL = 10;
 export const KUNCI_SESI = 'tembusskd:sesi';
 export const KUNCI_RIWAYAT = 'tembusskd:riwayat';
 
-export type Pilihan = Subtipe | 'campuran';
+/** `rawan`: drill dari sub-tipe berstatus rawan di statistik. */
+export type Pilihan = Subtipe | 'campuran' | 'rawan';
 
 /** Satu jawaban dalam riwayat (localStorage). */
 export interface Jawaban {
@@ -41,16 +43,18 @@ const GENERATOR: Partial<Record<Subtipe, (seed: number) => Soal>> = {
   'deret-angka': tanpaMeta(buatDeret),
   berhitung: tanpaMeta(buatBerhitung),
   'perbandingan-kuantitatif': tanpaMeta(buatPerbandingan),
+  'soal-cerita': tanpaMeta(buatCerita),
 };
 
 export function subtipeTersedia(manual: Soal[]): Subtipe[] {
   return SUBTIPE.filter((t) => GENERATOR[t] || manual.some((s) => s.subtipe === t));
 }
 
-export function buatSesi(pilihan: Pilihan, manual: Soal[], seed: number, nowMs: number): Sesi {
+export function buatSesi(pilihan: Pilihan, manual: Soal[], seed: number, nowMs: number, rawan: Subtipe[] = []): Sesi {
   const rng = buatRng(seed);
-  const gens = pilihan === 'campuran' ? Object.values(GENERATOR) : [GENERATOR[pilihan]].filter((g) => g !== undefined);
-  const pool = rng.acak(manual.filter((s) => pilihan === 'campuran' || s.subtipe === pilihan));
+  const cakupan: readonly Subtipe[] = pilihan === 'campuran' ? SUBTIPE : pilihan === 'rawan' ? rawan : [pilihan];
+  const gens = cakupan.flatMap((t) => GENERATOR[t] ?? []);
+  const pool = rng.acak(manual.filter((s) => cakupan.includes(s.subtipe)));
   // Bila ada generator, separuh sesi campuran dari soal manual; sisanya dari generator.
   const soal = pool.slice(0, gens.length ? Math.floor(JUMLAH_SOAL / 2) : JUMLAH_SOAL);
   for (let i = 0; gens.length && soal.length < JUMLAH_SOAL; i++) {

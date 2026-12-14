@@ -53,6 +53,10 @@ export const RAWAN_DETIK = 70;
 
 export const rawan = (r: RincianSubtipe) => r.akurasi < RAWAN_AKURASI || r.rataDetik > RAWAN_DETIK;
 
+/** Sub-tipe berstatus rawan dari seluruh riwayat, untuk sesi drill. */
+export const subtipeRawan = (riwayat: Jawaban[]): Subtipe[] =>
+  ringkas(riwayat).perSubtipe.filter(rawan).map((r) => r.subtipe);
+
 const jawabanSah = (x: unknown): x is Jawaban => {
   const j = x as Jawaban;
   return (
@@ -61,6 +65,7 @@ const jawabanSah = (x: unknown): x is Jawaban => {
     typeof j.soalId === 'string' &&
     (SUBTIPE as readonly string[]).includes(j.subtipe) &&
     typeof j.benar === 'boolean' &&
+    typeof j.waktu === 'string' &&
     Number.isFinite(j.detik) &&
     j.detik >= 0 &&
     (j.dipilih === null || Number.isInteger(j.dipilih))
@@ -75,4 +80,10 @@ export function bacaRiwayat(json: string | null): Jawaban[] {
   } catch {
     return [];
   }
+}
+
+/** Gabung riwayat impor ke riwayat lama; jawaban yang sama (soal + waktu) tidak dihitung dua kali. */
+export function gabungRiwayat(lama: Jawaban[], baru: Jawaban[]): Jawaban[] {
+  const ada = new Set(lama.map((j) => `${j.soalId}|${j.waktu}`));
+  return [...lama, ...baru.filter((j) => !ada.has(`${j.soalId}|${j.waktu}`))].sort((a, b) => a.waktu.localeCompare(b.waktu));
 }

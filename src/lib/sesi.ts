@@ -1,4 +1,5 @@
 import { SUBTIPE, type Soal, type Subtipe } from './soal';
+import { buatSoal as buatBerhitung } from './generator/berhitung';
 import { buatSoal as buatDeret } from './generator/deret-angka';
 import { buatRng } from './generator/rng';
 
@@ -28,11 +29,16 @@ export interface Sesi {
   masukMs: number;
 }
 
-const GENERATOR: Partial<Record<Subtipe, (seed: number) => Soal>> = {
-  'deret-angka': (seed) => {
-    const { meta: _meta, ...soal } = buatDeret(seed);
+const tanpaMeta =
+  (buat: (seed: number) => Soal & { meta: unknown }) =>
+  (seed: number): Soal => {
+    const { meta: _meta, ...soal } = buat(seed);
     return soal;
-  },
+  };
+
+const GENERATOR: Partial<Record<Subtipe, (seed: number) => Soal>> = {
+  'deret-angka': tanpaMeta(buatDeret),
+  berhitung: tanpaMeta(buatBerhitung),
 };
 
 export function subtipeTersedia(manual: Soal[]): Subtipe[] {

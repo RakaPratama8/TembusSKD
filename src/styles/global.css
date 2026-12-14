@@ -342,6 +342,10 @@ button.ikon {
   gap: 0.375rem;
   margin: 0.5rem 0;
 }
+.kisi-gambar {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--kolom), auto);
+}
 .figur {
   display: inline-flex;
   align-items: center;

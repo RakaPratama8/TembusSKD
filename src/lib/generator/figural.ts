@@ -1,7 +1,7 @@
 import type { Soal } from '../soal';
 import { buatRng, type Rng } from './rng';
 
-export const JENIS_FIGURAL = ['serial', 'analogi', 'ketidaksamaan'] as const;
+export const JENIS_FIGURAL = ['serial', 'analogi', 'matriks', 'ketidaksamaan'] as const;
 type Jenis = (typeof JENIS_FIGURAL)[number];
 
 /** Satu gambar: panah dalam kotak, titik di sudut kotak, kotak polos atau diarsir. */
@@ -57,7 +57,7 @@ const sama = (a: Figur, b: Figur) => deskripsi(a) === deskripsi(b);
 
 function uraiAturan(a: Aturan): string {
   const bagian = [
-    `panah berputar ${Math.abs(a.putar) * 45}° ${a.putar > 0 ? 'searah' : 'berlawanan arah'} jarum jam`,
+    a.putar ? `panah berputar ${Math.abs(a.putar) * 45}° ${a.putar > 0 ? 'searah' : 'berlawanan arah'} jarum jam` : 'arah panah tetap',
     a.tambah ? `titik bertambah ${a.tambah} (setelah 4 kembali ke 1)` : 'jumlah titik tetap',
     a.balik ? 'arsiran kotak berganti' : 'arsiran kotak tetap',
   ];
@@ -91,10 +91,12 @@ const acakAturan = (rng: Rng): Aturan => ({
 interface Draf {
   pertanyaan: string;
   gambar: Figur[];
+  /** Jumlah kolom tata letak gambar pertanyaan (matriks); tanpa nilai berarti satu deret. */
+  kolom?: number;
   jawab: Figur;
   salah: Figur[];
   pembahasan: string;
-  meta: { jenis: Jenis; aturan?: Aturan; figur: Figur[] };
+  meta: { jenis: Jenis; aturan?: Aturan; aturanKolom?: Aturan; figur: Figur[] };
 }
 
 function serial(rng: Rng): Draf {
@@ -129,6 +131,32 @@ function analogi(rng: Rng): Draf {
   };
 }
 
+/**
+ * Matriks 3×3: ke kanan berlaku aturan baris, ke bawah aturan kolom; sel kanan bawah dicari.
+ * Satu arah hanya memutar panah, arah lain mengubah titik (dan mungkin arsiran), agar kedua pola terbaca.
+ */
+function matriks(rng: Rng): Draf {
+  const putar: Aturan = { putar: rng.int(1, 3) * rng.pilih([1, -1]), tambah: 0, balik: false };
+  const ubah: Aturan = { putar: 0, tambah: 1, balik: rng.next() < 0.5 };
+  const [baris, kolom] = rng.next() < 0.5 ? [putar, ubah] : [ubah, putar];
+  const awal = acakFigur(rng);
+  const sel: Figur[] = [];
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) sel.push(c ? terapkan(sel[sel.length - 1]!, baris) : r ? terapkan(sel[(r - 1) * 3]!, kolom) : awal);
+  }
+  const jawab = sel[8]!;
+  const figur = sel.slice(0, 8);
+  return {
+    pertanyaan: 'Perhatikan susunan gambar 3 × 3 berikut. Gambar yang tepat untuk menggantikan tanda tanya adalah ....',
+    gambar: figur,
+    kolom: 3,
+    jawab,
+    salah: pengecoh(rng, jawab),
+    pembahasan: `Ke kanan pada setiap baris: ${uraiAturan(baris)}. Ke bawah pada setiap kolom: ${uraiAturan(kolom)}. Terapkan aturan baris pada gambar di kiri tanda tanya (atau aturan kolom pada gambar di atasnya): ${deskripsi(jawab)}.`,
+    meta: { jenis: 'matriks', aturan: baris, aturanKolom: kolom, figur },
+  };
+}
+
 function ketidaksamaan(rng: Rng): Draf {
   const titik = rng.int(1, 4);
   const isi = rng.next() < 0.5;
@@ -148,7 +176,7 @@ function ketidaksamaan(rng: Rng): Draf {
   };
 }
 
-const BUAT: Record<Jenis, (rng: Rng) => Draf> = { serial, analogi, ketidaksamaan };
+const BUAT: Record<Jenis, (rng: Rng) => Draf> = { serial, analogi, matriks, ketidaksamaan };
 
 export type SoalFigural = Soal & { meta: Draf['meta'] };
 
@@ -166,7 +194,7 @@ export function buatSoal(seed: number): SoalFigural {
     opsi: opsi.map(deskripsi),
     kunci,
     pembahasan: d.pembahasan,
-    gambar: { pertanyaan: d.gambar.map(svg), opsi: opsi.map(svg) },
+    gambar: { pertanyaan: d.gambar.map(svg), opsi: opsi.map(svg), ...(d.kolom && { kolom: d.kolom }) },
     meta: d.meta,
   };
 }

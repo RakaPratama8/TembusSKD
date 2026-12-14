@@ -80,7 +80,14 @@ export const soalSchema = z
       .optional(),
     pembahasan: z.string().min(1),
     /** Soal figural: SVG untuk gambar di pertanyaan dan tiap opsi; teks `opsi` menjadi teks alternatifnya. */
-    gambar: z.object({ pertanyaan: z.array(z.string().startsWith('<svg')), opsi: z.array(z.string().startsWith('<svg')).length(5) }).optional(),
+    gambar: z
+      .object({
+        pertanyaan: z.array(z.string().startsWith('<svg')),
+        opsi: z.array(z.string().startsWith('<svg')).length(5),
+        /** Tata letak gambar pertanyaan sebagai kisi (mis. 3 untuk matriks 3×3); tanpa nilai berarti satu deret. */
+        kolom: z.number().int().min(2).max(4).optional(),
+      })
+      .optional(),
   })
   .refine((s) => (modulDari(s.subtipe) === 'tkp' ? s.skor && s.kunci === undefined : s.kunci !== undefined && !s.skor), {
     message: 'soal TKP wajib `skor` tanpa `kunci`; soal TWK/TIU wajib `kunci` tanpa `skor`',

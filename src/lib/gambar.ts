@@ -8,7 +8,7 @@ export function figur(svg: string): HTMLElement {
   return s;
 }
 
-/** Deret gambar pertanyaan diakhiri kotak tanda tanya; kosong bila soal tidak punya gambar pertanyaan. */
+/** Gambar pertanyaan (deret, atau kisi bila `kolom` diisi) diakhiri kotak tanda tanya; kosong bila soal tidak punya gambar. */
 export function gambarPertanyaan(q: Soal): HTMLElement[] {
   const g = q.gambar?.pertanyaan ?? [];
   if (!g.length) return [];
@@ -18,6 +18,10 @@ export function gambarPertanyaan(q: Soal): HTMLElement[] {
   tanya.setAttribute('aria-label', 'gambar yang dicari');
   const d = document.createElement('div');
   d.className = 'deret-gambar';
+  if (q.gambar?.kolom) {
+    d.classList.add('kisi-gambar');
+    d.style.setProperty('--kolom', String(q.gambar.kolom));
+  }
   d.append(...g.map(figur), tanya);
   return [d];
 }

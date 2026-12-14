@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Anda bertugas merekap nilai ujian seleksi beasiswa daerah. Atasan meminta Anda menaikkan nilai seorang peserta yang merupakan anak koleganya agar lolos. Tindakan yang paling tepat adalah ....",
+  "opsi": [
+    "Menolak dengan santun sambil menjelaskan bahwa nilai harus sesuai hasil ujian, dan bila terus ditekan, melapor melalui kanal pengaduan resmi instansi",
+    "Menuruti permintaan karena atasan yang bertanggung jawab atas hasil seleksi",
+    "Mengubah nilai, lalu menyimpan bukti permintaan atasan untuk berjaga-jaga",
+    "Menaikkan nilai sedikit saja agar tidak terlalu mencolok",
+    "Meminta rekan lain yang mengubah nilai tersebut"
+  ],
+  "kunci": 0,
+  "pembahasan": "Mengubah nilai seleksi adalah kecurangan yang merugikan peserta lain, siapa pun yang memintanya. Penolakan yang santun dan beralasan adalah langkah pertama, dan kanal pengaduan resmi (whistleblowing) tersedia bila tekanan berlanjut. Menuruti, mengubah sedikit, atau menyimpan bukti sambil tetap mengubah nilai tetap menjadikan Anda pelaku. Melempar ke rekan lain sama saja ikut serta."
+}

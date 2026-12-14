@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Seorang adik tingkat Anda tiba-tiba ingin berhenti kuliah karena menurut kelompok barunya, belajar di kampus negeri adalah sia-sia dan negara harus dilawan. Sikap Anda ....",
+  "opsi": [
+    "Menyarankan ia memikirkan kembali keputusannya",
+    "Menjauhinya karena khawatir ikut terpengaruh",
+    "Memarahinya dan menyebarkan ceritanya ke teman-teman",
+    "Mengajaknya berdiskusi dengan tenang tentang alasannya, mengenalkannya pada tokoh agama atau dosen yang moderat, dan memberi tahu keluarganya bila perlu",
+    "Mengajaknya berdiskusi dengan tenang tentang alasannya"
+  ],
+  "skor": [
+    3,
+    2,
+    1,
+    5,
+    4
+  ],
+  "pembahasan": "Urutan poin: D (5), E (4), A (3), B (2), C (1). Orang yang mulai terpapar paham radikal perlu dirangkul melalui dialog, pendamping yang tepat, dan keluarga. Diskusi dengan tenang sudah baik, tetapi butuh dukungan lebih. Sekadar menyarankan berpikir ulang kurang memadai. Menjauhi membuatnya makin tertutup, dan memarahi serta menyebarkan ceritanya mempermalukannya."
+}

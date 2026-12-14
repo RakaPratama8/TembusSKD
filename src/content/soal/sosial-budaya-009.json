@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Anda bertugas di daerah yang warganya terbiasa bermusyawarah panjang di balai adat sebelum memutuskan sesuatu, sehingga program kantor sering tertunda. Sikap Anda ....",
+  "opsi": [
+    "Meminta kepala desa mempercepat keputusan tanpa musyawarah adat",
+    "Mengikuti musyawarah adat untuk menjelaskan program kepada warga",
+    "Menjalankan program tanpa menunggu persetujuan warga",
+    "Melibatkan tokoh adat sejak perencanaan program dan menyesuaikan jadwal dengan waktu musyawarah adat",
+    "Menunggu hasil musyawarah adat sebelum menjalankan program"
+  ],
+  "skor": [
+    2,
+    4,
+    1,
+    5,
+    3
+  ],
+  "pembahasan": "Urutan poin: D (5), B (4), E (3), A (2), C (1). Menghargai budaya setempat sekaligus menjaga program berjalan berarti melibatkan tokoh adat sejak awal dan menyesuaikan jadwal. Ikut musyawarah untuk menjelaskan program baik, tetapi terlambat jika dilakukan setelah perencanaan. Menunggu saja bersifat pasif. Memaksa percepatan atau mengabaikan persetujuan warga tidak menghargai adat."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Rekan satu tim sakit selama seminggu, dan sebagian tugasnya dialihkan kepada Anda di samping tugas Anda sendiri. Sikap Anda ....",
+  "opsi": [
+    "Meminta atasan mengalihkan tugas itu kepada orang lain",
+    "Mengerjakan semua tugas dengan lembur setiap hari",
+    "Mengerjakan tugas rekan setelah tugas Anda sendiri selesai",
+    "Menyusun ulang prioritas semua tugas, mengonfirmasi tenggat yang tidak bisa digeser kepada atasan, lalu mengerjakannya sesuai urutan",
+    "Menunda tugas rekan sampai ia sembuh"
+  ],
+  "skor": [
+    2,
+    4,
+    3,
+    5,
+    1
+  ],
+  "pembahasan": "Urutan poin: D (5), B (4), C (3), A (2), E (1). Beban kerja tambahan dikelola dengan prioritas yang jelas dan komunikasi dengan atasan tentang tenggat. Lembur setiap hari menunjukkan tanggung jawab, tetapi tidak terencana dan melelahkan. Mendahulukan tugas sendiri belum tentu sesuai prioritas organisasi. Meminta pengalihan dan menunda tugas berarti menghindari tanggung jawab."
+}

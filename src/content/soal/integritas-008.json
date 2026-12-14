@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Seorang rekan kerja meminta Anda mengisi presensi daring atas namanya memakai akun dan kata sandinya, karena ia akan datang terlambat dua jam. Sikap yang paling tepat adalah ....",
+  "opsi": [
+    "Menolak, lalu menceritakan permintaan itu kepada rekan-rekan lain",
+    "Menolak dan menyarankan rekan mengajukan izin terlambat kepada atasan sesuai ketentuan",
+    "Membantu sekali ini saja karena rekan tersebut sedang ada keperluan",
+    "Membantu dengan syarat rekan tersebut membalas budi di lain waktu",
+    "Mengabaikan permintaan itu tanpa memberi jawaban"
+  ],
+  "kunci": 1,
+  "pembahasan": "Presensi atas nama orang lain adalah pemalsuan data kehadiran, sehingga harus ditolak. Jalan keluar yang benar adalah izin resmi kepada atasan. Membantu, sekali pun hanya sekali atau dengan imbalan, berarti ikut berbuat curang. Menceritakannya ke rekan lain tidak menyelesaikan masalah dan hanya menjadi gunjingan, sedangkan mengabaikan tidak memberi kejelasan."
+}

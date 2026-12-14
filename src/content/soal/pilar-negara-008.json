@@ -1,0 +1,13 @@
+{
+  "subtipe": "pilar-negara",
+  "pertanyaan": "Warga satu RT berbeda pendapat tentang lokasi pembangunan pos ronda. Sebagian ingin di ujung jalan, sebagian lagi di dekat balai warga. Cara penyelesaian yang paling sesuai dengan sila keempat Pancasila adalah ....",
+  "opsi": [
+    "Menunda pembangunan pos ronda sampai semua warga setuju tanpa pembahasan",
+    "Bermusyawarah untuk mencapai mufakat; jika mufakat tidak tercapai, mengambil suara terbanyak yang hasilnya diterima semua pihak",
+    "Membangun dua pos ronda agar tidak ada pihak yang kecewa, meskipun dana tidak cukup",
+    "Mengikuti pendapat warga yang memberi sumbangan dana paling besar",
+    "Ketua RT langsung memutuskan tanpa mendengar pendapat warga"
+  ],
+  "kunci": 1,
+  "pembahasan": "Sila keempat mengutamakan musyawarah untuk mufakat. Bila mufakat tidak tercapai, pemungutan suara boleh ditempuh dan hasilnya diterima dengan itikad baik. Keputusan sepihak ketua RT atau penyumbang terbesar mengabaikan hak warga lain. Menunda tanpa pembahasan tidak menyelesaikan masalah, dan membangun dua pos tanpa dana yang cukup bukan keputusan yang bijaksana."
+}

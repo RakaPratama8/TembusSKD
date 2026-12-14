@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Saat rapat warga, seorang tokoh masyarakat melontarkan candaan yang merendahkan kelompok etnis tertentu. Beberapa warga dari kelompok itu terlihat tersinggung. Sikap Anda ....",
+  "opsi": [
+    "Menemui tokoh tersebut seusai rapat dan menyampaikan bahwa candaannya menyinggung",
+    "Menghibur warga yang tersinggung seusai rapat",
+    "Diam saja karena yang berbicara adalah tokoh yang dihormati",
+    "Ikut tertawa agar suasana rapat tetap cair",
+    "Menyampaikan dengan santun bahwa candaan itu bisa menyinggung, lalu mengembalikan rapat ke pokok bahasan dan menyapa warga yang tersinggung setelahnya"
+  ],
+  "skor": [
+    4,
+    3,
+    2,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), A (4), B (3), C (2), D (1). Candaan yang merendahkan etnis perlu diluruskan saat itu juga secara santun, lalu hubungan dengan pihak yang tersinggung dipulihkan. Menegur seusai rapat sudah tepat, tetapi warga yang tersinggung tidak melihat ada pembelaan. Menghibur saja tidak menyentuh sumber masalah. Diam dan ikut tertawa membenarkan perilaku merendahkan."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Di kantor Anda, seorang rekan dari daerah lain sering dijauhi saat makan siang karena kebiasaan makannya berbeda. Sikap Anda ....",
+  "opsi": [
+    "Bersikap ramah kepada rekan tersebut bila kebetulan bertemu",
+    "Menyarankan rekan tersebut mengubah kebiasaan makannya agar diterima",
+    "Mengajak rekan tersebut makan bersama dan memperkenalkannya kepada rekan-rekan lain agar saling mengenal",
+    "Mengajak rekan tersebut makan bersama Anda",
+    "Ikut menjauhinya agar tidak dijauhi rekan-rekan lain"
+  ],
+  "skor": [
+    3,
+    1,
+    5,
+    4,
+    2
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), A (3), E (2), B (1). Sikap terbaik merangkul dan menjembatani agar rekan diterima dalam kelompok. Mengajak makan bersama sudah baik, tetapi belum mengubah sikap kelompok. Sekadar ramah bersifat pasif. Ikut menjauhi dan meminta rekan mengubah kebiasaannya tidak menghargai keragaman."
+}

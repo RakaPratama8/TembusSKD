@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Anda mendapat penilaian kinerja \"cukup\", padahal merasa sudah bekerja keras. Sikap Anda ....",
+  "opsi": [
+    "Menerima penilaian itu dan berusaha bekerja lebih keras",
+    "Meminta umpan balik rinci kepada atasan tentang aspek yang perlu ditingkatkan, lalu menyusun rencana perbaikan dan target yang terukur",
+    "Mengurangi semangat kerja karena usaha Anda tidak dihargai",
+    "Meminta umpan balik kepada atasan tentang aspek yang perlu ditingkatkan",
+    "Membandingkan nilai Anda dengan rekan lain dan memprotesnya di depan tim"
+  ],
+  "skor": [
+    3,
+    5,
+    2,
+    4,
+    1
+  ],
+  "pembahasan": "Urutan poin: B (5), D (4), A (3), C (2), E (1). Penilaian kinerja adalah bahan pengembangan diri: cari tahu kekurangannya, lalu buat rencana perbaikan yang terukur. Meminta umpan balik sudah baik, tetapi belum ditindaklanjuti. Bekerja lebih keras tanpa arah belum tentu memperbaiki aspek yang dinilai kurang. Menurunkan semangat dan memprotes di depan tim tidak profesional."
+}

@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Anda anggota panitia pengadaan. Sebelum pengumuman pemenang, salah satu peserta tender menawarkan \"uang terima kasih\" sebesar 10 persen dari nilai kontrak jika perusahaannya dimenangkan. Tindakan yang paling tepat adalah ....",
+  "opsi": [
+    "Menolak tawaran itu dengan tegas dan melaporkannya kepada atasan atau unit pengawasan internal instansi",
+    "Mundur dari kepanitiaan tanpa menyampaikan alasannya",
+    "Menolak tawaran tanpa memberi tahu siapa pun agar suasana tidak gaduh",
+    "Menerima tawaran tetapi tetap menilai semua peserta secara objektif",
+    "Meminta peserta itu menurunkan nilai tawarannya menjadi 5 persen"
+  ],
+  "kunci": 0,
+  "pembahasan": "Tawaran imbalan untuk memengaruhi keputusan pengadaan adalah percobaan suap. Integritas menuntut menolak sekaligus melaporkan, agar upaya serupa tercatat dan dapat dicegah. Menerima, apa pun alasannya, adalah pelanggaran. Menolak diam-diam membiarkan pelaku mencoba ke panitia lain. Menawar besaran suap jelas melanggar, dan mundur tanpa alasan tidak menyelesaikan masalah."
+}

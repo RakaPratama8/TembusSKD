@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Seorang warga lanjut usia kesulitan mengisi formulir permohonan daring di gerai layanan karena tidak terbiasa memakai ponsel. Antrean di belakangnya cukup panjang. Sikap Anda ....",
+  "opsi": [
+    "Menyarankan warga meminta bantuan anak atau cucunya di rumah",
+    "Meminta rekan membantu antrean lain sementara Anda mendampingi warga itu mengisi formulir langkah demi langkah",
+    "Mengisikan formulir untuk warga tersebut dengan cepat agar antrean tetap berjalan",
+    "Memberi warga brosur panduan pengisian formulir lalu melayani antrean berikutnya",
+    "Meminta warga keluar dari antrean karena memperlambat layanan"
+  ],
+  "skor": [
+    2,
+    5,
+    4,
+    3,
+    1
+  ],
+  "pembahasan": "Urutan poin: B (5), C (4), D (3), A (2), E (1). Pendampingan langsung sambil membagi beban antrean dengan rekan memenuhi kebutuhan warga tanpa mengorbankan warga lain. Mengisikan formulir untuk warga membantu, tetapi warga tidak belajar dan data rawan keliru. Brosur bersifat prosedural dan kurang membantu lansia. Menyuruh pulang dan mengusir dari antrean mengabaikan kewajiban melayani."
+}

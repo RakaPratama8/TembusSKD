@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Seorang warga mengeluh bahwa aplikasi layanan instansi Anda sering gagal mengunggah dokumen dari ponsel murah. Anda bukan pengembang aplikasi. Tindakan Anda ....",
+  "opsi": [
+    "Menyarankan warga mencoba lagi pada jam yang tidak sibuk",
+    "Menyarankan warga mengganti ponselnya dengan yang lebih baru",
+    "Meneruskan keluhan ke tim pengembang aplikasi",
+    "Mengatakan bahwa itu bukan urusan Anda karena Anda bukan pengembang",
+    "Mencatat rincian keluhan beserta jenis ponselnya, meneruskannya ke tim pengembang, dan memberi warga cara alternatif mengunggah sementara masalah diperbaiki"
+  ],
+  "skor": [
+    3,
+    2,
+    4,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), C (4), A (3), B (2), D (1). Masukan pengguna adalah bahan perbaikan layanan digital: catat secara rinci, teruskan ke pihak berwenang, dan beri solusi sementara agar warga tetap terlayani. Meneruskan keluhan sudah tepat, tetapi warga belum terbantu. Menyuruh mencoba lagi belum tentu menyelesaikan. Menyuruh mengganti ponsel membebani warga, dan menolak urusan bukan sikap ASN."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Unit Anda dan unit lain sama-sama menjalankan program pelatihan UMKM dengan sasaran peserta yang hampir sama, sehingga anggarannya tumpang tindih. Langkah Anda ....",
+  "opsi": [
+    "Mempercepat pelaksanaan program agar unit Anda lebih dulu mendapat peserta",
+    "Mengusulkan kepada atasan untuk berkoordinasi dengan unit lain agar program digabung atau dibagi sasarannya, disertai data tumpang tindihnya",
+    "Menghubungi pelaksana program di unit lain untuk saling berbagi jadwal",
+    "Melaporkan temuan tumpang tindih kepada atasan",
+    "Tetap menjalankan program sesuai rencana karena anggarannya sudah disetujui"
+  ],
+  "skor": [
+    1,
+    5,
+    4,
+    3,
+    2
+  ],
+  "pembahasan": "Urutan poin: B (5), C (4), D (3), E (2), A (1). Tumpang tindih program perlu diselesaikan lewat koordinasi resmi yang didukung data, agar anggaran efisien dan sasaran lebih luas. Berbagi jadwal membantu tetapi belum menyelesaikan duplikasi. Melapor saja kurang inisiatif. Berjalan seperti biasa membiarkan pemborosan, dan berlomba mendapatkan peserta merusak hubungan antarunit."
+}

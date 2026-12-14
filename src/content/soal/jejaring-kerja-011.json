@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Dalam kerja tim, seorang rekan senior sering menolak ide anggota muda tanpa alasan yang jelas, sehingga anggota muda enggan berpendapat. Sikap Anda ....",
+  "opsi": [
+    "Berbicara empat mata dengan rekan senior tentang dampak sikapnya bagi tim",
+    "Mendorong anggota muda agar tetap berani menyampaikan pendapat",
+    "Mengkritik rekan senior di depan seluruh anggota tim",
+    "Mengusulkan cara diskusi yang memberi giliran berpendapat dan menilai ide berdasarkan data, lalu berbicara empat mata dengan rekan senior tentang dampaknya bagi tim",
+    "Membiarkannya karena rekan senior lebih berpengalaman"
+  ],
+  "skor": [
+    4,
+    3,
+    1,
+    5,
+    2
+  ],
+  "pembahasan": "Urutan poin: D (5), A (4), B (3), E (2), C (1). Solusi terbaik memperbaiki cara kerja tim sekaligus menyampaikan masukan secara santun kepada pihak terkait. Pembicaraan empat mata sudah tepat, tetapi belum mengubah pola diskusi. Menyemangati anggota muda baik tetapi tidak menyentuh akar masalah. Membiarkan dan mengkritik di depan umum sama-sama merugikan kerja sama."
+}

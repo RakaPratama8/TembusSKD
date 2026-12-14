@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Anda diminta menjadi narasumber oleh komunitas warga tentang program instansi Anda, padahal sebagian materinya dikuasai bidang lain. Sikap Anda ....",
+  "opsi": [
+    "Menerima undangan tetapi hanya membahas materi yang Anda kuasai",
+    "Menerima undangan dan mempelajari sendiri materi dari bidang lain",
+    "Menyarankan komunitas mengundang bidang lain saja",
+    "Menolak undangan karena bukan tugas utama Anda",
+    "Menerima undangan, menyiapkan materi bersama rekan dari bidang terkait, dan mengajaknya ikut menjadi narasumber"
+  ],
+  "skor": [
+    3,
+    4,
+    2,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), B (4), A (3), C (2), D (1). Membangun jejaring berarti memanfaatkan keahlian rekan agar informasi kepada masyarakat utuh dan akurat. Mempelajari sendiri menunjukkan tanggung jawab, tetapi berisiko keliru. Membahas sebagian materi membuat informasi tidak lengkap. Melempar undangan dan menolaknya melewatkan kesempatan melayani masyarakat."
+}

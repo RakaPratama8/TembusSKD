@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Anda menjadi panitia diskusi kebangsaan di kantor. Seorang peserta menyatakan bahwa negara dengan banyak agama tidak mungkin bersatu sehingga harus dipisahkan. Sikap Anda sebagai moderator ....",
+  "opsi": [
+    "Memotong pembicaraan peserta itu dan melarangnya berbicara lagi",
+    "Menanggapi dengan menjelaskan semboyan Bhinneka Tunggal Ika dan sejarah persatuan Indonesia",
+    "Mencatat pendapat itu dan melanjutkan ke penanya berikutnya",
+    "Membiarkan pendapat itu tanpa tanggapan agar diskusi tidak memanas",
+    "Memberi peserta itu kesempatan menyampaikan alasannya, lalu menanggapi dengan data sejarah persatuan Indonesia dan mengajak peserta lain berdialog dengan santun"
+  ],
+  "skor": [
+    2,
+    4,
+    3,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), B (4), C (3), A (2), D (1). Pandangan yang berpotensi memecah belah paling baik diluruskan melalui dialog yang santun dan berbasis data, sehingga peserta lain ikut belajar. Menjelaskan semboyan dan sejarah sudah tepat, tetapi kurang membuka dialog. Sekadar mencatat bersifat netral. Membungkam peserta memicu ketersinggungan, dan membiarkan tanpa tanggapan bisa dianggap membenarkan."
+}

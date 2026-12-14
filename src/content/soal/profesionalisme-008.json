@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Anda menyelesaikan laporan lebih cepat dari tenggat. Saat diperiksa ulang, Anda menemukan bahwa satu bagian datanya belum diverifikasi ke sumbernya. Sikap Anda ....",
+  "opsi": [
+    "Memverifikasi data itu ke sumbernya sebelum menyerahkan laporan, karena waktu masih cukup",
+    "Menyerahkan laporan apa adanya karena kemungkinan datanya sudah benar",
+    "Menghapus bagian data yang belum diverifikasi agar laporan terlihat rapi",
+    "Menyerahkan laporan dan memverifikasi data itu setelahnya",
+    "Menyerahkan laporan dengan catatan bahwa satu bagian data belum diverifikasi"
+  ],
+  "skor": [
+    5,
+    2,
+    1,
+    3,
+    4
+  ],
+  "pembahasan": "Urutan poin: A (5), E (4), D (3), B (2), C (1). Profesionalisme mendahulukan ketepatan dibanding kecepatan, apalagi waktu masih tersedia. Menyerahkan dengan catatan cukup jujur, tetapi membebani pemeriksa. Verifikasi setelah penyerahan berisiko bila data ternyata salah. Menyerahkan apa adanya ceroboh, dan menghapus data mengurangi keutuhan laporan."
+}

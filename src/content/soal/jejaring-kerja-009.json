@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Anda ditunjuk memimpin tim lintas unit. Beberapa anggota jarang hadir rapat karena merasa tugas tim bukan pekerjaan utamanya. Langkah Anda ....",
+  "opsi": [
+    "Membicarakan pembagian peran dan jadwal yang realistis dengan para anggota, lalu meminta pimpinan unit masing-masing menegaskan penugasan mereka",
+    "Membicarakan pentingnya tugas tim dengan para anggota yang jarang hadir",
+    "Mengeluarkan anggota yang jarang hadir dari tim tanpa pembicaraan",
+    "Mengerjakan sendiri tugas para anggota yang jarang hadir",
+    "Melaporkan ketidakhadiran para anggota kepada pimpinan"
+  ],
+  "skor": [
+    5,
+    4,
+    1,
+    2,
+    3
+  ],
+  "pembahasan": "Urutan poin: A (5), B (4), E (3), D (2), C (1). Kolaborasi lintas unit berjalan bila peran jelas, jadwal masuk akal, dan penugasan didukung pimpinan unit. Membicarakan pentingnya tugas sudah tepat, tetapi belum mengatasi benturan prioritas. Melapor saja bersifat prosedural. Mengambil alih tugas mengabaikan kerja tim, dan mengeluarkan anggota sepihak merusak hubungan kerja."
+}

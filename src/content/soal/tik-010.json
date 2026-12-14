@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Atasan meminta unit Anda memakai aplikasi pengolah data baru untuk laporan bulanan. Anda belum pernah memakainya, sedangkan tenggat laporan dua minggu lagi. Sikap Anda ....",
+  "opsi": [
+    "Tetap memakai aplikasi lama dan meminta orang lain memindahkan hasilnya",
+    "Meminta rekan yang sudah mahir mengerjakan bagian Anda",
+    "Meminta atasan menunda penggunaan aplikasi baru",
+    "Mempelajari aplikasi melalui pelatihan atau tutorial resmi, mencobanya pada data bulan lalu, lalu berbagi catatan cara pakai dengan rekan",
+    "Mempelajari aplikasi melalui pelatihan atau tutorial resmi sebelum tenggat"
+  ],
+  "skor": [
+    2,
+    3,
+    1,
+    5,
+    4
+  ],
+  "pembahasan": "Urutan poin: D (5), E (4), B (3), A (2), C (1). Sikap adaptif yang terbaik adalah belajar, menguji pada data nyata, dan menularkan pengetahuan ke rekan. Belajar sebelum tenggat sudah baik, tetapi belum memastikan hasilnya siap dipakai. Melimpahkan pekerjaan ke rekan dan tetap memakai aplikasi lama menghindari perubahan. Meminta penundaan menolak perubahan."
+}

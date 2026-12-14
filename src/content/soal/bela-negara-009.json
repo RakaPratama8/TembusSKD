@@ -1,0 +1,13 @@
+{
+  "subtipe": "bela-negara",
+  "pertanyaan": "Kota tempat Anda tinggal dilanda banjir besar dan posko pengungsian kekurangan relawan. Wujud bela negara yang paling tepat bagi Anda sebagai warga adalah ....",
+  "opsi": [
+    "Mengunggah foto-foto korban banjir sebanyak mungkin ke media sosial",
+    "Menyumbang uang tanpa memeriksa apakah penggalangan dana itu resmi",
+    "Mendaftar sebagai relawan di posko resmi dan membantu sesuai kemampuan di bawah koordinasi petugas penanggulangan bencana",
+    "Datang sendiri ke lokasi banjir tanpa koordinasi untuk mengevakuasi warga",
+    "Menunggu di rumah karena penanganan bencana adalah tugas pemerintah"
+  ],
+  "kunci": 2,
+  "pembahasan": "Bela negara mencakup kepedulian dan kerelaan berkorban untuk keselamatan bangsa, termasuk saat bencana. Membantu melalui posko resmi dengan koordinasi membuat bantuan tepat sasaran dan aman. Menyumbang ke penggalangan tidak resmi berisiko penipuan. Mengunggah foto korban tidak membantu dan bisa melanggar privasi. Evakuasi tanpa koordinasi membahayakan diri, dan menunggu di rumah berarti pasif."
+}

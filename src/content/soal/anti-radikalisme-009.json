@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Seorang kenalan di media sosial terus mengirimi Anda video ceramah yang menghasut kebencian terhadap pemeluk agama lain dan mengajak Anda bergabung ke kelompok tertutupnya. Sikap Anda ....",
+  "opsi": [
+    "Menolak ajakan tersebut, melaporkan konten penghasutan ke platform atau kanal aduan konten pemerintah, dan memblokir akun bila tetap mengirimkan",
+    "Menolak ajakan tersebut dan memblokir akun kenalan itu",
+    "Meneruskan video itu ke teman-teman agar mereka menilainya sendiri",
+    "Bergabung ke kelompok itu sebentar untuk mengetahui isinya",
+    "Mengabaikan pesan-pesan tersebut tanpa membalas"
+  ],
+  "skor": [
+    5,
+    4,
+    1,
+    2,
+    3
+  ],
+  "pembahasan": "Urutan poin: A (5), B (4), E (3), D (2), C (1). Konten penghasutan perlu ditolak, dilaporkan agar tidak menyebar, dan kontaknya dibatasi. Menolak dan memblokir melindungi diri sendiri, tetapi konten tetap menyebar ke orang lain. Mengabaikan bersifat pasif. Bergabung, walau sebentar, membuka peluang terpapar, dan meneruskan video ikut menyebarkan kebencian."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Instansi mitra terlambat mengirim data yang Anda perlukan untuk laporan bersama, padahal tenggat tinggal tiga hari. Sikap Anda ....",
+  "opsi": [
+    "Menunggu sampai data dikirim sambil mengerjakan bagian lain",
+    "Mengirim surat resmi yang menegaskan tenggat pengiriman data",
+    "Menghubungi narahubung di instansi mitra untuk mengetahui kendalanya, menawarkan bantuan, dan menyepakati jadwal pengiriman yang memungkinkan tenggat tetap terpenuhi",
+    "Melaporkan kepada atasan bahwa laporan akan terlambat karena kesalahan mitra",
+    "Mengisi data yang kurang dengan perkiraan sendiri tanpa memberi tahu mitra"
+  ],
+  "skor": [
+    3,
+    4,
+    5,
+    2,
+    1
+  ],
+  "pembahasan": "Urutan poin: C (5), B (4), A (3), D (2), E (1). Jejaring yang baik mengutamakan komunikasi langsung untuk memahami kendala dan mencari jalan keluar bersama. Surat resmi sesuai prosedur tetapi kurang menyelesaikan masalah. Menunggu bersifat pasif. Menyalahkan mitra merusak hubungan, dan mengisi data dengan perkiraan sendiri menyesatkan laporan."
+}

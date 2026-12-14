@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Anda ditugaskan menyusun materi penyuluhan untuk masyarakat di daerah yang sebagian warganya lebih memahami bahasa daerah. Langkah Anda ....",
+  "opsi": [
+    "Menyusun materi dalam bahasa Indonesia yang sederhana dan meminta bantuan warga setempat menerjemahkan bagian penting ke bahasa daerah",
+    "Menyusun materi dalam bahasa Indonesia yang sederhana dan mudah dipahami",
+    "Menunda penyuluhan sampai warga lebih memahami bahasa Indonesia",
+    "Meminta warga yang tidak paham bahasa Indonesia bertanya kepada tetangganya",
+    "Menggunakan materi baku dari kantor pusat apa adanya"
+  ],
+  "skor": [
+    5,
+    4,
+    1,
+    2,
+    3
+  ],
+  "pembahasan": "Urutan poin: A (5), B (4), E (3), D (2), C (1). Penyuluhan efektif bila disesuaikan dengan bahasa masyarakat tanpa meninggalkan bahasa Indonesia, dan melibatkan warga setempat. Bahasa Indonesia yang sederhana sudah baik, tetapi belum menjangkau semua warga. Materi baku apa adanya kurang peka konteks. Melempar ke tetangga dan menunda penyuluhan mengabaikan kebutuhan warga."
+}

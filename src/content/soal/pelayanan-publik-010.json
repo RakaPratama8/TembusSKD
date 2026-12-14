@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Anda menerima telepon dari warga yang menanyakan layanan yang ternyata menjadi kewenangan instansi lain. Sikap Anda ....",
+  "opsi": [
+    "Menutup telepon karena pertanyaannya salah alamat",
+    "Menjawab bahwa layanan itu bukan urusan instansi Anda",
+    "Menyarankan warga mencari informasi di laman resmi pemerintah",
+    "Menjelaskan instansi yang berwenang beserta kontak dan syaratnya, lalu menanyakan apakah ada hal lain yang bisa dibantu",
+    "Memberi tahu instansi yang berwenang dan nomor teleponnya"
+  ],
+  "skor": [
+    1,
+    2,
+    3,
+    5,
+    4
+  ],
+  "pembahasan": "Urutan poin: D (5), E (4), C (3), B (2), A (1). Pelayanan yang baik tetap menuntaskan kebutuhan warga meski bukan kewenangan sendiri: arahkan ke instansi yang tepat dengan informasi selengkap mungkin. Memberi nama dan nomor instansi sudah membantu, tetapi kurang lengkap. Menyuruh mencari sendiri di laman resmi kurang proaktif. Menjawab bukan urusan kami atau menutup telepon adalah sikap tidak melayani."
+}

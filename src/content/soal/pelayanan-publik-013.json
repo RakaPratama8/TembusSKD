@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Unit Anda baru meluncurkan layanan permohonan daring. Sebulan kemudian, sebagian besar warga desa masih datang ke kantor karena belum memahami cara memakainya. Langkah Anda ....",
+  "opsi": [
+    "Membuka meja bantuan di kantor untuk mendampingi warga yang datang",
+    "Menolak permohonan manual agar warga terpaksa memakai layanan daring",
+    "Memasang petunjuk penggunaan layanan daring di papan pengumuman kantor",
+    "Tetap melayani secara manual seperti biasa tanpa mengenalkan layanan daring",
+    "Mengusulkan sosialisasi ke desa-desa bersama perangkat desa dan membuka meja bantuan di kantor untuk mendampingi warga memakai layanan daring"
+  ],
+  "skor": [
+    4,
+    1,
+    3,
+    2,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), A (4), C (3), D (2), B (1). Inovasi layanan perlu disertai upaya aktif agar warga mampu memakainya, baik dengan menjangkau ke desa maupun mendampingi di kantor. Meja bantuan sudah baik, tetapi hanya menjangkau warga yang datang. Papan petunjuk bersifat pasif. Melayani manual tanpa mengenalkan layanan daring mengabaikan perbaikan, dan menolak permohonan manual merugikan warga."
+}

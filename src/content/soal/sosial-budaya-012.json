@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Lingkungan tempat tinggal Anda akan menggelar perayaan budaya yang melibatkan semua warga, tetapi sebagian warga pendatang merasa tidak diajak dalam perencanaan. Sikap Anda ....",
+  "opsi": [
+    "Mengajak tetangga pendatang yang Anda kenal untuk ikut membantu acara",
+    "Mengusulkan agar panitia mengundang perwakilan warga pendatang dalam rapat persiapan dan memberi mereka peran dalam acara",
+    "Membiarkannya karena acara itu adalah tradisi warga asli",
+    "Menyarankan warga pendatang membuat acara sendiri",
+    "Menyampaikan keluhan warga pendatang kepada panitia"
+  ],
+  "skor": [
+    4,
+    5,
+    2,
+    1,
+    3
+  ],
+  "pembahasan": "Urutan poin: B (5), A (4), E (3), C (2), D (1). Perayaan bersama memperkuat kerukunan bila semua warga dilibatkan sejak perencanaan. Mengajak tetangga yang dikenal baik tetapi jangkauannya terbatas. Menyampaikan keluhan saja belum memberi solusi. Membiarkan dan menyuruh membuat acara terpisah memperlebar jarak antarwarga."
+}

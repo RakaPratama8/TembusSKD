@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Anda menemukan bahwa folder bersama di penyimpanan awan kantor dapat diakses siapa saja yang memiliki tautannya, padahal berisi data pribadi pegawai. Tindakan Anda ....",
+  "opsi": [
+    "Memberi tahu rekan-rekan agar tidak menyebarkan tautan folder tersebut",
+    "Segera membatasi akses folder bila Anda berwenang, atau melaporkannya kepada pengelola TI, lalu mengusulkan aturan berbagi berkas yang aman",
+    "Mengunduh isi folder sebagai cadangan pribadi sebelum aksesnya ditutup",
+    "Melaporkan temuan itu kepada pengelola TI agar segera diperbaiki",
+    "Membiarkannya karena tautan itu hanya beredar di lingkungan kantor"
+  ],
+  "skor": [
+    3,
+    5,
+    1,
+    4,
+    2
+  ],
+  "pembahasan": "Urutan poin: B (5), D (4), A (3), E (2), C (1). Kebocoran data pribadi harus segera dihentikan, lalu dicegah agar tidak terulang. Melapor kepada pengelola TI sudah tepat, tetapi belum mencegah kejadian serupa. Mengingatkan rekan tidak menutup celah. Membiarkannya berisiko, dan mengunduh data pribadi untuk diri sendiri justru melanggar perlindungan data."
+}

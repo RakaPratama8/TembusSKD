@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Di lingkungan rumah Anda ada sekelompok orang yang menyebarkan selebaran berisi ajakan menolak Pancasila dan mengganti sistem negara. Sikap Anda ....",
+  "opsi": [
+    "Mengajak warga membubarkan kelompok itu dengan paksa",
+    "Membiarkannya karena setiap orang bebas berpendapat",
+    "Mengumpulkan informasi yang jelas, lalu melaporkannya kepada ketua RT dan aparat berwenang, sambil mengingatkan warga agar tidak terpengaruh",
+    "Melaporkan selebaran itu kepada ketua RT atau aparat berwenang",
+    "Membuang selebaran yang Anda temukan di sekitar rumah"
+  ],
+  "skor": [
+    1,
+    2,
+    5,
+    4,
+    3
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), E (3), B (2), A (1). Ajakan mengganti dasar negara perlu dilaporkan melalui jalur resmi disertai informasi yang jelas, sambil menjaga warga agar tidak terpengaruh. Melapor sudah tepat, tetapi belum melindungi warga. Membuang selebaran hanya menghilangkan gejala. Membiarkan dengan alasan kebebasan berpendapat keliru karena ajakan itu bertentangan dengan ideologi negara, dan membubarkan dengan paksa melanggar hukum."
+}

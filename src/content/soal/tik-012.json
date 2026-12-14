@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Di grup percakapan kantor, seorang rekan membagikan aplikasi tidak resmi yang diklaim bisa \"mempercepat\" absensi daring dengan mengatur lokasi palsu. Sikap Anda ....",
+  "opsi": [
+    "Tidak memasang aplikasi tersebut di ponsel Anda",
+    "Mencoba aplikasi itu sekali untuk mengetahui cara kerjanya",
+    "Mengingatkan di grup bahwa aplikasi itu melanggar aturan presensi dan berisiko membocorkan data, lalu menyarankan pengelola grup menghapus tautannya",
+    "Mengingatkan rekan tersebut secara pribadi tentang risiko aplikasi itu",
+    "Memasang dan memakai aplikasi itu karena banyak rekan yang sudah memakainya"
+  ],
+  "skor": [
+    3,
+    2,
+    5,
+    4,
+    1
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), A (3), B (2), E (1). Aplikasi lokasi palsu melanggar disiplin presensi dan dapat mencuri data, sehingga perlu diluruskan secara terbuka agar rekan lain tidak terjerumus. Teguran pribadi baik, tetapi rekan lain di grup tetap terpapar. Tidak memasang hanya melindungi diri sendiri. Mencoba atau memakainya berarti ikut melanggar."
+}

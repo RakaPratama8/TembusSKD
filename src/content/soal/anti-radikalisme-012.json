@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Dalam rapat pengurus organisasi kemasyarakatan tempat Anda bergabung, seseorang mengusulkan penggalangan dana untuk kelompok yang terbukti melakukan aksi kekerasan atas nama agama di luar negeri. Sikap Anda ....",
+  "opsi": [
+    "Menolak usulan itu dan menjelaskan bahwa mendanai kelompok kekerasan melanggar hukum",
+    "Menolak usulan itu dengan alasan hukum dan nilai kemanusiaan, lalu mengusulkan penyaluran dana melalui lembaga kemanusiaan yang resmi",
+    "Meminta usulan itu ditunda sampai ada kajian lebih lanjut",
+    "Diam saja dan mengikuti keputusan mayoritas pengurus",
+    "Mendukung usulan itu karena dananya untuk sesama pemeluk agama"
+  ],
+  "skor": [
+    4,
+    5,
+    3,
+    2,
+    1
+  ],
+  "pembahasan": "Urutan poin: B (5), A (4), C (3), D (2), E (1). Pendanaan kelompok kekerasan adalah tindak pidana pendanaan terorisme, sehingga harus ditolak tegas, dan niat membantu dapat disalurkan melalui lembaga kemanusiaan yang sah. Menolak dengan alasan hukum sudah tepat, tetapi belum memberi jalan keluar. Menunda membiarkan usulan tetap terbuka. Diam dan mendukung berarti ikut serta."
+}

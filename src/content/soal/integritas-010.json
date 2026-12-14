@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Anda menjadi anggota tim penilai proposal hibah. Ternyata salah satu proposal diajukan oleh yayasan yang diketuai saudara kandung Anda. Tindakan yang paling tepat adalah ....",
+  "opsi": [
+    "Memberi nilai lebih rendah pada proposal saudara Anda agar tidak dianggap pilih kasih",
+    "Memberi tahu saudara Anda cara membuat proposal yang disukai tim penilai",
+    "Mundur dari seluruh tim penilai tanpa menjelaskan alasannya",
+    "Tetap menilai proposal itu secara objektif karena Anda yakin bisa bersikap adil",
+    "Menyampaikan adanya konflik kepentingan kepada ketua tim dan tidak ikut menilai proposal tersebut"
+  ],
+  "kunci": 4,
+  "pembahasan": "Hubungan keluarga dengan pengusul adalah konflik kepentingan. Cara yang benar adalah mengungkapkannya dan tidak ikut menilai proposal itu, sehingga Anda tetap bisa menilai proposal lain. Merasa yakin bisa adil tidak menghapus konflik kepentingan. Sengaja memberi nilai rendah juga tidak objektif. Membocorkan kriteria penilaian adalah kecurangan, dan mundur tanpa alasan tidak transparan."
+}

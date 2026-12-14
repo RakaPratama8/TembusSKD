@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Atasan Anda sedang cuti, dan ada surat mendesak dari instansi lain yang harus dijawab hari ini. Anda memahami substansinya, tetapi tidak berwenang menandatangani. Tindakan Anda ....",
+  "opsi": [
+    "Menyiapkan draf jawaban dan menunggu atasan kembali untuk menandatanganinya",
+    "Menghubungi instansi pengirim untuk meminta perpanjangan waktu",
+    "Menyiapkan draf jawaban, menghubungi atasan atau pejabat pelaksana harian untuk persetujuan dan tanda tangan, lalu memastikan surat terkirim hari ini",
+    "Menandatangani surat atas nama atasan agar cepat selesai",
+    "Membiarkan surat itu sampai atasan kembali dari cuti"
+  ],
+  "skor": [
+    4,
+    3,
+    5,
+    1,
+    2
+  ],
+  "pembahasan": "Urutan poin: C (5), A (4), B (3), E (2), D (1). Sikap profesional menyelesaikan tugas tepat waktu tanpa melampaui wewenang: siapkan drafnya dan cari pejabat yang berwenang. Menunggu atasan kembali membuat tenggat terlewat. Meminta perpanjangan waktu bisa jadi jalan terakhir, tetapi bukan langkah pertama. Membiarkan surat berarti lalai, dan menandatangani atas nama atasan melanggar wewenang."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Seorang warga mengunggah keluhan di media sosial bahwa petugas di unit Anda meminta biaya tambahan di luar tarif resmi. Atasan meminta Anda menindaklanjuti. Tindakan Anda ....",
+  "opsi": [
+    "Membalas unggahan bahwa semua tarif sudah tercantum di papan informasi",
+    "Meminta warga menghapus unggahannya karena mencemarkan nama instansi",
+    "Menghubungi warga untuk meminta keterangan dan bukti, memeriksa kejadian bersama atasan, lalu menyampaikan tindak lanjutnya secara terbuka",
+    "Menghubungi warga untuk meminta maaf dan berjanji kejadian itu tidak akan terulang",
+    "Mengumpulkan semua petugas dan mengingatkan larangan pungutan liar"
+  ],
+  "skor": [
+    2,
+    1,
+    5,
+    4,
+    3
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), E (3), A (2), B (1). Dugaan pungutan liar harus diklarifikasi, diperiksa, dan hasilnya diumumkan agar kepercayaan publik pulih. Meminta maaf tanpa pemeriksaan belum menyelesaikan akar masalah. Teguran umum kepada petugas baik tetapi tidak menuntaskan kasus. Membalas dengan informasi tarif terkesan membela diri, dan meminta unggahan dihapus menutupi masalah."
+}

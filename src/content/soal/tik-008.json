@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Instansi Anda mewajibkan tanda tangan elektronik untuk dokumen dinas. Beberapa rekan senior masih meminta dokumen dicetak agar bisa ditandatangani basah. Sikap Anda ....",
+  "opsi": [
+    "Menawarkan diri mendampingi rekan senior memakai tanda tangan elektronik sampai terbiasa, sambil menjelaskan keamanan dan keabsahannya",
+    "Menjelaskan aturan baru dan manfaat tanda tangan elektronik kepada rekan senior",
+    "Mengirimkan panduan penggunaan tanda tangan elektronik kepada rekan senior",
+    "Melaporkan rekan senior kepada atasan karena tidak mengikuti aturan",
+    "Tetap mencetak dokumen sesuai permintaan rekan senior"
+  ],
+  "skor": [
+    5,
+    4,
+    3,
+    1,
+    2
+  ],
+  "pembahasan": "Urutan poin: A (5), B (4), C (3), E (2), D (1). Adaptasi teknologi di kantor berhasil bila disertai pendampingan dan penjelasan tentang keamanan dan keabsahannya. Menjelaskan aturan sudah tepat, tetapi belum membantu praktik. Mengirim panduan bersifat pasif. Tetap mencetak menghambat penerapan aturan, dan langsung melapor merusak hubungan kerja."
+}

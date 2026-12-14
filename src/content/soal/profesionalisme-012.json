@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Anda diminta menyajikan data capaian program dalam rapat pimpinan. Ternyata capaiannya di bawah target, dan rekan menyarankan Anda hanya menampilkan data yang baik. Sikap Anda ....",
+  "opsi": [
+    "Menyajikan data apa adanya dan menjelaskan penyebab capaian yang rendah",
+    "Menyajikan data yang baik di slide utama dan menaruh data yang buruk di lampiran",
+    "Hanya menampilkan data yang baik sesuai saran rekan",
+    "Menyajikan semua data tanpa penjelasan tambahan",
+    "Menyajikan data apa adanya disertai analisis penyebab dan usulan langkah perbaikan"
+  ],
+  "skor": [
+    4,
+    2,
+    1,
+    3,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), A (4), D (3), B (2), C (1). Profesionalisme dan akuntabilitas menuntut kejujuran data sekaligus solusi. Menjelaskan penyebab sudah baik, tetapi belum memberi jalan keluar. Menyajikan tanpa penjelasan kurang membantu pimpinan mengambil keputusan. Menyembunyikan data buruk di lampiran atau tidak menampilkannya sama sekali menyesatkan pimpinan."
+}

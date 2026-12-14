@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Anda menjadi anggota tim baru yang anggotanya berasal dari berbagai instansi dengan kebiasaan kerja berbeda. Sikap Anda ....",
+  "opsi": [
+    "Menunggu ketua tim menentukan semua aturan kerja",
+    "Lebih banyak bekerja dengan anggota yang berasal dari instansi sendiri",
+    "Bekerja sesuai kebiasaan instansi sendiri sambil menghormati yang lain",
+    "Mempelajari kebiasaan kerja tiap anggota agar mudah bekerja sama",
+    "Mengajak tim menyepakati cara kerja bersama sejak awal dan menyesuaikan diri dengan kesepakatan itu"
+  ],
+  "skor": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), D (4), C (3), B (2), A (1). Perbedaan cara kerja paling baik dijembatani dengan kesepakatan bersama. Mempelajari kebiasaan anggota juga adaptif tetapi belum menyatukan tim. Bertahan dengan kebiasaan sendiri kurang luwes, berkelompok dengan rekan sendiri memecah tim, dan menunggu ketua tim pasif."
+}

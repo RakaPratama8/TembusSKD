@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Sebuah tautan di surel kantor meminta Anda memasukkan kata sandi untuk \"verifikasi akun\" dengan alamat pengirim yang mirip alamat instansi. Sikap Anda ....",
+  "opsi": [
+    "Membuka tautan karena alamat pengirim mirip alamat instansi",
+    "Tidak membuka tautan, melaporkan surel kepada tim TI, dan mengingatkan rekan agar waspada",
+    "Tidak membuka tautan dan melaporkannya kepada tim TI",
+    "Menghapus surel tersebut",
+    "Membalas surel untuk menanyakan keasliannya"
+  ],
+  "skor": [
+    1,
+    5,
+    4,
+    3,
+    2
+  ],
+  "pembahasan": "Urutan poin: B (5), C (4), D (3), E (2), A (1). Ciri phishing: meminta kata sandi lewat tautan dengan alamat yang menyerupai. Poin tertinggi mencegah risiko bagi diri dan rekan. Melapor tanpa mengingatkan rekan sedikit lebih rendah. Menghapus melindungi diri sendiri saja. Membalas surel mengonfirmasi alamat aktif; membuka tautan berisiko kebocoran akun."
+}

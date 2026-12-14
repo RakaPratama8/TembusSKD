@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Instansi Anda diminta bekerja sama dengan organisasi masyarakat untuk program kesehatan desa. Sebagian rekan menganggap kerja sama itu merepotkan. Sikap Anda ....",
+  "opsi": [
+    "Menolak terlibat karena kerja sama memperlambat program",
+    "Menjelaskan manfaat kerja sama bagi jangkauan program dan menawarkan diri menjadi penghubung dengan organisasi tersebut",
+    "Bersedia terlibat aktif dalam kerja sama tersebut",
+    "Mengikuti kerja sama sesuai pembagian tugas dari atasan",
+    "Menyarankan program dijalankan sendiri agar lebih mudah dikendalikan"
+  ],
+  "skor": [
+    1,
+    5,
+    4,
+    3,
+    2
+  ],
+  "pembahasan": "Urutan poin: B (5), C (4), D (3), E (2), A (1). Kemitraan dengan masyarakat memperluas jangkauan program. Poin tertinggi aktif meyakinkan rekan dan mengambil peran. Terlibat aktif tanpa mengajak rekan sedikit lebih rendah; mengikuti tugas saja cenderung pasif; menolak kerja sama menutup peluang."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Rekan kerja meminta kata sandi akun aplikasi kepegawaian Anda karena akunnya terkunci dan ada data yang harus segera diinput. Sikap Anda ....",
+  "opsi": [
+    "Memberikan kata sandi lalu segera menggantinya setelah ia selesai",
+    "Memberikan kata sandi karena ia rekan yang dapat dipercaya",
+    "Menolak memberikan kata sandi dan membantunya menghubungi admin untuk membuka akunnya",
+    "Menolak memberikan kata sandi dan menyarankannya menghubungi admin",
+    "Menginputkan datanya memakai akun Anda dengan sepengetahuan atasan"
+  ],
+  "skor": [
+    2,
+    1,
+    5,
+    4,
+    3
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), E (3), A (2), B (1). Kata sandi bersifat pribadi; membagikannya melanggar keamanan informasi. Poin tertinggi menolak dan aktif membantu mencari solusi resmi. Menyarankan saja kurang membantu. Menginput dengan akun sendiri mencampur tanggung jawab data meski atas izin. Memberikan kata sandi, apalagi tanpa menggantinya, membuka celah keamanan."
+}

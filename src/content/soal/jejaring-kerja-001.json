@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Anda ditugaskan menyelesaikan program yang membutuhkan data dari instansi lain, tetapi Anda belum mengenal pegawai di instansi tersebut. Sikap Anda ....",
+  "opsi": [
+    "Mencari data serupa di internet sebagai pengganti",
+    "Menunda program sampai ada pegawai yang dikenal di instansi tersebut",
+    "Menghubungi instansi tersebut melalui jalur resmi, memperkenalkan diri, menjelaskan kebutuhan, dan menawarkan kerja sama yang saling menguntungkan",
+    "Mengirim surat resmi permintaan data dan menindaklanjutinya secara berkala",
+    "Meminta atasan menghubungi pimpinan instansi tersebut"
+  ],
+  "skor": [
+    2,
+    1,
+    5,
+    4,
+    3
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), E (3), A (2), B (1). Membangun jejaring berarti aktif menjalin hubungan yang saling menguntungkan. Surat resmi yang ditindaklanjuti juga efektif, tetapi kurang membangun hubungan. Meminta atasan mengandalkan orang lain; data pengganti berisiko tidak akurat; menunda menghambat program."
+}

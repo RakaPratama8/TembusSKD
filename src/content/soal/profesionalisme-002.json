@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Anda menemukan kesalahan pada laporan yang sudah dikirim ke instansi lain atas nama unit Anda. Kesalahan itu dibuat oleh rekan Anda. Sikap Anda ....",
+  "opsi": [
+    "Memberi tahu rekan dan atasan, lalu bersama-sama mengirim ralat secepatnya",
+    "Memberi tahu rekan agar segera mengirim ralat",
+    "Melaporkan kesalahan tersebut kepada atasan",
+    "Memperbaiki file di arsip unit tanpa mengirim ralat",
+    "Membiarkan karena bukan kesalahan Anda"
+  ],
+  "skor": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "pembahasan": "Urutan poin: A (5), B (4), C (3), D (2), E (1). Kesalahan dokumen resmi harus segera diralat karena menyangkut nama unit. Poin tertinggi melibatkan pihak terkait dan memastikan ralat terkirim. Mengandalkan rekan sendirian kurang memastikan. Melapor ke atasan saja belum memperbaiki. Memperbaiki arsip tanpa ralat menyembunyikan masalah; membiarkan tidak bertanggung jawab."
+}

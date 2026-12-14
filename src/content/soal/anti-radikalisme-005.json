@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Seorang rekan mengajak Anda menyumbang untuk sebuah yayasan yang menurut informasi dari aparat diduga menyalurkan dana kepada jaringan terorisme. Sikap Anda ....",
+  "opsi": [
+    "Menyumbang sedikit agar tidak menyinggung rekan",
+    "Menyumbang karena tujuan yayasan disebut untuk kemanusiaan",
+    "Menolak menyumbang, memberi tahu rekan tentang dugaan tersebut, dan menyalurkan sumbangan melalui lembaga resmi yang jelas",
+    "Menolak menyumbang dan memberi tahu rekan tentang dugaan tersebut",
+    "Menolak menyumbang tanpa memberi alasan"
+  ],
+  "skor": [
+    2,
+    1,
+    5,
+    4,
+    3
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), E (3), A (2), B (1). Pendanaan terorisme sering berkedok amal. Poin tertinggi menolak, mengingatkan rekan, dan tetap menyalurkan kepedulian lewat lembaga yang jelas. Tanpa menyalurkan ke lembaga resmi sedikit lebih rendah. Menolak tanpa alasan membiarkan rekan tetap berisiko. Menyumbang dengan alasan apa pun berisiko ikut mendanai."
+}

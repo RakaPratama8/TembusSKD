@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Anda menerima pesan berantai di grup kantor yang menyebut bahwa pemerintah akan menghapus tunjangan pegawai bulan depan, tanpa sumber yang jelas. Sikap Anda ....",
+  "opsi": [
+    "Tidak meneruskan pesan, mengecek kebenarannya ke sumber resmi, dan menyampaikan hasil pengecekan di grup",
+    "Meneruskan pesan ke grup lain agar rekan bersiap",
+    "Bertanya kepada rekan di grup apakah pesan itu benar",
+    "Mengabaikan pesan tersebut",
+    "Tidak meneruskan pesan dan mengecek kebenarannya ke sumber resmi"
+  ],
+  "skor": [
+    5,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pembahasan": "Urutan poin: A (5), E (4), D (3), C (2), B (1). Informasi tanpa sumber berpotensi hoaks. Poin tertinggi memutus penyebaran, memverifikasi, dan meluruskan informasi bagi anggota grup. Mengecek tanpa membagikan hasil hanya melindungi diri sendiri. Mengabaikan pasif. Bertanya di grup memperpanjang kebingungan; meneruskan menyebarkan hoaks."
+}

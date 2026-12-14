@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Anda dan rekan dari instansi mitra berbeda pendapat tentang cara menyusun laporan bersama. Sikap Anda ....",
+  "opsi": [
+    "Membandingkan kedua cara berdasarkan tujuan laporan lalu menyepakati cara terbaik atau menggabungkannya",
+    "Mendengarkan pendapatnya lalu mencari jalan tengah",
+    "Mengikuti cara rekan agar hubungan tetap baik",
+    "Meminta atasan masing-masing memutuskan",
+    "Mempertahankan cara Anda karena lebih terbiasa"
+  ],
+  "skor": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "pembahasan": "Urutan poin: A (5), B (4), C (3), D (2), E (1). Perbedaan pendapat diselesaikan dengan menguji keduanya terhadap tujuan kerja. Jalan tengah juga kolaboratif tetapi belum tentu terbaik. Mengalah demi hubungan mengabaikan kualitas. Melempar ke atasan menghindari musyawarah; bertahan karena kebiasaan menutup diri."
+}

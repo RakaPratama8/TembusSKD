@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Dalam rapat RT, terjadi perdebatan antara warga asli dan warga pendatang soal aturan lingkungan. Sikap Anda ....",
+  "opsi": [
+    "Menyampaikan pendapat Anda dengan tenang dan mengajak warga saling menghargai",
+    "Mendengarkan dan mengikuti hasil keputusan rapat",
+    "Mendukung pendapat kelompok yang paling banyak jumlahnya",
+    "Meninggalkan rapat agar tidak terlibat konflik",
+    "Mengusulkan agar semua pihak menyampaikan pendapat secara bergiliran lalu mencari kesepakatan yang adil bagi semua warga"
+  ],
+  "skor": [
+    4,
+    3,
+    2,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), A (4), B (3), C (2), D (1). Peran terbaik menjembatani perbedaan agar keputusan adil bagi semua. Menyampaikan pendapat dengan tenang membantu tetapi belum mengelola konflik. Mengikuti hasil saja pasif. Memihak mayoritas mengabaikan keadilan; meninggalkan rapat menghindari tanggung jawab sosial."
+}

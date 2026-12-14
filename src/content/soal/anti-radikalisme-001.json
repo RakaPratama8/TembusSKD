@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Di grup media sosial, seorang kenalan rutin membagikan konten yang menyebut pemerintah sah sebagai musuh agama dan mengajak tidak menaati hukum negara. Sikap Anda ....",
+  "opsi": [
+    "Keluar dari grup tersebut",
+    "Mendebat kenalan itu secara terbuka di grup",
+    "Membiarkan karena setiap orang bebas berpendapat",
+    "Tidak menyebarkan, melaporkan konten melalui kanal pengaduan resmi, dan mengingatkan anggota grup agar tidak terpengaruh",
+    "Tidak menyebarkan dan melaporkan konten melalui kanal pengaduan resmi"
+  ],
+  "skor": [
+    3,
+    2,
+    1,
+    5,
+    4
+  ],
+  "pembahasan": "Urutan poin: D (5), E (4), A (3), B (2), C (1). Ajakan menolak hukum negara dan memusuhi pemerintah sah adalah ciri paham radikal. Poin tertinggi memutus penyebaran, memakai jalur pelaporan, dan melindungi anggota lain. Melapor tanpa mengingatkan sedikit lebih rendah. Keluar grup menghindar tanpa mencegah. Debat terbuka berisiko memperluas konten; membiarkan keliru karena kebebasan berpendapat dibatasi hukum."
+}

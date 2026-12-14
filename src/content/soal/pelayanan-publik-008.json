@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Hasil survei kepuasan menunjukkan warga mengeluhkan waktu tunggu di unit Anda. Tindakan Anda ....",
+  "opsi": [
+    "Menganalisis tahapan yang paling lama bersama tim lalu mengusulkan perbaikan alur layanan",
+    "Meragukan hasil survei karena responden sedikit",
+    "Menilai keluhan wajar karena jumlah petugas memang terbatas",
+    "Melaporkan hasil survei kepada atasan agar ditindaklanjuti",
+    "Bekerja lebih cepat agar setiap warga terlayani lebih singkat"
+  ],
+  "skor": [
+    5,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pembahasan": "Urutan poin: A (5), E (4), D (3), C (2), B (1). Keluhan adalah bahan perbaikan. Menganalisis akar masalah bersama tim memberi perbaikan yang bertahan. Bekerja lebih cepat sendirian membantu sebagian. Melapor saja menyerahkan inisiatif. Memaklumi atau meragukan survei menolak umpan balik warga."
+}

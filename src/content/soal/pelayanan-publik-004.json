@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Seorang kenalan meminta Anda mendahulukan berkasnya tanpa ikut antre karena ia sedang terburu-buru. Sikap Anda ....",
+  "opsi": [
+    "Menolak dengan sopan dan memintanya mengambil nomor antrean",
+    "Menjelaskan dengan ramah bahwa semua warga dilayani sesuai urutan, lalu memberi tahu perkiraan waktu tunggunya",
+    "Mendahulukannya karena ia kenalan Anda",
+    "Mendahulukannya karena hanya satu berkas dan prosesnya cepat",
+    "Memintanya kembali di luar jam layanan agar bisa dibantu"
+  ],
+  "skor": [
+    4,
+    5,
+    1,
+    2,
+    3
+  ],
+  "pembahasan": "Urutan poin: B (5), A (4), E (3), D (2), C (1). Keadilan pelayanan tidak membedakan kenalan. Poin tertinggi menolak sekaligus membantu kenalan merencanakan waktunya. Melayani di luar jam layanan tetap perlakuan khusus. Mendahulukan dengan alasan apa pun tidak adil bagi warga yang antre."
+}

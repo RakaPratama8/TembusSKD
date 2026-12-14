@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Seorang rekan kerja mulai menarik diri, menolak bergaul dengan rekan yang berbeda keyakinan, dan menyebut Pancasila bertentangan dengan agama. Sikap Anda ....",
+  "opsi": [
+    "Mendekatinya secara pribadi, mengajak berdialog dengan sabar, dan bila perlu melibatkan atasan atau pembimbing rohani yang moderat",
+    "Membiarkan karena keyakinan adalah urusan pribadi",
+    "Menjaga jarak darinya agar tidak terpengaruh",
+    "Melaporkan perubahan sikapnya kepada atasan",
+    "Mengajaknya berdialog tentang Pancasila dan keberagaman"
+  ],
+  "skor": [
+    5,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pembahasan": "Urutan poin: A (5), E (4), D (3), C (2), B (1). Gejala awal paparan radikalisme ditangani dengan pendekatan personal dan dialog, didukung pihak yang tepat. Dialog tanpa dukungan pihak lain sedikit lebih rendah. Melapor tanpa pendekatan terasa menghakimi. Menjauhi justru mempercepat keterasingannya; membiarkan mengabaikan risiko."
+}

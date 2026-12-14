@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Seorang warga penyandang tunanetra datang mengurus dokumen sendirian. Sikap Anda ....",
+  "opsi": [
+    "Mendahulukan antreannya tanpa bantuan lain",
+    "Meminta ia datang lagi bersama pendamping",
+    "Melayaninya seperti warga lain tanpa penyesuaian",
+    "Menyapanya, menawarkan bantuan, membacakan isian formulir, dan memastikan ia memahami setiap langkah",
+    "Membantu mengisikan formulir sesuai keterangan yang ia sampaikan"
+  ],
+  "skor": [
+    3,
+    2,
+    1,
+    5,
+    4
+  ],
+  "pembahasan": "Urutan poin: D (5), E (4), A (3), B (2), C (1). Pelayanan inklusif menyesuaikan cara layanan dan tetap menghormati kemandirian warga. Mengisikan formulir membantu tetapi kurang memastikan warga memahami isinya. Mendahulukan saja tidak menjawab hambatannya; meminta pendamping atau tanpa penyesuaian sama sekali menghambat haknya."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Rekan satu tim terus terlambat menyerahkan bagiannya sehingga pekerjaan tim tertunda. Sikap Anda ....",
+  "opsi": [
+    "Mengerjakan bagiannya sendiri agar tidak terlambat",
+    "Membiarkan karena itu tanggung jawab pribadinya",
+    "Mengajaknya berbicara empat mata untuk mengetahui kendalanya dan menawarkan bantuan atau pembagian ulang tugas",
+    "Mengingatkannya tentang tenggat dan dampak keterlambatan bagi tim",
+    "Melaporkannya kepada ketua tim"
+  ],
+  "skor": [
+    2,
+    1,
+    5,
+    4,
+    3
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), E (3), A (2), B (1). Memahami kendala rekan dan mencari solusi bersama menjaga hubungan sekaligus hasil kerja. Mengingatkan juga baik tetapi belum menyelesaikan penyebab. Melapor tanpa berbicara lebih dulu kurang membangun. Mengambil alih menutupi masalah; membiarkan merugikan tim."
+}

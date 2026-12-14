@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Anda diundang ke kajian yang materinya mengajarkan bahwa demokrasi haram dan sistem negara harus diganti. Sikap Anda ....",
+  "opsi": [
+    "Hadir untuk mengetahui isi kajian tetapi tidak mengikutinya",
+    "Hadir karena diajak teman dekat",
+    "Hadir dan mengajak rekan lain agar ramai",
+    "Menolak hadir dan memilih kajian keagamaan yang menyejukkan dan menghargai kebangsaan",
+    "Menolak hadir"
+  ],
+  "skor": [
+    3,
+    2,
+    1,
+    5,
+    4
+  ],
+  "pembahasan": "Urutan poin: D (5), E (4), A (3), B (2), C (1). Kajian yang menolak sistem negara bertentangan dengan Pancasila dan UUD 1945. Menolak sekaligus memilih kajian moderat paling tepat. Menolak saja sudah baik. Hadir karena penasaran tetap membuka diri pada paparan. Hadir karena ajakan teman atau mengajak orang lain memperluas paparan."
+}

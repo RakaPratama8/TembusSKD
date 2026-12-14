@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Loket pelayanan akan tutup lima menit lagi ketika seorang warga lansia datang membawa berkas yang belum lengkap. Sikap Anda ....",
+  "opsi": [
+    "Melayani warga tersebut, menjelaskan kekurangan berkas secara rinci, dan mencatat agar ia bisa langsung dilayani saat kembali",
+    "Melayani warga tersebut dan meminta ia melengkapi berkas lalu datang kembali besok",
+    "Menerima berkas yang ada dan berjanji menghubunginya bila ada kekurangan",
+    "Meminta warga datang besok pagi karena loket hampir tutup",
+    "Menolak karena berkas belum lengkap dan jam layanan hampir habis"
+  ],
+  "skor": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "pembahasan": "Urutan poin: A (5), B (4), C (3), D (2), E (1). Poin tertinggi tetap melayani dan memberi kejelasan sekaligus kemudahan saat warga kembali. Menerima berkas tidak lengkap dengan janji menghubungi kurang pasti. Menyuruh datang besok tanpa penjelasan, apalagi menolak, mengabaikan kebutuhan warga."
+}

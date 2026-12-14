@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Anda mengetahui ada prosedur kerja di unit yang sudah tidak efisien, tetapi semua rekan sudah terbiasa. Sikap Anda ....",
+  "opsi": [
+    "Menyampaikan usulan perbaikan kepada atasan",
+    "Menyusun usulan perbaikan beserta data pendukung lalu menyampaikannya kepada atasan dan rekan",
+    "Menjalankan cara Anda sendiri tanpa memberi tahu siapa pun",
+    "Mengikuti prosedur yang ada karena sudah disepakati",
+    "Membahasnya dengan rekan saat waktu senggang"
+  ],
+  "skor": [
+    4,
+    5,
+    1,
+    2,
+    3
+  ],
+  "pembahasan": "Urutan poin: B (5), A (4), E (3), D (2), C (1). Profesional berarti mendorong perbaikan melalui jalur yang tepat dengan dasar yang kuat. Usulan tanpa data sedikit lebih lemah. Membahas santai belum menghasilkan perubahan. Mengikuti prosedur lama pasif. Menjalankan cara sendiri melanggar prosedur dan merusak keseragaman kerja."
+}

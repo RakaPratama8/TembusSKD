@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Seorang warga marah-marah di depan loket karena permohonannya belum selesai melebihi waktu yang dijanjikan. Sikap Anda ....",
+  "opsi": [
+    "Mempersilakannya menulis keluhan di kotak saran",
+    "Meminta maaf dan menjanjikan permohonannya segera diproses",
+    "Mendengarkan keluhannya dengan tenang, memeriksa status permohonan, menjelaskan penyebab keterlambatan, dan memastikan waktu penyelesaian",
+    "Meminta petugas keamanan menenangkannya",
+    "Memintanya menunggu sampai ia tenang sebelum dilayani"
+  ],
+  "skor": [
+    3,
+    4,
+    5,
+    1,
+    2
+  ],
+  "pembahasan": "Urutan poin: C (5), B (4), A (3), E (2), D (1). Pelayanan terbaik menenangkan dengan mendengar, lalu menyelesaikan dengan informasi yang jelas dan kepastian waktu. Permintaan maaf tanpa memeriksa status belum menyelesaikan masalah. Kotak saran menunda, menunggu tenang mengabaikan, dan memanggil keamanan memperburuk suasana."
+}

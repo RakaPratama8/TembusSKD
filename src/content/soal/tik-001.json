@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Instansi Anda menerapkan aplikasi persuratan elektronik baru, sementara Anda terbiasa dengan surat kertas. Sikap Anda ....",
+  "opsi": [
+    "Meminta rekan yang lebih muda mengoperasikan aplikasi untuk Anda",
+    "Tetap memakai surat kertas selama masih diterima",
+    "Mempelajari aplikasi itu dengan sungguh-sungguh dan membantu rekan yang kesulitan menggunakannya",
+    "Mempelajari aplikasi itu sampai mahir",
+    "Mempelajari fitur yang diperlukan untuk tugas sehari-hari"
+  ],
+  "skor": [
+    2,
+    1,
+    5,
+    4,
+    3
+  ],
+  "pembahasan": "Urutan poin: C (5), D (4), E (3), A (2), B (1). Pemanfaatan TIK menuntut kemauan belajar dan berbagi. Mahir tanpa membantu rekan sedikit lebih rendah. Belajar seperlunya cukup tetapi minimal. Bergantung pada rekan atau bertahan dengan cara lama menghambat transformasi digital."
+}

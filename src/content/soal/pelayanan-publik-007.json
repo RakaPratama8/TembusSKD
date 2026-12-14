@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Seorang warga memberi Anda amplop berisi uang sebagai ucapan terima kasih setelah urusannya selesai. Sikap Anda ....",
+  "opsi": [
+    "Menerima lalu menyerahkannya ke unit pengendalian gratifikasi",
+    "Menolak dengan nada tegas agar warga tidak mengulanginya",
+    "Menerima karena urusannya sudah selesai sehingga bukan suap",
+    "Menolak dengan sopan dan menjelaskan bahwa layanan ini memang tugas Anda tanpa imbalan",
+    "Menolak dan menyarankan ia menyampaikan terima kasih melalui survei kepuasan"
+  ],
+  "skor": [
+    3,
+    2,
+    1,
+    5,
+    4
+  ],
+  "pembahasan": "Urutan poin: D (5), E (4), A (3), B (2), C (1). Imbalan atas layanan adalah gratifikasi yang harus ditolak. Penolakan yang sopan dan edukatif paling baik. Menyarankan survei kepuasan juga mengalihkan rasa terima kasih secara tepat. Menerima lalu melapor sah tetapi semestinya dapat ditolak sejak awal. Nada tegas menyinggung warga; menerima untuk diri sendiri melanggar aturan."
+}

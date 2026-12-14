@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Anda mendapat kesempatan mengikuti pelatihan yang bermanfaat, tetapi jadwalnya bertepatan dengan tugas rutin yang belum selesai. Sikap Anda ....",
+  "opsi": [
+    "Mengikuti pelatihan dan menyelesaikan tugas rutin setelahnya",
+    "Meminta pelatihan dijadwalkan ulang",
+    "Mengikuti pelatihan sambil mengerjakan tugas rutin",
+    "Melewatkan pelatihan demi tugas rutin",
+    "Menyelesaikan atau mendelegasikan tugas rutin dengan koordinasi atasan, lalu mengikuti pelatihan"
+  ],
+  "skor": [
+    4,
+    3,
+    2,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), A (4), B (3), C (2), D (1). Pengembangan diri penting tanpa menelantarkan tugas. Koordinasi dengan atasan memastikan keduanya terpenuhi. Menunda tugas rutin tetap berisiko. Menjadwalkan ulang belum tentu bisa. Mengerjakan tugas di tengah pelatihan membuat keduanya tidak optimal; melewatkan pelatihan menyia-nyiakan kesempatan."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Seorang rekan kerja baru sering dijadikan bahan lelucon karena logat daerahnya. Sikap Anda ....",
+  "opsi": [
+    "Menegur rekan-rekan yang bercanda agar tidak mengulanginya",
+    "Menegur rekan-rekan yang bercanda dengan sopan dan mengajak rekan baru lebih terlibat dalam kegiatan tim",
+    "Ikut tertawa agar suasana tetap cair",
+    "Tidak ikut tertawa tetapi diam saja",
+    "Menghibur rekan baru secara pribadi"
+  ],
+  "skor": [
+    4,
+    5,
+    1,
+    2,
+    3
+  ],
+  "pembahasan": "Urutan poin: B (5), A (4), E (3), D (2), C (1). Lelucon tentang asal daerah merendahkan dan perlu dihentikan, lalu rekan baru dirangkul. Menegur saja baik tetapi belum merangkul. Menghibur pribadi membantu korban tetapi tidak menghentikan perundungan. Diam membiarkan; ikut tertawa memperkuat perundungan."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Di lingkungan tempat tinggal Anda ada kebiasaan kerja bakti setiap Minggu pagi, padahal hari itu adalah satu-satunya waktu istirahat Anda. Sikap Anda ....",
+  "opsi": [
+    "Ikut kerja bakti sebagian waktu lalu pamit dengan sopan",
+    "Tetap ikut kerja bakti dan mengatur waktu istirahat setelahnya",
+    "Tidak ikut karena hari Minggu adalah hak istirahat",
+    "Ikut hanya ketika tidak lelah",
+    "Menggantinya dengan menyumbang makanan atau minuman untuk warga"
+  ],
+  "skor": [
+    4,
+    5,
+    1,
+    2,
+    3
+  ],
+  "pembahasan": "Urutan poin: B (5), A (4), E (3), D (2), C (1). Gotong royong adalah nilai sosial yang perlu dijaga, dan waktu istirahat masih bisa diatur. Ikut sebagian dengan pamit tetap berpartisipasi. Menyumbang konsumsi menunjukkan kepedulian walau tanpa ikut bekerja. Ikut sesekali atau tidak ikut sama sekali kurang peduli lingkungan."
+}

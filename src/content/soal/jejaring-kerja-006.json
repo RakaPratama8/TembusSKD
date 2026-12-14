@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Seorang pegawai dari unit lain meminta bantuan Anda memahami aplikasi yang sudah Anda kuasai, padahal pekerjaan Anda sendiri cukup banyak. Sikap Anda ....",
+  "opsi": [
+    "Menyarankan ia bertanya kepada bagian TI",
+    "Memberikan panduan tertulis agar ia mempelajarinya sendiri",
+    "Membantunya saat itu juga meskipun pekerjaan sendiri tertunda",
+    "Mengatur waktu yang memungkinkan untuk membantunya dan berbagi panduan yang pernah Anda buat",
+    "Menolak karena pekerjaan Anda sendiri belum selesai"
+  ],
+  "skor": [
+    2,
+    3,
+    4,
+    5,
+    1
+  ],
+  "pembahasan": "Urutan poin: D (5), C (4), B (3), A (2), E (1). Berbagi pengetahuan memperkuat jejaring, tetapi tetap perlu mengatur prioritas. Membantu saat itu juga baik namun mengorbankan tanggung jawab sendiri. Memberi panduan saja kurang mendampingi. Mengalihkan ke bagian TI atau menolak tidak membangun hubungan kerja."
+}

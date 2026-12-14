@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Rekan kerja Anda sedang menjalankan ibadah puasa agama yang berbeda dengan agama Anda. Saat jam makan siang di ruang kerja bersama, sikap Anda ....",
+  "opsi": [
+    "Makan dengan cepat di meja kerja",
+    "Bertanya kepadanya apakah ia keberatan bila Anda makan di ruangan",
+    "Makan di ruang makan atau tempat lain dan tetap menjaga suasana kerja yang nyaman bagi rekan",
+    "Mengajak rekan lain makan di ruangan agar suasana lebih ramai",
+    "Tetap makan di meja kerja karena itu hak Anda"
+  ],
+  "skor": [
+    3,
+    4,
+    5,
+    1,
+    2
+  ],
+  "pembahasan": "Urutan poin: C (5), B (4), A (3), E (2), D (1). Toleransi ditunjukkan dengan menghormati ibadah rekan tanpa diminta. Bertanya juga menghormati meski membebani rekan untuk menjawab. Makan cepat di meja masih kurang peka. Bersikukuh pada hak atau mengajak rekan lain makan di ruangan tidak menghormati."
+}

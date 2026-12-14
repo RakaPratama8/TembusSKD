@@ -1,0 +1,19 @@
+{
+  "subtipe": "anti-radikalisme",
+  "pertanyaan": "Dalam diskusi kantor, seorang rekan menyatakan bahwa kekerasan boleh dilakukan untuk membela keyakinan. Sikap Anda ....",
+  "opsi": [
+    "Menyetujui agar diskusi tidak memanas",
+    "Menanggapi dengan tenang bahwa kekerasan bertentangan dengan ajaran agama dan hukum, lalu mengajak diskusi kembali ke topik kerja",
+    "Menyampaikan ketidaksetujuan dengan sopan",
+    "Mengalihkan pembicaraan ke topik lain",
+    "Diam karena tidak ingin berdebat"
+  ],
+  "skor": [
+    1,
+    5,
+    4,
+    3,
+    2
+  ],
+  "pembahasan": "Urutan poin: B (5), C (4), D (3), E (2), A (1). Pernyataan yang membenarkan kekerasan perlu diluruskan dengan tenang dan argumen yang jelas. Menyatakan tidak setuju tanpa alasan sedikit lebih lemah. Mengalihkan dan diam membiarkan pandangan itu tak terbantah. Menyetujui berarti membenarkan kekerasan."
+}

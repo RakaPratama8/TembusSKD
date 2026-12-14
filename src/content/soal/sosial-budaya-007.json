@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Anda bertugas memberi penyuluhan kesehatan di desa yang masih memegang kuat kepercayaan pengobatan tradisional. Sikap Anda ....",
+  "opsi": [
+    "Menyampaikan materi sesuai modul penyuluhan",
+    "Menjelaskan bahwa pengobatan tradisional tidak ilmiah dan harus ditinggalkan",
+    "Membatalkan penyuluhan karena warga sulit menerima",
+    "Menggandeng tokoh adat setempat dan menyampaikan informasi kesehatan dengan menghargai kearifan lokal",
+    "Menyampaikan informasi kesehatan dengan bahasa sederhana dan contoh sehari-hari"
+  ],
+  "skor": [
+    3,
+    2,
+    1,
+    5,
+    4
+  ],
+  "pembahasan": "Urutan poin: D (5), E (4), A (3), B (2), C (1). Perubahan perilaku lebih mudah diterima bila disampaikan lewat tokoh yang dipercaya dan menghargai budaya setempat. Bahasa sederhana membantu tetapi belum memakai kekuatan sosial setempat. Mengikuti modul saja kaku. Merendahkan tradisi menimbulkan penolakan; membatalkan meninggalkan tugas."
+}

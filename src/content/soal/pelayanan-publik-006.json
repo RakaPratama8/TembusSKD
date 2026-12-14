@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Sistem aplikasi pelayanan sedang gangguan sehingga dokumen warga tidak bisa dicetak hari ini. Sikap Anda ....",
+  "opsi": [
+    "Menginformasikan gangguan dan meminta warga datang kembali besok",
+    "Menginformasikan gangguan kepada warga, mencatat data mereka, dan mengabarkan begitu dokumen siap diambil",
+    "Meminta warga mengurus di kantor lain",
+    "Menghentikan layanan dan menempel pengumuman di pintu",
+    "Menunggu sistem pulih sambil meminta warga tetap menunggu"
+  ],
+  "skor": [
+    4,
+    5,
+    1,
+    2,
+    3
+  ],
+  "pembahasan": "Urutan poin: B (5), A (4), E (3), D (2), C (1). Saat gangguan, warga membutuhkan informasi dan kepastian. Mencatat data dan mengabari ketika siap menghemat waktu warga. Meminta datang besok tanpa kepastian kurang baik; menunggu tanpa batas waktu merugikan; menghentikan layanan atau melempar ke kantor lain mengabaikan warga."
+}

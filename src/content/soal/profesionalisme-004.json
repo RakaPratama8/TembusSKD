@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Anda memiliki tiga tugas dengan tenggat yang sama. Langkah Anda ....",
+  "opsi": [
+    "Menyusun prioritas lalu mengerjakannya secara berurutan",
+    "Mengerjakan tugas yang paling mudah lebih dahulu",
+    "Mengerjakan ketiganya sekaligus secara bergantian",
+    "Meminta perpanjangan tenggat untuk semua tugas",
+    "Menyusun prioritas berdasarkan dampak dan tingkat kesulitan, lalu mengomunikasikan kemungkinan kendala kepada atasan sejak awal"
+  ],
+  "skor": [
+    4,
+    3,
+    2,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), A (4), B (3), C (2), D (1). Manajemen kerja yang baik menggabungkan prioritas yang jelas dan komunikasi risiko sejak awal. Prioritas tanpa komunikasi sedikit lebih rendah. Mendahulukan yang mudah bisa menelantarkan tugas penting. Berganti-ganti tugas tidak efektif; meminta perpanjangan untuk semua menghindari pengaturan kerja."
+}

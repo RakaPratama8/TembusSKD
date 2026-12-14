@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Seorang tetangga yang berbeda suku dan agama dengan Anda sedang ditimpa musibah kebakaran rumah. Sikap Anda ....",
+  "opsi": [
+    "Segera membantu sesuai kemampuan dan mengajak warga lain menggalang bantuan",
+    "Menyerahkan bantuan kepada kerabat dan komunitas tetangga tersebut",
+    "Menunggu warga lain bergerak lebih dulu",
+    "Memberi sumbangan melalui pengurus RT",
+    "Membantu sesuai kemampuan"
+  ],
+  "skor": [
+    5,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pembahasan": "Urutan poin: A (5), E (4), D (3), C (2), B (1). Kepedulian sosial tidak memandang suku dan agama. Membantu sekaligus menggerakkan warga paling berdampak. Membantu sendiri juga baik. Menyumbang lewat RT masih peduli namun tidak langsung. Menunggu orang lain atau menganggapnya urusan komunitas tetangga mencerminkan sikap eksklusif."
+}

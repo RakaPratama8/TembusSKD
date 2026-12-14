@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Hasil kerja Anda dikritik pedas oleh atasan di depan rekan-rekan. Sikap Anda ....",
+  "opsi": [
+    "Menerima kritik tetapi menjelaskan alasan pekerjaan Anda seperti itu",
+    "Menerima kritik dan memperbaiki hasil kerja",
+    "Menerima kritik dengan tenang, mencatat poin perbaikan, dan memperbaiki hasil kerja",
+    "Membantah kritik di depan rekan-rekan",
+    "Diam saja lalu membicarakan sikap atasan kepada rekan"
+  ],
+  "skor": [
+    3,
+    4,
+    5,
+    1,
+    2
+  ],
+  "pembahasan": "Urutan poin: C (5), B (4), A (3), E (2), D (1). Kritik adalah bahan perbaikan, terlepas dari cara penyampaiannya. Mencatat dan memperbaiki menunjukkan kedewasaan. Memperbaiki tanpa mencatat sedikit lebih rendah. Menjelaskan alasan cenderung membela diri. Menggunjing atasan atau membantah di depan umum tidak profesional."
+}

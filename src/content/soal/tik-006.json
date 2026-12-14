@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Unit Anda masih mencatat permohonan warga secara manual di buku sehingga sering ada data yang tercecer. Sikap Anda ....",
+  "opsi": [
+    "Lebih teliti mencatat di buku",
+    "Membuat catatan digital untuk permohonan yang Anda tangani sendiri",
+    "Mengusulkan pencatatan digital kepada atasan",
+    "Mengusulkan pencatatan digital sederhana, misalnya lembar kerja bersama, dan menawarkan diri menyiapkan serta melatih rekan",
+    "Tetap memakai cara lama karena sudah menjadi kebiasaan unit"
+  ],
+  "skor": [
+    2,
+    3,
+    4,
+    5,
+    1
+  ],
+  "pembahasan": "Urutan poin: D (5), C (4), B (3), A (2), E (1). TIK dimanfaatkan untuk memecahkan masalah kerja, dan poin tertinggi disertai inisiatif melaksanakan. Mengusulkan tanpa menawarkan diri sedikit lebih rendah. Digitalisasi pribadi membantu sebagian. Lebih teliti tidak menyelesaikan akar masalah; bertahan dengan cara lama mengabaikannya."
+}

@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Anda diminta membuat paparan untuk rapat pimpinan, sementara kemampuan Anda membuat presentasi digital masih terbatas. Sikap Anda ....",
+  "opsi": [
+    "Menyampaikan materi secara lisan tanpa paparan",
+    "Meminta rekan yang mahir membuatkan paparan",
+    "Membuat paparan sederhana sesuai kemampuan yang ada",
+    "Mempelajari fitur presentasi melalui tutorial daring",
+    "Mempelajari fitur presentasi melalui tutorial dan meminta masukan rekan yang mahir sebelum rapat"
+  ],
+  "skor": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), D (4), C (3), B (2), A (1). Keterbatasan kemampuan TIK diatasi dengan belajar mandiri dan meminta masukan. Belajar sendiri tanpa masukan sedikit lebih rendah. Paparan seadanya menerima keterbatasan. Meminta dibuatkan bergantung pada orang lain; tanpa paparan mengabaikan tugas."
+}

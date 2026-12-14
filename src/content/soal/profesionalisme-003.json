@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Anda dipindahkan ke bidang tugas baru yang sama sekali berbeda dengan latar pendidikan Anda. Sikap Anda ....",
+  "opsi": [
+    "Mengikuti arahan rekan senior dalam bekerja",
+    "Mempelajari aturan dan proses kerja bidang baru secara mandiri",
+    "Mempelajari aturan dan proses kerja bidang baru, belajar dari rekan senior, dan mengikuti pelatihan yang relevan",
+    "Mengajukan keberatan karena tidak sesuai latar pendidikan",
+    "Bekerja sebisanya sambil menunggu dipindahkan kembali"
+  ],
+  "skor": [
+    3,
+    4,
+    5,
+    1,
+    2
+  ],
+  "pembahasan": "Urutan poin: C (5), B (4), A (3), E (2), D (1). Profesionalisme ditunjukkan dengan kesiapan mengembangkan kompetensi untuk tugas baru. Belajar mandiri sudah baik namun lebih lambat tanpa bimbingan. Mengikuti arahan senior cenderung pasif. Bekerja seadanya atau mengajukan keberatan menolak tanggung jawab jabatan."
+}

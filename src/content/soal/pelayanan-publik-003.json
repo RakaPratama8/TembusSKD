@@ -1,0 +1,19 @@
+{
+  "subtipe": "pelayanan-publik",
+  "pertanyaan": "Banyak warga bertanya hal yang sama tentang syarat pembuatan dokumen sehingga antrean menjadi lama. Upaya Anda ....",
+  "opsi": [
+    "Membuat lembar syarat yang dibagikan kepada warga di antrean",
+    "Menjawab setiap pertanyaan satu per satu sebaik mungkin",
+    "Meminta warga bertanya kepada satpam atau petugas informasi",
+    "Meminta warga mencari sendiri syaratnya di internet",
+    "Mengusulkan papan informasi dan unggahan media sosial berisi syarat yang jelas, sambil tetap menjawab pertanyaan warga"
+  ],
+  "skor": [
+    4,
+    3,
+    2,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), A (4), B (3), C (2), D (1). Solusi terbaik mengatasi akar masalah (informasi tidak tersedia) untuk semua warga, bukan hanya yang hadir. Lembar syarat membantu tetapi terbatas di lokasi. Menjawab satu per satu tidak mengurangi antrean; mengalihkan ke petugas lain atau internet tanpa bantuan kurang melayani."
+}

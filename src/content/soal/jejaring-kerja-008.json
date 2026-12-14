@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Setelah kerja sama dengan instansi lain selesai, langkah yang paling tepat adalah ....",
+  "opsi": [
+    "Menghubungi mitra kembali bila ada kebutuhan baru",
+    "Mengirim laporan hasil kepada atasan masing-masing",
+    "Menyampaikan terima kasih dan membagikan hasil kepada mitra",
+    "Menyampaikan terima kasih, membagikan hasil kepada mitra, dan menjaga komunikasi untuk kerja sama berikutnya",
+    "Mengakhiri komunikasi karena tugas sudah selesai"
+  ],
+  "skor": [
+    2,
+    3,
+    4,
+    5,
+    1
+  ],
+  "pembahasan": "Urutan poin: D (5), C (4), B (3), A (2), E (1). Jejaring kerja dirawat setelah proyek selesai. Berterima kasih, berbagi hasil, dan menjaga komunikasi membangun kepercayaan jangka panjang. Tanpa menjaga komunikasi, hubungan melemah. Laporan ke atasan saja formalitas; menghubungi saat butuh atau memutus komunikasi tidak merawat hubungan."
+}

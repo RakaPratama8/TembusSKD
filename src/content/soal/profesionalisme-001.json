@@ -1,0 +1,19 @@
+{
+  "subtipe": "profesionalisme",
+  "pertanyaan": "Atasan memberi tugas mendesak menjelang jam pulang, padahal Anda sudah berjanji menghadiri acara keluarga. Sikap Anda ....",
+  "opsi": [
+    "Meminta rekan mengerjakan tugas tersebut",
+    "Membawa pekerjaan ke rumah setelah acara keluarga",
+    "Menyelesaikan tugas dan mengabarkan keluarga bahwa Anda terlambat",
+    "Menyelesaikan bagian terpenting, lalu menyampaikan kepada atasan rencana penyelesaian sisanya sebelum tenggat",
+    "Menolak tugas karena sudah di luar jam kerja"
+  ],
+  "skor": [
+    2,
+    3,
+    4,
+    5,
+    1
+  ],
+  "pembahasan": "Urutan poin: D (5), C (4), B (3), A (2), E (1). Profesional berarti tanggung jawab tugas terpenuhi dengan pengelolaan waktu dan komunikasi yang jelas. Menyelesaikan semuanya juga bertanggung jawab namun tanpa mengatur prioritas. Membawa pulang tanpa memberi tahu atasan kurang transparan. Melimpahkan atau menolak tugas mendesak mengabaikan tanggung jawab."
+}

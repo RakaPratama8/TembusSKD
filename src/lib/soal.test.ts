@@ -38,6 +38,15 @@ describe('soalSchema', () => {
     expect(poin({ skor: [3, 5, 1, 4, 2] }, null)).toBe(0);
     expect([modulDari('bela-negara'), modulDari('silogisme'), modulDari('tik')]).toEqual(['twk', 'tiu', 'tkp']);
   });
+  it('pembahasan TKP menyebut urutan poin yang sama dengan `skor`', () => {
+    const files = import.meta.glob<{ skor?: number[]; pembahasan: string }>('../content/soal/*.json', { eager: true, import: 'default' });
+    const tkp = Object.entries(files).filter(([, d]) => d.skor);
+    expect(tkp.length).toBeGreaterThanOrEqual(45);
+    for (const [f, d] of tkp) {
+      const urut = [5, 4, 3, 2, 1].map((p) => `${'ABCDE'[d.skor!.indexOf(p)]} (${p})`).join(', ');
+      expect(d.pembahasan.startsWith(`Urutan poin: ${urut}.`), f).toBe(true);
+    }
+  });
   it('semua soal manual valid', () => {
     const files = import.meta.glob('../content/soal/*.json', { eager: true, import: 'default' });
     expect(Object.keys(files).length).toBeGreaterThan(0);

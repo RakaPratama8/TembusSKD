@@ -1,0 +1,19 @@
+{
+  "subtipe": "jejaring-kerja",
+  "pertanyaan": "Dalam rapat lintas unit, usulan Anda ditolak oleh mayoritas peserta. Sikap Anda ....",
+  "opsi": [
+    "Menyampaikan keberatan kepada pimpinan di luar rapat",
+    "Meminta rapat diulang agar usulan dibahas lagi",
+    "Menerima keputusan tetapi tidak aktif dalam pelaksanaannya",
+    "Menerima keputusan dan tetap bekerja sama dengan baik",
+    "Menerima keputusan, mempelajari alasan penolakan, dan mendukung pelaksanaan keputusan rapat"
+  ],
+  "skor": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), D (4), C (3), B (2), A (1). Kerja sama menuntut kebesaran hati menerima keputusan bersama. Poin tertinggi juga belajar dari penolakan. Menerima tetapi pasif melemahkan tim. Meminta rapat diulang atau melobi di luar forum tidak menghargai keputusan bersama."
+}

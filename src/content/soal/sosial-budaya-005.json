@@ -1,0 +1,19 @@
+{
+  "subtipe": "sosial-budaya",
+  "pertanyaan": "Kantor Anda menyelenggarakan peringatan hari besar agama yang tidak Anda anut, dan Anda diminta membantu sebagai panitia. Sikap Anda ....",
+  "opsi": [
+    "Bersedia membantu sesuai tugas yang diberikan panitia",
+    "Hadir sebagai tamu tetapi tidak menjadi panitia",
+    "Meminta panitia mencari pegawai yang seagama",
+    "Menolak dengan alasan berbeda keyakinan",
+    "Bersedia membantu pada bagian yang tidak menyangkut ritual ibadah, seperti konsumsi atau logistik"
+  ],
+  "skor": [
+    4,
+    3,
+    2,
+    1,
+    5
+  ],
+  "pembahasan": "Urutan poin: E (5), A (4), B (3), C (2), D (1). Toleransi berarti mendukung kegiatan rekan tanpa mencampuri ritual ibadahnya. Menerima tugas apa pun kurang memperhatikan batas ritual. Hadir sebagai tamu menghormati tetapi tidak membantu. Meminta orang lain atau menolak karena beda keyakinan kurang menunjukkan kebersamaan."
+}

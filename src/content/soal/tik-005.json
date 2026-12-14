@@ -1,0 +1,19 @@
+{
+  "subtipe": "tik",
+  "pertanyaan": "Anda melihat data pribadi warga (NIK dan alamat) diunggah tanpa disamarkan di laman media sosial instansi. Sikap Anda ....",
+  "opsi": [
+    "Membiarkan karena bukan tanggung jawab Anda",
+    "Segera melaporkan kepada pengelola media sosial agar unggahan diturunkan dan menyarankan prosedur penyamaran data",
+    "Segera melaporkan kepada pengelola media sosial agar unggahan diturunkan",
+    "Melaporkan kepada atasan Anda",
+    "Menulis komentar di unggahan tersebut agar admin menyadarinya"
+  ],
+  "skor": [
+    1,
+    5,
+    4,
+    3,
+    2
+  ],
+  "pembahasan": "Urutan poin: B (5), C (4), D (3), E (2), A (1). Data pribadi wajib dilindungi, sehingga kebocoran harus dihentikan secepatnya dan dicegah terulang. Meminta penurunan tanpa usulan pencegahan sedikit lebih rendah. Melapor ke atasan memperlambat. Berkomentar di unggahan publik justru menarik perhatian ke data tersebut; membiarkan melanggar kewajiban menjaga data."
+}

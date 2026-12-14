@@ -1,0 +1,13 @@
+{
+  "subtipe": "bela-negara",
+  "pertanyaan": "Seorang pegawai swasta ingin mendaftar sebagai Komponen Cadangan. Menurut UU Nomor 23 Tahun 2019, pendaftaran warga negara sebagai Komponen Cadangan bersifat ....",
+  "opsi": [
+    "sukarela",
+    "wajib bagi pria berusia 18–35 tahun",
+    "wajib bagi seluruh ASN",
+    "berdasarkan penunjukan kepala daerah",
+    "wajib bagi lulusan perguruan tinggi"
+  ],
+  "kunci": 0,
+  "pembahasan": "UU 23/2019 mengatur bahwa warga negara ikut serta dalam Komponen Cadangan secara sukarela melalui pendaftaran dan seleksi. Undang-undang tersebut tidak mewajibkan kelompok usia, profesi, atau pendidikan tertentu."
+}

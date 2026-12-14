@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Kalimat berikut yang paling efektif adalah ....",
+  "opsi": [
+    "Para peserta-peserta diminta hadir tepat waktu agar acara dapat dimulai pukul 08.00.",
+    "Para peserta diminta hadir tepat waktu agar supaya acara dapat dimulai pukul 08.00.",
+    "Para peserta diminta hadir tepat waktu agar acara dapat dimulai pukul 08.00.",
+    "Para peserta sekalian diminta untuk hadir tepat waktu agar acara dapat dimulai pukul 08.00.",
+    "Para peserta diminta hadir tepat waktu agar acara dapat dimulai pada pukul jam 08.00."
+  ],
+  "kunci": 2,
+  "pembahasan": "Kalimat efektif hemat kata dan tidak pleonastis. Bentuk para peserta-peserta, para … sekalian, agar supaya, dan pukul jam mengandung unsur berlebihan karena maknanya diulang. Hanya opsi yang benar bebas dari pemborosan kata."
+}

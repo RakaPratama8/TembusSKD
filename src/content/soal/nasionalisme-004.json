@@ -1,0 +1,13 @@
+{
+  "subtipe": "nasionalisme",
+  "pertanyaan": "Sebuah instansi akan membeli perangkat komputer. Produk buatan dalam negeri memenuhi spesifikasi dengan harga bersaing, sedangkan merek impor lebih dikenal pegawai. Keputusan yang paling mencerminkan nasionalisme sekaligus tetap sesuai aturan pengadaan adalah ....",
+  "opsi": [
+    "memilih merek impor agar pegawai tidak perlu beradaptasi",
+    "membeli separuh produk impor dan separuh produk lokal",
+    "menunda pembelian sampai produk lokal setenar merek impor",
+    "memilih produk dalam negeri yang memenuhi spesifikasi teknis",
+    "menyerahkan pilihan kepada vendor yang memberi diskon terbesar"
+  ],
+  "kunci": 3,
+  "pembahasan": "Kebijakan pengadaan barang/jasa pemerintah (Perpres 16/2018 dan perubahannya) mewajibkan penggunaan produk dalam negeri bila tersedia dan memenuhi kebutuhan. Memilih produk lokal yang memenuhi spesifikasi menguatkan ekonomi nasional tanpa mengorbankan kualitas. Popularitas merek bukan alasan sah, dan menunda pengadaan menghambat pelayanan."
+}

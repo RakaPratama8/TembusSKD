@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Anda ditunjuk menjadi panitia seleksi pegawai kontrak. Ternyata salah satu pelamar adalah adik ipar Anda. Tindakan yang paling tepat adalah ....",
+  "opsi": [
+    "menyampaikan adanya hubungan keluarga kepada ketua panitia dan tidak ikut menilai pelamar tersebut",
+    "tetap menilai secara objektif tanpa perlu memberi tahu siapa pun",
+    "mundur dari seluruh kepanitiaan tanpa memberi alasan",
+    "meminta adik ipar membatalkan lamarannya",
+    "memberi nilai lebih rendah kepada adik ipar agar tidak dituduh nepotisme"
+  ],
+  "kunci": 0,
+  "pembahasan": "Hubungan keluarga dengan peserta adalah konflik kepentingan. Integritas menuntut konflik itu diungkapkan dan pegawai tidak terlibat dalam keputusan yang menyangkut kerabatnya. Menilai diam-diam tetap berisiko; menurunkan nilai sengaja juga tidak objektif; meminta pelamar mundur merugikan haknya."
+}

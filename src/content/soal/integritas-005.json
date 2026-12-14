@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Sehari sebelum ujian sertifikasi, seorang teman mengirimkan berkas yang diklaim sebagai bocoran soal. Tindakan yang paling tepat adalah ....",
+  "opsi": [
+    "membuka berkas untuk memastikan apakah benar bocoran",
+    "membagikan kepada semua peserta agar adil",
+    "mempelajarinya sebagai bahan latihan tambahan",
+    "menghapus berkas tanpa memberi tahu siapa pun",
+    "tidak membuka berkas tersebut dan melaporkannya kepada panitia ujian"
+  ],
+  "kunci": 4,
+  "pembahasan": "Memanfaatkan bocoran soal adalah kecurangan, dan membagikannya memperluas kecurangan. Melapor kepada panitia memungkinkan soal diganti sehingga ujian tetap adil. Menghapus diam-diam memang menghindari kecurangan pribadi, tetapi kebocoran tetap merugikan peserta lain."
+}

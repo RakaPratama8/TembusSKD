@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Pengembang menamai perumahan barunya \"Green Valley Residence\". Berdasarkan UU Nomor 24 Tahun 2009, tindakan yang paling sesuai adalah ....",
+  "opsi": [
+    "tetap memakai nama itu karena merupakan merek dagang",
+    "memakai nama itu asalkan ditulis lebih kecil dari nama daerah",
+    "memakai nama asing selama pembelinya warga asing",
+    "menggunakan nama berbahasa Indonesia karena nama kawasan permukiman wajib berbahasa Indonesia",
+    "mengganti dengan bahasa daerah setempat saja"
+  ],
+  "kunci": 3,
+  "pembahasan": "Pasal 36 ayat (3) UU 24/2009 mewajibkan bahasa Indonesia untuk nama bangunan atau gedung, jalan, apartemen atau permukiman, perkantoran, dan kompleks perdagangan yang dimiliki warga negara atau badan hukum Indonesia. Pasal 36 ayat (4) memberi pengecualian bila nama itu memiliki nilai sejarah, budaya, adat istiadat, atau keagamaan."
+}

@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Atasan meminta Anda menyusun laporan perjalanan dinas untuk kegiatan yang sebenarnya tidak dilaksanakan, dengan alasan anggaran harus terserap. Sikap yang paling tepat adalah ....",
+  "opsi": [
+    "mengerjakan karena itu perintah atasan langsung",
+    "mengerjakan tetapi menyimpan bukti perintah untuk berjaga-jaga",
+    "meminta rekan lain yang mengerjakannya",
+    "menolak dengan sopan, menjelaskan risikonya, dan melapor melalui saluran pengaduan bila permintaan diulang",
+    "menerima asalkan uangnya dipakai untuk kegiatan kantor"
+  ],
+  "kunci": 3,
+  "pembahasan": "Laporan perjalanan fiktif adalah pemalsuan dokumen dan berpotensi korupsi, sehingga tidak boleh dilakukan walau diperintah atasan. Menolak dengan sopan dan memakai mekanisme pengaduan (whistleblowing system) menjaga integritas pribadi dan instansi. Melempar tugas ke rekan atau beralasan untuk kantor tetap merupakan pelanggaran."
+}

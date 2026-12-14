@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Anda menyadari salah memasukkan data sehingga bantuan seorang warga tertunda. Kesalahan itu belum diketahui siapa pun. Tindakan yang paling tepat adalah ....",
+  "opsi": [
+    "memperbaiki data diam-diam agar tidak menimbulkan masalah",
+    "menunggu sampai warga mengajukan keluhan",
+    "mengakui kesalahan kepada atasan, segera memperbaikinya, dan memberi tahu warga yang dirugikan",
+    "menyalahkan sistem aplikasi yang sulit digunakan",
+    "meminta rekan yang memverifikasi data ikut bertanggung jawab"
+  ],
+  "kunci": 2,
+  "pembahasan": "Integritas berarti jujur dan bertanggung jawab atas kesalahan sendiri. Mengakui, memperbaiki, dan memberi tahu pihak yang dirugikan memulihkan kepercayaan dan mencegah kesalahan berulang. Memperbaiki diam-diam menyembunyikan masalah dari atasan; menyalahkan sistem atau rekan menghindari tanggung jawab."
+}

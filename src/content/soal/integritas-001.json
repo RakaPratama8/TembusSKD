@@ -1,0 +1,13 @@
+{
+  "subtipe": "integritas",
+  "pertanyaan": "Seorang pegawai negeri menerima bingkisan bernilai tinggi dari rekanan proyek dan tidak dapat menolaknya saat itu. Menurut UU Pemberantasan Tindak Pidana Korupsi, gratifikasi tersebut wajib dilaporkan kepada KPK paling lambat ....",
+  "opsi": [
+    "7 hari kerja sejak gratifikasi diterima",
+    "14 hari kerja sejak gratifikasi diterima",
+    "30 hari kerja sejak gratifikasi diterima",
+    "60 hari kerja sejak gratifikasi diterima",
+    "3 bulan sejak gratifikasi diterima"
+  ],
+  "kunci": 2,
+  "pembahasan": "Pasal 12C UU 31/1999 jo. UU 20/2001 menyatakan gratifikasi tidak dianggap suap bila dilaporkan kepada KPK paling lambat 30 hari kerja sejak tanggal gratifikasi diterima. Lewat dari batas itu, penerimaan dapat dianggap suap."
+}

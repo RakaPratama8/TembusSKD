@@ -1,0 +1,13 @@
+{
+  "subtipe": "bahasa-negara",
+  "pertanyaan": "Kelompok kata berikut yang seluruhnya baku adalah ....",
+  "opsi": [
+    "analisa, risiko, praktik, apotek",
+    "analisis, risiko, praktik, apotek",
+    "analisis, resiko, praktik, apotek",
+    "analisis, risiko, praktek, apotek",
+    "analisis, risiko, praktik, apotik"
+  ],
+  "kunci": 1,
+  "pembahasan": "Menurut KBBI, bentuk baku adalah analisis, risiko, praktik, dan apotek. Bentuk analisa, resiko, praktek, dan apotik tidak baku. Setiap opsi lain memuat tepat satu bentuk tidak baku."
+}

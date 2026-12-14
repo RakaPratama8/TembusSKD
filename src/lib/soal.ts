@@ -12,6 +12,16 @@ export const SUBTIPE = [
 
 export type Subtipe = (typeof SUBTIPE)[number];
 
+export const LABEL_SUBTIPE: Record<Subtipe, string> = {
+  'deret-angka': 'Deret Angka',
+  berhitung: 'Berhitung',
+  'perbandingan-kuantitatif': 'Perbandingan Kuantitatif',
+  'soal-cerita': 'Soal Cerita',
+  silogisme: 'Silogisme',
+  'penalaran-induktif': 'Penalaran Induktif',
+  'penalaran-analitis': 'Penalaran Analitis',
+};
+
 /** Skema satu soal (tanpa id: id manual = nama file, id generated = `<subtipe>:<seed>`). */
 export const soalSchema = z.object({
   subtipe: z.enum(SUBTIPE),

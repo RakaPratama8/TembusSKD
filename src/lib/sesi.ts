@@ -1,0 +1,110 @@
+import { SUBTIPE, type Soal, type Subtipe } from './soal';
+import { buatSoal as buatDeret } from './generator/deret-angka';
+import { buatRng } from './generator/rng';
+
+export const JUMLAH_SOAL = 10;
+export const KUNCI_SESI = 'tembusskd:sesi';
+export const KUNCI_RIWAYAT = 'tembusskd:riwayat';
+
+export type Pilihan = Subtipe | 'campuran';
+
+/** Satu jawaban dalam riwayat (localStorage). */
+export interface Jawaban {
+  soalId: string;
+  subtipe: Subtipe;
+  dipilih: number | null;
+  benar: boolean;
+  detik: number;
+  waktu: string;
+}
+
+export interface Sesi {
+  pilihan: Pilihan;
+  soal: Soal[];
+  dipilih: (number | null)[];
+  detik: number[];
+  aktif: number;
+  /** Waktu (ms) soal aktif mulai dilihat. */
+  masukMs: number;
+}
+
+const GENERATOR: Partial<Record<Subtipe, (seed: number) => Soal>> = {
+  'deret-angka': (seed) => {
+    const { meta: _meta, ...soal } = buatDeret(seed);
+    return soal;
+  },
+};
+
+export function subtipeTersedia(manual: Soal[]): Subtipe[] {
+  return SUBTIPE.filter((t) => GENERATOR[t] || manual.some((s) => s.subtipe === t));
+}
+
+export function buatSesi(pilihan: Pilihan, manual: Soal[], seed: number, nowMs: number): Sesi {
+  const rng = buatRng(seed);
+  const gens = pilihan === 'campuran' ? Object.values(GENERATOR) : [GENERATOR[pilihan]].filter((g) => g !== undefined);
+  const pool = rng.acak(manual.filter((s) => pilihan === 'campuran' || s.subtipe === pilihan));
+  // Bila ada generator, separuh sesi campuran dari soal manual; sisanya dari generator.
+  const soal = pool.slice(0, gens.length ? Math.floor(JUMLAH_SOAL / 2) : JUMLAH_SOAL);
+  for (let i = 0; gens.length && soal.length < JUMLAH_SOAL; i++) {
+    const baru = gens[i % gens.length]!(rng.int(0, 2 ** 31 - 1));
+    if (!soal.some((s) => s.id === baru.id)) soal.push(baru);
+  }
+  const acak = rng.acak(soal);
+  return {
+    pilihan,
+    soal: acak,
+    dipilih: acak.map(() => null),
+    detik: acak.map(() => 0),
+    aktif: 0,
+    masukMs: nowMs,
+  };
+}
+
+export function pilih(s: Sesi, opsi: number | null): Sesi {
+  const dipilih = [...s.dipilih];
+  dipilih[s.aktif] = opsi;
+  return { ...s, dipilih };
+}
+
+function catatWaktu(s: Sesi, nowMs: number): number[] {
+  const detik = [...s.detik];
+  detik[s.aktif]! += Math.max(0, nowMs - s.masukMs) / 1000;
+  return detik;
+}
+
+export function pindah(s: Sesi, ke: number, nowMs: number): Sesi {
+  return { ...s, detik: catatWaktu(s, nowMs), aktif: ke, masukMs: nowMs };
+}
+
+export function totalDetik(s: Sesi, nowMs: number): number {
+  return catatWaktu(s, nowMs).reduce((a, b) => a + b, 0);
+}
+
+export function selesai(s: Sesi, nowMs: number, waktu: string): Jawaban[] {
+  const detik = catatWaktu(s, nowMs);
+  return s.soal.map((q, i) => ({
+    soalId: q.id,
+    subtipe: q.subtipe,
+    dipilih: s.dipilih[i]!,
+    benar: s.dipilih[i] === q.kunci,
+    detik: Math.round(detik[i]! * 10) / 10,
+    waktu,
+  }));
+}
+
+/**
+ * Pulihkan sesi dari localStorage. Jam soal aktif dimulai ulang saat halaman dibuka.
+ * shortcut: waktu selama halaman tertutup tidak dihitung; cukup untuk latihan.
+ */
+export function pulihkan(json: string | null, nowMs: number): Sesi | null {
+  if (!json) return null;
+  try {
+    const s = JSON.parse(json) as Sesi;
+    const n = s.soal?.length;
+    const ok =
+      Array.isArray(s.soal) && n > 0 && s.dipilih?.length === n && s.detik?.length === n && Number.isInteger(s.aktif) && s.aktif >= 0 && s.aktif < n;
+    return ok ? { ...s, masukMs: nowMs } : null;
+  } catch {
+    return null;
+  }
+}

@@ -1,17 +1,30 @@
 ---
+import Base from '../layouts/Base.astro';
+import { soalManual } from '../lib/manual';
+import { LABEL_SUBTIPE } from '../lib/soal';
+import { JUMLAH_SOAL, subtipeTersedia } from '../lib/sesi';
+
+const tersedia = subtipeTersedia(await soalManual());
 ---
 
-<html lang="id">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<title>TembusSKD — Latihan SKD CPNS</title>
-	</head>
-	<body>
-		<h1>TembusSKD</h1>
-		<p>Latihan TIU SKD CPNS. Segera hadir.</p>
-	</body>
-</html>
+<Base title="TembusSKD — Latihan SKD CPNS">
+  <h1>Latihan TIU</h1>
+  <p>Pilih jenis soal. Satu sesi berisi {JUMLAH_SOAL} soal dengan timer, seperti tempo SKD (sekitar 1 menit per soal).</p>
+  <ul class="pilihan">
+    <li><a class="tombol utama" href="/latihan/?pilih=campuran">Campuran</a></li>
+    {tersedia.map((t) => <li><a class="tombol" href={`/latihan/?pilih=${t}`}>{LABEL_SUBTIPE[t]}</a></li>)}
+  </ul>
+</Base>
+
+<style>
+  .pilihan {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .pilihan .tombol {
+    width: 100%;
+    justify-content: flex-start;
+  }
+</style>

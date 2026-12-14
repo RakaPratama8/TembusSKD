@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Semua koperasi yang laporannya lengkap mendapat dana hibah. Sebagian koperasi di Kecamatan Sukarame laporannya lengkap. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Semua koperasi di Kecamatan Sukarame mendapat dana hibah.",
+    "Sebagian koperasi di Kecamatan Sukarame tidak mendapat dana hibah.",
+    "Sebagian koperasi di Kecamatan Sukarame mendapat dana hibah.",
+    "Semua koperasi yang mendapat dana hibah berada di Kecamatan Sukarame.",
+    "Koperasi yang laporannya tidak lengkap pasti tidak mendapat dana hibah."
+  ],
+  "kunci": 2,
+  "pembahasan": "Koperasi Sukarame yang laporannya lengkap pasti mendapat dana hibah, jadi sebagian koperasi Sukarame mendapat dana hibah. Opsi B tidak pasti karena bisa saja koperasi lain di Sukarame juga mendapat hibah. Opsi E adalah invers, bukan kesimpulan yang sah."
+}

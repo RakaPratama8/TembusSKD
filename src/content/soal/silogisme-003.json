@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Tidak ada peserta yang membawa ponsel diizinkan masuk ruang ujian. Semua peserta dari Kota Bima membawa ponsel. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Tidak ada peserta dari Kota Bima yang diizinkan masuk ruang ujian.",
+    "Sebagian peserta dari Kota Bima diizinkan masuk ruang ujian.",
+    "Semua peserta yang tidak membawa ponsel diizinkan masuk ruang ujian.",
+    "Semua peserta yang tidak diizinkan masuk berasal dari Kota Bima.",
+    "Sebagian peserta yang diizinkan masuk berasal dari Kota Bima."
+  ],
+  "kunci": 0,
+  "pembahasan": "Semua peserta Kota Bima membawa ponsel, dan tidak ada pembawa ponsel yang diizinkan masuk. Maka tidak ada peserta Kota Bima yang diizinkan masuk. Opsi C tidak pasti: premis hanya melarang pembawa ponsel, tidak menjamin yang lain pasti diizinkan."
+}

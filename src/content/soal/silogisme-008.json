@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Semua dokumen rahasia disimpan di lemari besi. Semua yang disimpan di lemari besi tercatat dalam buku register. Laporan audit tahun ini adalah dokumen rahasia. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Semua dokumen yang tercatat dalam buku register adalah dokumen rahasia.",
+    "Laporan audit tahun ini tidak disimpan di lemari besi.",
+    "Laporan audit tahun ini tercatat dalam buku register.",
+    "Sebagian dokumen rahasia tidak tercatat dalam buku register.",
+    "Hanya laporan audit yang disimpan di lemari besi."
+  ],
+  "kunci": 2,
+  "pembahasan": "Laporan audit adalah dokumen rahasia → disimpan di lemari besi → tercatat dalam buku register. Opsi A membalik arah premis: yang tercatat di register belum tentu dokumen rahasia."
+}

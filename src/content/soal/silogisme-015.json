@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Semua pelamar wajib mengunggah ijazah. Sebagian pelamar yang mengunggah ijazah juga mengunggah sertifikat bahasa. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Semua pelamar mengunggah sertifikat bahasa.",
+    "Sebagian pelamar tidak mengunggah ijazah.",
+    "Semua yang mengunggah sertifikat bahasa adalah pelamar.",
+    "Sebagian pelamar mengunggah sertifikat bahasa.",
+    "Sebagian pelamar tidak mengunggah sertifikat bahasa."
+  ],
+  "kunci": 3,
+  "pembahasan": "Mereka yang mengunggah sertifikat bahasa adalah pelamar (yang juga mengunggah ijazah), jadi sebagian pelamar mengunggah sertifikat bahasa. Opsi E tidak pasti karena premis tidak menyebut pelamar yang tidak mengunggah sertifikat; opsi C tidak pasti karena orang selain pelamar tidak dibahas."
+}

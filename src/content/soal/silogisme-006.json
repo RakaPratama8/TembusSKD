@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Semua pegawai yang lulus pelatihan mendapat sertifikat. Sebagian pegawai baru tidak mendapat sertifikat. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Semua pegawai baru tidak lulus pelatihan.",
+    "Sebagian pegawai baru lulus pelatihan.",
+    "Semua yang mendapat sertifikat adalah pegawai baru.",
+    "Tidak ada pegawai baru yang mendapat sertifikat.",
+    "Sebagian pegawai baru tidak lulus pelatihan."
+  ],
+  "kunci": 4,
+  "pembahasan": "Lulus pelatihan → mendapat sertifikat. Kontraposisinya: tidak mendapat sertifikat → tidak lulus pelatihan. Pegawai baru yang tidak mendapat sertifikat pasti tidak lulus pelatihan, jadi sebagian pegawai baru tidak lulus pelatihan. Opsi B tidak pasti karena premis tidak menyebut pegawai baru yang mendapat sertifikat."
+}

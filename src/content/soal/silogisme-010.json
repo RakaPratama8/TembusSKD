@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Tidak ada aplikasi yang belum diuji keamanannya boleh dipasang di komputer kantor. Sebagian aplikasi buatan vendor belum diuji keamanannya. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Semua aplikasi buatan vendor tidak boleh dipasang di komputer kantor.",
+    "Sebagian aplikasi buatan vendor tidak boleh dipasang di komputer kantor.",
+    "Sebagian aplikasi buatan vendor boleh dipasang di komputer kantor.",
+    "Semua aplikasi yang sudah diuji keamanannya boleh dipasang di komputer kantor.",
+    "Tidak ada aplikasi buatan vendor yang sudah diuji keamanannya."
+  ],
+  "kunci": 1,
+  "pembahasan": "Aplikasi vendor yang belum diuji termasuk aplikasi yang tidak boleh dipasang, jadi sebagian aplikasi vendor tidak boleh dipasang. Opsi C dan D tidak pasti: premis tidak menyatakan aplikasi yang sudah diuji pasti boleh dipasang."
+}

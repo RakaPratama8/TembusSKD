@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Jika hujan turun deras, jalan menuju kantor tergenang. Jika jalan menuju kantor tergenang, bus dinas berangkat terlambat. Hari ini bus dinas tidak berangkat terlambat. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Hari ini hujan turun deras, tetapi jalan menuju kantor tidak tergenang.",
+    "Hari ini jalan menuju kantor tergenang.",
+    "Hari ini hujan tidak turun deras.",
+    "Hari ini hujan turun deras.",
+    "Hari ini jalan menuju kantor tergenang, tetapi hujan tidak turun deras."
+  ],
+  "kunci": 2,
+  "pembahasan": "Rangkaikan premis: hujan deras → jalan tergenang → bus terlambat. Bus tidak terlambat, jadi dengan modus tollens jalan tidak tergenang. Karena jalan tidak tergenang, hujan juga tidak turun deras. Opsi B dan E salah karena jalan pasti tidak tergenang."
+}

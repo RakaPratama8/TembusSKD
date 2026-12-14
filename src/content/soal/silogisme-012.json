@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Semua peserta seleksi yang nilai TWK-nya di bawah 65 tidak lulus SKD. Dewi lulus SKD. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Nilai TWK Dewi tidak di bawah 65.",
+    "Nilai TWK Dewi di bawah 65.",
+    "Nilai TIU Dewi minimal 80.",
+    "Dewi pasti lulus SKB.",
+    "Nilai TWK Dewi tepat 65."
+  ],
+  "kunci": 0,
+  "pembahasan": "TWK di bawah 65 → tidak lulus SKD. Kontraposisinya: lulus SKD → TWK tidak di bawah 65. Dewi lulus SKD, jadi nilai TWK-nya tidak di bawah 65. Opsi E terlalu sempit, sedangkan opsi C dan D tidak dibahas premis."
+}

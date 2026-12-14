@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Jika anggaran disetujui, gedung arsip direnovasi. Jika gedung arsip direnovasi, dokumen lama dipindahkan sementara. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Jika dokumen lama dipindahkan sementara, anggaran disetujui.",
+    "Jika anggaran tidak disetujui, dokumen lama tidak dipindahkan sementara.",
+    "Anggaran disetujui dan gedung arsip direnovasi.",
+    "Jika anggaran disetujui, dokumen lama dipindahkan sementara.",
+    "Jika gedung arsip tidak direnovasi, anggaran disetujui."
+  ],
+  "kunci": 3,
+  "pembahasan": "Silogisme hipotetis: p → q dan q → r menghasilkan p → r, yaitu jika anggaran disetujui, dokumen lama dipindahkan sementara. Opsi A adalah konvers dan opsi B adalah invers; keduanya tidak setara dengan p → r. Opsi C tidak pasti karena premis tidak menyatakan anggaran benar-benar disetujui."
+}

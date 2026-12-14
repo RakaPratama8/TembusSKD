@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Pernyataan yang setara dengan \"Jika lampu indikator menyala hijau, mesin fotokopi siap digunakan\" adalah ....",
+  "opsi": [
+    "Jika mesin fotokopi siap digunakan, lampu indikator menyala hijau.",
+    "Jika lampu indikator tidak menyala hijau, mesin fotokopi tidak siap digunakan.",
+    "Lampu indikator menyala hijau dan mesin fotokopi tidak siap digunakan.",
+    "Lampu indikator tidak menyala hijau atau mesin fotokopi tidak siap digunakan.",
+    "Jika mesin fotokopi tidak siap digunakan, lampu indikator tidak menyala hijau."
+  ],
+  "kunci": 4,
+  "pembahasan": "p → q setara dengan kontraposisinya ¬q → ¬p, dan juga dengan ¬p ∨ q. Opsi E adalah kontraposisi. Opsi A (konvers) dan B (invers) tidak setara, opsi C adalah ingkaran, dan opsi D seharusnya berbunyi \"... atau mesin fotokopi siap digunakan\"."
+}

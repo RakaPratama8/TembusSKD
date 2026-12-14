@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Jika target pajak daerah tidak tercapai, pembangunan taman kota ditunda. Pembangunan taman kota tidak ditunda. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Target pajak daerah tidak tercapai.",
+    "Pembangunan taman kota selesai tahun ini.",
+    "Target pajak daerah tercapai, tetapi pembangunan taman kota ditunda.",
+    "Pembangunan taman kota tidak ditunda karena anggarannya berlebih.",
+    "Target pajak daerah tercapai."
+  ],
+  "kunci": 4,
+  "pembahasan": "Premis berbentuk ¬p → q dengan p = target tercapai dan q = taman ditunda. Diketahui ¬q, jadi dengan modus tollens ¬(¬p), yaitu target pajak daerah tercapai. Opsi B dan D memuat informasi yang tidak ada di premis."
+}

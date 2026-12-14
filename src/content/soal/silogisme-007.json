@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Pegawai dapat mengajukan cuti tahunan hanya jika masa kerjanya minimal satu tahun. Masa kerja Fajar baru delapan bulan. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Fajar tidak dapat mengajukan cuti tahunan.",
+    "Fajar dapat mengajukan cuti tahunan.",
+    "Fajar pasti dapat mengajukan cuti tahunan empat bulan lagi.",
+    "Semua pegawai dengan masa kerja satu tahun pasti mengajukan cuti tahunan.",
+    "Fajar sedang mengajukan cuti tahunan."
+  ],
+  "kunci": 0,
+  "pembahasan": "\"p hanya jika q\" berarti p → q: dapat mengajukan cuti → masa kerja minimal satu tahun. Masa kerja Fajar kurang dari satu tahun, jadi dengan modus tollens Fajar tidak dapat mengajukan cuti tahunan. Opsi C tidak pasti: masa kerja satu tahun adalah syarat perlu, belum tentu syarat cukup."
+}

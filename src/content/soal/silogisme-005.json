@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Pada hari Sabtu, Dimas berolahraga di taman atau berenang. Jika Dimas berenang, ia tidak membaca buku pada hari itu. Sabtu ini Dimas membaca buku. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Sabtu ini Dimas berenang dan berolahraga di taman.",
+    "Sabtu ini Dimas berolahraga di taman.",
+    "Sabtu ini Dimas berenang.",
+    "Sabtu ini Dimas tidak berolahraga di taman.",
+    "Sabtu ini Dimas berenang, tetapi tidak berolahraga di taman."
+  ],
+  "kunci": 1,
+  "pembahasan": "Dimas membaca buku, jadi dengan modus tollens ia tidak berenang. Karena ia pasti berolahraga di taman atau berenang, dan ia tidak berenang, maka ia berolahraga di taman (silogisme disjungtif)."
+}

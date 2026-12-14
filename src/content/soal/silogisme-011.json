@@ -1,0 +1,13 @@
+{
+  "subtipe": "silogisme",
+  "pertanyaan": "Jika Rudi naik kereta, ia tiba di kantor pukul 07.00. Jika Rudi naik bus, ia tiba di kantor pukul 07.30. Pagi ini Rudi naik kereta atau bus. Kesimpulan yang pasti benar adalah ....",
+  "opsi": [
+    "Pagi ini Rudi tiba di kantor pukul 07.00.",
+    "Pagi ini Rudi tiba di kantor pukul 07.30.",
+    "Pagi ini Rudi tidak naik kereta.",
+    "Pagi ini Rudi tiba di kantor pukul 07.00 atau pukul 07.30.",
+    "Pagi ini Rudi tiba di kantor sebelum pukul 07.00."
+  ],
+  "kunci": 3,
+  "pembahasan": "Ini dilema konstruktif: p → q, r → s, dan p ∨ r menghasilkan q ∨ s. Kita tidak tahu kendaraan mana yang dipakai, jadi yang pasti hanya Rudi tiba pukul 07.00 atau pukul 07.30."
+}

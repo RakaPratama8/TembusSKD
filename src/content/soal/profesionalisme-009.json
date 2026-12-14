@@ -2,9 +2,9 @@
   "subtipe": "profesionalisme",
   "pertanyaan": "Atasan Anda sedang cuti, dan ada surat mendesak dari instansi lain yang harus dijawab hari ini. Anda memahami substansinya, tetapi tidak berwenang menandatangani. Tindakan Anda ....",
   "opsi": [
-    "Menyiapkan draf jawaban dan menunggu atasan kembali untuk menandatanganinya",
+    "Menyiapkan draf jawaban sebaik mungkin dan menunggu atasan kembali dari cuti untuk memeriksa serta menandatanganinya",
     "Menghubungi instansi pengirim untuk meminta perpanjangan waktu",
-    "Menyiapkan draf jawaban, menghubungi atasan atau pejabat pelaksana harian untuk persetujuan dan tanda tangan, lalu memastikan surat terkirim hari ini",
+    "Menyiapkan draf jawaban, meminta persetujuan dan tanda tangan pejabat pelaksana harian, lalu mengirimnya hari ini",
     "Menandatangani surat atas nama atasan agar cepat selesai",
     "Membiarkan surat itu sampai atasan kembali dari cuti"
   ],

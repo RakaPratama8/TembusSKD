@@ -2,11 +2,11 @@
   "subtipe": "tik",
   "pertanyaan": "Instansi Anda menerapkan aplikasi persuratan elektronik baru, sementara Anda terbiasa dengan surat kertas. Sikap Anda ....",
   "opsi": [
-    "Meminta rekan yang lebih muda mengoperasikan aplikasi untuk Anda",
+    "Meminta rekan yang lebih muda mengoperasikan aplikasi untuk Anda karena mereka lebih cepat memahaminya",
     "Tetap memakai surat kertas selama masih diterima",
     "Mempelajari aplikasi itu dengan sungguh-sungguh dan membantu rekan yang kesulitan menggunakannya",
     "Mempelajari aplikasi itu sampai mahir",
-    "Mempelajari fitur yang diperlukan untuk tugas sehari-hari"
+    "Mempelajari fitur yang diperlukan untuk tugas sehari-hari saja, sementara fitur lain dipelajari bila nanti dibutuhkan"
   ],
   "skor": [
     2,

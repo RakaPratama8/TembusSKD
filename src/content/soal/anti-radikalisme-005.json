@@ -3,9 +3,9 @@
   "pertanyaan": "Seorang rekan mengajak Anda menyumbang untuk sebuah yayasan yang menurut informasi dari aparat diduga menyalurkan dana kepada jaringan terorisme. Sikap Anda ....",
   "opsi": [
     "Menyumbang sedikit agar tidak menyinggung rekan",
-    "Menyumbang karena tujuan yayasan disebut untuk kemanusiaan",
-    "Menolak menyumbang, memberi tahu rekan tentang dugaan tersebut, dan menyalurkan sumbangan melalui lembaga resmi yang jelas",
-    "Menolak menyumbang dan memberi tahu rekan tentang dugaan tersebut",
+    "Menyumbang karena tujuan yayasan disebut untuk kemanusiaan dan informasi aparat belum tentu benar",
+    "Menolak, memberi tahu rekan tentang dugaan itu, dan menyumbang lewat lembaga resmi",
+    "Menolak menyumbang dan memberi tahu rekan tentang dugaan aparat terhadap yayasan tersebut",
     "Menolak menyumbang tanpa memberi alasan"
   ],
   "skor": [

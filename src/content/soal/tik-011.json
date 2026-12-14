@@ -2,11 +2,11 @@
   "subtipe": "tik",
   "pertanyaan": "Seorang warga mengeluh bahwa aplikasi layanan instansi Anda sering gagal mengunggah dokumen dari ponsel murah. Anda bukan pengembang aplikasi. Tindakan Anda ....",
   "opsi": [
-    "Menyarankan warga mencoba lagi pada jam yang tidak sibuk",
-    "Menyarankan warga mengganti ponselnya dengan yang lebih baru",
+    "Menyarankan warga mencoba lagi pada jam yang tidak sibuk, karena kegagalan unggah sering terjadi saat banyak pengguna mengakses aplikasi",
+    "Menyarankan warga mengganti ponselnya dengan yang lebih baru agar semua fitur aplikasi dapat berjalan dengan lancar",
     "Meneruskan keluhan ke tim pengembang aplikasi",
     "Mengatakan bahwa itu bukan urusan Anda karena Anda bukan pengembang",
-    "Mencatat rincian keluhan beserta jenis ponselnya, meneruskannya ke tim pengembang, dan memberi warga cara alternatif mengunggah sementara masalah diperbaiki"
+    "Mencatat rincian keluhan dan jenis ponselnya, meneruskannya ke pengembang, dan memberi cara unggah alternatif"
   ],
   "skor": [
     3,

@@ -2,11 +2,11 @@
   "subtipe": "pelayanan-publik",
   "pertanyaan": "Sistem aplikasi pelayanan sedang gangguan sehingga dokumen warga tidak bisa dicetak hari ini. Sikap Anda ....",
   "opsi": [
-    "Menginformasikan gangguan dan meminta warga datang kembali besok",
-    "Menginformasikan gangguan kepada warga, mencatat data mereka, dan mengabarkan begitu dokumen siap diambil",
+    "Menginformasikan gangguan sistem kepada warga dan meminta mereka datang kembali besok setelah sistem diperkirakan pulih",
+    "Memberi tahu warga soal gangguan, mencatat data mereka, dan mengabari begitu dokumen siap diambil",
     "Meminta warga mengurus di kantor lain",
     "Menghentikan layanan dan menempel pengumuman di pintu",
-    "Menunggu sistem pulih sambil meminta warga tetap menunggu"
+    "Menunggu sistem pulih sambil meminta warga tetap menunggu di ruang tunggu, karena biasanya gangguan seperti ini tidak berlangsung lama"
   ],
   "skor": [
     4,

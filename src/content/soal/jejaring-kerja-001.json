@@ -3,9 +3,9 @@
   "pertanyaan": "Anda ditugaskan menyelesaikan program yang membutuhkan data dari instansi lain, tetapi Anda belum mengenal pegawai di instansi tersebut. Sikap Anda ....",
   "opsi": [
     "Mencari data serupa di internet sebagai pengganti",
-    "Menunda program sampai ada pegawai yang dikenal di instansi tersebut",
-    "Menghubungi instansi tersebut melalui jalur resmi, memperkenalkan diri, menjelaskan kebutuhan, dan menawarkan kerja sama yang saling menguntungkan",
-    "Mengirim surat resmi permintaan data dan menindaklanjutinya secara berkala",
+    "Menunda program sampai ada pegawai yang dikenal di instansi tersebut, karena permintaan dari orang yang dikenal biasanya lebih cepat ditanggapi",
+    "Menghubungi instansi itu lewat jalur resmi, menjelaskan kebutuhan, dan menawarkan kerja sama yang saling menguntungkan",
+    "Mengirim surat resmi permintaan data kepada instansi tersebut dan menindaklanjutinya secara berkala lewat telepon sampai data diterima",
     "Meminta atasan menghubungi pimpinan instansi tersebut"
   ],
   "skor": [

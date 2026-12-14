@@ -2,10 +2,10 @@
   "subtipe": "sosial-budaya",
   "pertanyaan": "Anda ditugaskan menyusun materi penyuluhan untuk masyarakat di daerah yang sebagian warganya lebih memahami bahasa daerah. Langkah Anda ....",
   "opsi": [
-    "Menyusun materi dalam bahasa Indonesia yang sederhana dan meminta bantuan warga setempat menerjemahkan bagian penting ke bahasa daerah",
+    "Menyusun materi berbahasa Indonesia yang sederhana dan meminta warga setempat menerjemahkan bagian penting",
     "Menyusun materi dalam bahasa Indonesia yang sederhana dan mudah dipahami",
     "Menunda penyuluhan sampai warga lebih memahami bahasa Indonesia",
-    "Meminta warga yang tidak paham bahasa Indonesia bertanya kepada tetangganya",
+    "Meminta warga yang tidak paham bahasa Indonesia bertanya kepada tetangganya yang paham, agar penyuluhan tetap berjalan sesuai jadwal",
     "Menggunakan materi baku dari kantor pusat apa adanya"
   ],
   "skor": [

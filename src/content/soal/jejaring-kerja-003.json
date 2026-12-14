@@ -2,10 +2,10 @@
   "subtipe": "jejaring-kerja",
   "pertanyaan": "Rekan satu tim terus terlambat menyerahkan bagiannya sehingga pekerjaan tim tertunda. Sikap Anda ....",
   "opsi": [
-    "Mengerjakan bagiannya sendiri agar tidak terlambat",
+    "Mengerjakan bagiannya sendiri agar pekerjaan tim tidak terlambat, tanpa membicarakannya dengan rekan tersebut",
     "Membiarkan karena itu tanggung jawab pribadinya",
-    "Mengajaknya berbicara empat mata untuk mengetahui kendalanya dan menawarkan bantuan atau pembagian ulang tugas",
-    "Mengingatkannya tentang tenggat dan dampak keterlambatan bagi tim",
+    "Mengajaknya bicara empat mata untuk mengetahui kendalanya dan menawarkan bantuan atau pembagian ulang tugas",
+    "Mengingatkannya tentang tenggat dan menjelaskan dampak keterlambatan bagian itu bagi pekerjaan seluruh anggota tim",
     "Melaporkannya kepada ketua tim"
   ],
   "skor": [

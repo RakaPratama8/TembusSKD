@@ -2,9 +2,9 @@
   "subtipe": "tik",
   "pertanyaan": "Sebuah tautan di surel kantor meminta Anda memasukkan kata sandi untuk \"verifikasi akun\" dengan alamat pengirim yang mirip alamat instansi. Sikap Anda ....",
   "opsi": [
-    "Membuka tautan karena alamat pengirim mirip alamat instansi",
+    "Membuka tautan dan mengisi kata sandi karena alamat pengirimnya mirip alamat instansi dan tenggatnya mendesak",
     "Tidak membuka tautan, melaporkan surel kepada tim TI, dan mengingatkan rekan agar waspada",
-    "Tidak membuka tautan dan melaporkannya kepada tim TI",
+    "Tidak membuka tautan dalam surel itu dan melaporkannya kepada tim TI instansi untuk diperiksa",
     "Menghapus surel tersebut",
     "Membalas surel untuk menanyakan keasliannya"
   ],

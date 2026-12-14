@@ -3,10 +3,10 @@
   "pertanyaan": "Anda mendapat penilaian kinerja \"cukup\", padahal merasa sudah bekerja keras. Sikap Anda ....",
   "opsi": [
     "Menerima penilaian itu dan berusaha bekerja lebih keras",
-    "Meminta umpan balik rinci kepada atasan tentang aspek yang perlu ditingkatkan, lalu menyusun rencana perbaikan dan target yang terukur",
+    "Meminta umpan balik rinci kepada atasan, lalu menyusun rencana perbaikan dengan target terukur",
     "Mengurangi semangat kerja karena usaha Anda tidak dihargai",
-    "Meminta umpan balik kepada atasan tentang aspek yang perlu ditingkatkan",
-    "Membandingkan nilai Anda dengan rekan lain dan memprotesnya di depan tim"
+    "Meminta umpan balik kepada atasan tentang aspek kinerja yang dinilai masih kurang dan perlu ditingkatkan",
+    "Membandingkan nilai Anda dengan rekan lain dan memprotesnya di depan tim agar proses penilaian kinerja menjadi lebih transparan"
   ],
   "skor": [
     3,

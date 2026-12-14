@@ -2,11 +2,11 @@
   "subtipe": "profesionalisme",
   "pertanyaan": "Anda memiliki tiga tugas dengan tenggat yang sama. Langkah Anda ....",
   "opsi": [
-    "Menyusun prioritas lalu mengerjakannya secara berurutan",
+    "Menyusun prioritas dari ketiga tugas tersebut, lalu mengerjakannya satu per satu secara berurutan sampai selesai",
     "Mengerjakan tugas yang paling mudah lebih dahulu",
-    "Mengerjakan ketiganya sekaligus secara bergantian",
+    "Mengerjakan ketiganya sekaligus secara bergantian agar semua tugas sama-sama berjalan dan tidak ada yang tertinggal jauh",
     "Meminta perpanjangan tenggat untuk semua tugas",
-    "Menyusun prioritas berdasarkan dampak dan tingkat kesulitan, lalu mengomunikasikan kemungkinan kendala kepada atasan sejak awal"
+    "Menyusun prioritas berdasarkan dampak dan kesulitan, lalu menyampaikan kemungkinan kendala kepada atasan"
   ],
   "skor": [
     4,

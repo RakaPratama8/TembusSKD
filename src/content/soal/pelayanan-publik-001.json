@@ -2,9 +2,9 @@
   "subtipe": "pelayanan-publik",
   "pertanyaan": "Loket pelayanan akan tutup lima menit lagi ketika seorang warga lansia datang membawa berkas yang belum lengkap. Sikap Anda ....",
   "opsi": [
-    "Melayani warga tersebut, menjelaskan kekurangan berkas secara rinci, dan mencatat agar ia bisa langsung dilayani saat kembali",
+    "Melayani warga itu, menjelaskan kekurangan berkas secara rinci, dan mencatatnya agar langsung dilayani saat kembali",
     "Melayani warga tersebut dan meminta ia melengkapi berkas lalu datang kembali besok",
-    "Menerima berkas yang ada dan berjanji menghubunginya bila ada kekurangan",
+    "Menerima berkas yang ada dan berjanji menghubunginya bila ada kekurangan, supaya ia tidak perlu menunggu terlalu lama di kantor",
     "Meminta warga datang besok pagi karena loket hampir tutup",
     "Menolak karena berkas belum lengkap dan jam layanan hampir habis"
   ],

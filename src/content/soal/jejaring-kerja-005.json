@@ -3,10 +3,10 @@
   "pertanyaan": "Instansi Anda diminta bekerja sama dengan organisasi masyarakat untuk program kesehatan desa. Sebagian rekan menganggap kerja sama itu merepotkan. Sikap Anda ....",
   "opsi": [
     "Menolak terlibat karena kerja sama memperlambat program",
-    "Menjelaskan manfaat kerja sama bagi jangkauan program dan menawarkan diri menjadi penghubung dengan organisasi tersebut",
+    "Menjelaskan manfaat kerja sama itu dan menawarkan diri menjadi penghubung dengan organisasi tersebut",
     "Bersedia terlibat aktif dalam kerja sama tersebut",
-    "Mengikuti kerja sama sesuai pembagian tugas dari atasan",
-    "Menyarankan program dijalankan sendiri agar lebih mudah dikendalikan"
+    "Mengikuti kerja sama itu sesuai pembagian tugas yang ditetapkan atasan, tanpa mengambil peran lebih dari yang diminta",
+    "Menyarankan program dijalankan sendiri oleh instansi agar lebih mudah dikendalikan dan pertanggungjawabannya jelas"
   ],
   "skor": [
     1,

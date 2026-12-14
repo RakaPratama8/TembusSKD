@@ -2,11 +2,11 @@
   "subtipe": "tik",
   "pertanyaan": "Atasan meminta unit Anda memakai aplikasi pengolah data baru untuk laporan bulanan. Anda belum pernah memakainya, sedangkan tenggat laporan dua minggu lagi. Sikap Anda ....",
   "opsi": [
-    "Tetap memakai aplikasi lama dan meminta orang lain memindahkan hasilnya",
+    "Tetap memakai aplikasi lama yang sudah dikuasai dan meminta orang lain memindahkan hasilnya ke aplikasi baru setelah laporan selesai",
     "Meminta rekan yang sudah mahir mengerjakan bagian Anda",
     "Meminta atasan menunda penggunaan aplikasi baru",
-    "Mempelajari aplikasi melalui pelatihan atau tutorial resmi, mencobanya pada data bulan lalu, lalu berbagi catatan cara pakai dengan rekan",
-    "Mempelajari aplikasi melalui pelatihan atau tutorial resmi sebelum tenggat"
+    "Mempelajari aplikasi lewat pelatihan resmi, mencobanya pada data bulan lalu, lalu berbagi catatan dengan rekan",
+    "Mempelajari aplikasi baru itu melalui pelatihan atau tutorial resmi sampai mampu memakainya sebelum tenggat laporan"
   ],
   "skor": [
     2,

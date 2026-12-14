@@ -3,10 +3,10 @@
   "pertanyaan": "Anda bertugas memberi penyuluhan kesehatan di desa yang masih memegang kuat kepercayaan pengobatan tradisional. Sikap Anda ....",
   "opsi": [
     "Menyampaikan materi sesuai modul penyuluhan",
-    "Menjelaskan bahwa pengobatan tradisional tidak ilmiah dan harus ditinggalkan",
+    "Menjelaskan bahwa pengobatan tradisional tidak ilmiah dan harus ditinggalkan, karena tugas penyuluh adalah meluruskan informasi kesehatan",
     "Membatalkan penyuluhan karena warga sulit menerima",
     "Menggandeng tokoh adat setempat dan menyampaikan informasi kesehatan dengan menghargai kearifan lokal",
-    "Menyampaikan informasi kesehatan dengan bahasa sederhana dan contoh sehari-hari"
+    "Menyampaikan informasi kesehatan dengan bahasa sederhana dan contoh dari kehidupan sehari-hari warga desa"
   ],
   "skor": [
     3,

@@ -3,8 +3,8 @@
   "pertanyaan": "Anda menemukan bahwa folder bersama di penyimpanan awan kantor dapat diakses siapa saja yang memiliki tautannya, padahal berisi data pribadi pegawai. Tindakan Anda ....",
   "opsi": [
     "Memberi tahu rekan-rekan agar tidak menyebarkan tautan folder tersebut",
-    "Segera membatasi akses folder bila Anda berwenang, atau melaporkannya kepada pengelola TI, lalu mengusulkan aturan berbagi berkas yang aman",
-    "Mengunduh isi folder sebagai cadangan pribadi sebelum aksesnya ditutup",
+    "Membatasi akses folder bila Anda berwenang atau melapor ke pengelola TI, lalu mengusulkan aturan berbagi berkas",
+    "Mengunduh isi folder sebagai cadangan pribadi sebelum aksesnya ditutup, agar data pegawai tidak hilang bila folder terhapus",
     "Melaporkan temuan itu kepada pengelola TI agar segera diperbaiki",
     "Membiarkannya karena tautan itu hanya beredar di lingkungan kantor"
   ],

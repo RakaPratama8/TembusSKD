@@ -2,10 +2,10 @@
   "subtipe": "pelayanan-publik",
   "pertanyaan": "Seorang kenalan meminta Anda mendahulukan berkasnya tanpa ikut antre karena ia sedang terburu-buru. Sikap Anda ....",
   "opsi": [
-    "Menolak dengan sopan dan memintanya mengambil nomor antrean",
+    "Menolak dengan sopan dan memintanya mengambil nomor antrean seperti warga lain yang sudah lebih dulu datang",
     "Menjelaskan dengan ramah bahwa semua warga dilayani sesuai urutan, lalu memberi tahu perkiraan waktu tunggunya",
     "Mendahulukannya karena ia kenalan Anda",
-    "Mendahulukannya karena hanya satu berkas dan prosesnya cepat",
+    "Mendahulukannya karena hanya satu berkas dan prosesnya cepat, sehingga tidak akan terlalu mengganggu antrean warga lain",
     "Memintanya kembali di luar jam layanan agar bisa dibantu"
   ],
   "skor": [

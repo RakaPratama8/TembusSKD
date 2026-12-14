@@ -54,6 +54,22 @@ describe('soalSchema', () => {
       expect(d.pembahasan.startsWith(`Urutan poin: ${urut}.`), f).toBe(true);
     }
   });
+  it('TKP: opsi skor 5 tidak bisa ditebak dari panjangnya', () => {
+    // Bila opsi terbaik hampir selalu paling panjang, peserta bisa menebak tanpa menimbang isinya.
+    const files = import.meta.glob<{ skor?: number[]; opsi: string[] }>('../content/soal/*.json', { eager: true, import: 'default' });
+    const tkp = Object.values(files).filter((d) => d.skor);
+    const terpanjang = tkp.filter((d) => {
+      const p = d.opsi.map((o) => o.length);
+      return p[d.skor!.indexOf(5)] === Math.max(...p);
+    }).length;
+    expect(terpanjang / tkp.length).toBeLessThanOrEqual(0.35);
+    // Tebakan "terpanjang kedua" juga tidak boleh hampir selalu benar.
+    const duaBesar = tkp.filter((d) => {
+      const p = d.opsi.map((o) => o.length);
+      return p.filter((x) => x > p[d.skor!.indexOf(5)]!).length < 2;
+    }).length;
+    expect(duaBesar / tkp.length).toBeLessThanOrEqual(0.65);
+  });
   it('semua soal manual valid', () => {
     const files = import.meta.glob('../content/soal/*.json', { eager: true, import: 'default' });
     expect(Object.keys(files).length).toBeGreaterThan(0);

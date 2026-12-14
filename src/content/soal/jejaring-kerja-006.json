@@ -2,9 +2,9 @@
   "subtipe": "jejaring-kerja",
   "pertanyaan": "Seorang pegawai dari unit lain meminta bantuan Anda memahami aplikasi yang sudah Anda kuasai, padahal pekerjaan Anda sendiri cukup banyak. Sikap Anda ....",
   "opsi": [
-    "Menyarankan ia bertanya kepada bagian TI",
+    "Menyarankan ia bertanya kepada bagian TI karena merekalah yang bertugas memberikan bantuan aplikasi",
     "Memberikan panduan tertulis agar ia mempelajarinya sendiri",
-    "Membantunya saat itu juga meskipun pekerjaan sendiri tertunda",
+    "Membantunya saat itu juga meskipun pekerjaan Anda sendiri jadi tertunda beberapa jam",
     "Mengatur waktu yang memungkinkan untuk membantunya dan berbagi panduan yang pernah Anda buat",
     "Menolak karena pekerjaan Anda sendiri belum selesai"
   ],

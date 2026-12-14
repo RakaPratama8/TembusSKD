@@ -2,10 +2,10 @@
   "subtipe": "pelayanan-publik",
   "pertanyaan": "Seorang warga datang dengan nada tinggi dan menuduh Anda sengaja memperlambat berkasnya, padahal keterlambatan terjadi karena data dari desa belum masuk. Sikap Anda ....",
   "opsi": [
-    "Tetap tenang, mendengarkan keluhannya, menjelaskan penyebab keterlambatan dengan bukti, lalu menghubungi desa agar data segera dikirim",
-    "Membalas dengan nada tinggi karena tuduhannya tidak benar",
+    "Tetap tenang, mendengarkan, menjelaskan penyebabnya dengan bukti, lalu menghubungi desa agar data segera dikirim",
+    "Membalas dengan nada tinggi karena tuduhannya tidak benar dan warga lain perlu tahu bahwa keterlambatan bukan kesalahan petugas",
     "Meminta satpam menenangkan warga tersebut",
-    "Tetap tenang dan menjelaskan bahwa keterlambatan disebabkan data dari desa",
+    "Tetap tenang dan menjelaskan kepada warga bahwa keterlambatan itu disebabkan data dari desa yang belum masuk ke sistem",
     "Meminta warga menunggu sampai data dari desa masuk"
   ],
   "skor": [

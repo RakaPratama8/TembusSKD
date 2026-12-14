@@ -4,9 +4,9 @@
   "opsi": [
     "Menutup telepon karena pertanyaannya salah alamat",
     "Menjawab bahwa layanan itu bukan urusan instansi Anda",
-    "Menyarankan warga mencari informasi di laman resmi pemerintah",
-    "Menjelaskan instansi yang berwenang beserta kontak dan syaratnya, lalu menanyakan apakah ada hal lain yang bisa dibantu",
-    "Memberi tahu instansi yang berwenang dan nomor teleponnya"
+    "Menyarankan warga mencari informasi di laman resmi pemerintah karena di sana tersedia daftar layanan seluruh instansi yang lebih lengkap",
+    "Menjelaskan instansi yang berwenang beserta kontak dan syaratnya, lalu menanyakan kebutuhan lain",
+    "Memberi tahu nama instansi yang berwenang beserta nomor teleponnya agar warga bisa langsung menghubungi instansi tersebut"
   ],
   "skor": [
     1,

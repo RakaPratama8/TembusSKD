@@ -4,9 +4,9 @@
   "opsi": [
     "Menunggu sampai data dikirim sambil mengerjakan bagian lain",
     "Mengirim surat resmi yang menegaskan tenggat pengiriman data",
-    "Menghubungi narahubung di instansi mitra untuk mengetahui kendalanya, menawarkan bantuan, dan menyepakati jadwal pengiriman yang memungkinkan tenggat tetap terpenuhi",
+    "Menghubungi narahubung di instansi mitra, menanyakan kendalanya, menawarkan bantuan, dan menyepakati jadwal kirim yang memenuhi tenggat",
     "Melaporkan kepada atasan bahwa laporan akan terlambat karena kesalahan mitra",
-    "Mengisi data yang kurang dengan perkiraan sendiri tanpa memberi tahu mitra"
+    "Mengisi data yang kurang dengan perkiraan sendiri berdasarkan data tahun lalu tanpa memberi tahu mitra, agar laporan tetap terkirim tepat pada tenggat"
   ],
   "skor": [
     3,

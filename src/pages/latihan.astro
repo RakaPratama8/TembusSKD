@@ -28,19 +28,11 @@ const manual = await soalManual();
     <button id="selesai" type="button" class="utama lebar">Selesai</button>
   </section>
 
-  <section id="ringkasan" hidden>
-    <h1>Sesi selesai</h1>
-    <p id="skor" class="skor"></p>
-    <p class="redup">Riwayat jawaban tersimpan di perangkat ini.</p>
-    <div class="aksi">
-      <a id="lagi" class="tombol utama" href="/">Latihan lagi</a>
-      <a class="tombol" href="/">Beranda</a>
-    </div>
-  </section>
 </Base>
 
 <script>
   import { LABEL_SUBTIPE, SUBTIPE, type Soal } from '../lib/soal';
+  import { KUNCI_HASIL, type HasilSesi } from '../lib/hasil';
   import {
     KUNCI_RIWAYAT,
     KUNCI_SESI,
@@ -144,14 +136,11 @@ const manual = await soalManual();
       riwayat = JSON.parse(localStorage.getItem(KUNCI_RIWAYAT) ?? '[]');
     } catch {}
     localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify([...(Array.isArray(riwayat) ? riwayat : []), ...hasil]));
+    const data: HasilSesi = { pilihan, soal: sesi.soal, jawaban: hasil };
+    localStorage.setItem(KUNCI_HASIL, JSON.stringify(data));
     localStorage.removeItem(KUNCI_SESI);
     clearInterval(jam);
-
-    const benar = hasil.filter((j) => j.benar).length;
-    $('skor').textContent = `Benar ${benar} dari ${hasil.length} · Skor ${benar * 5} · Waktu ${mmss(hasil.reduce((a, j) => a + j.detik, 0))}`;
-    $<HTMLAnchorElement>('lagi').href = `/latihan/?pilih=${pilihan}`;
-    $('sesi').hidden = true;
-    $('ringkasan').hidden = false;
+    location.href = '/hasil/';
   };
 
   // Simpan waktu soal aktif saat halaman ditutup atau dimuat ulang.
@@ -250,9 +239,5 @@ const manual = await soalManual();
   }
   .lebar {
     width: 100%;
-  }
-  .skor {
-    font-size: 1.25rem;
-    font-weight: 600;
   }
 </style>

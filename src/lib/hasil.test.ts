@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { AMBANG_TIU, ringkas } from './hasil';
+import type { Jawaban } from './sesi';
+
+const j = (subtipe: Jawaban['subtipe'], benar: boolean, detik: number, dipilih: number | null = benar ? 0 : 1): Jawaban => ({
+  soalId: `${subtipe}-${detik}`,
+  subtipe,
+  dipilih,
+  benar,
+  detik,
+  waktu: '2027-01-01T00:00:00.000Z',
+});
+
+describe('ringkas', () => {
+  const jawaban = [
+    j('deret-angka', true, 30),
+    j('deret-angka', true, 50),
+    j('deret-angka', false, 70),
+    j('silogisme', false, 20, null),
+  ];
+  const r = ringkas(jawaban);
+
+  it('skor benar × 5, salah/kosong 0', () => {
+    expect(r.benar).toBe(2);
+    expect(r.salah).toBe(1);
+    expect(r.kosong).toBe(1);
+    expect(r.skor).toBe(10);
+  });
+
+  it('akurasi dan rata-rata detik', () => {
+    expect(r.akurasi).toBe(0.5);
+    expect(r.rataDetik).toBe(42.5);
+  });
+
+  it('rincian per sub-tipe, urut sesuai SUBTIPE', () => {
+    expect(r.perSubtipe).toEqual([
+      { subtipe: 'deret-angka', jumlah: 3, benar: 2, akurasi: 2 / 3, rataDetik: 50 },
+      { subtipe: 'silogisme', jumlah: 1, benar: 0, akurasi: 0, rataDetik: 20 },
+    ]);
+  });
+
+  it('proyeksi TIU = akurasi × 35 soal × 5, dibulatkan ke kelipatan 5', () => {
+    expect(r.proyeksi).toBe(90); // round(0.5 × 35) = 18 soal → 90
+    expect(r.lulus).toBe(true);
+  });
+
+  it('status lulus mengikuti ambang 80', () => {
+    expect(AMBANG_TIU).toBe(80);
+    // 16/35 benar → 80 (pas ambang = lulus); 15/35 → 75
+    const pas = ringkas([...Array(16)].map(() => j('berhitung', true, 1)).concat([...Array(19)].map(() => j('berhitung', false, 1))));
+    expect(pas.proyeksi).toBe(80);
+    expect(pas.lulus).toBe(true);
+    const kurang = ringkas([...Array(15)].map(() => j('berhitung', true, 1)).concat([...Array(20)].map(() => j('berhitung', false, 1))));
+    expect(kurang.proyeksi).toBe(75);
+    expect(kurang.lulus).toBe(false);
+  });
+
+  it('daftar kosong tidak menghasilkan NaN', () => {
+    const k = ringkas([]);
+    expect([k.akurasi, k.rataDetik, k.proyeksi]).toEqual([0, 0, 0]);
+  });
+});

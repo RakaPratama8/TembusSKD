@@ -1,0 +1,48 @@
+import { SUBTIPE, type Soal, type Subtipe } from './soal';
+import type { Jawaban } from './sesi';
+
+/** Nilai ambang batas TIU (KepmenPANRB 674/2026). */
+export const AMBANG_TIU = 80;
+const SOAL_TIU = 35;
+export const KUNCI_HASIL = 'tembusskd:hasil';
+
+/** Hasil sesi terakhir, disimpan agar halaman /hasil bisa menampilkan pembahasan. */
+export interface HasilSesi {
+  pilihan: string;
+  soal: Soal[];
+  jawaban: Jawaban[];
+}
+
+export interface RincianSubtipe {
+  subtipe: Subtipe;
+  jumlah: number;
+  benar: number;
+  akurasi: number;
+  rataDetik: number;
+}
+
+const rata = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+
+export function ringkas(jawaban: Jawaban[]) {
+  const benar = jawaban.filter((x) => x.benar).length;
+  const kosong = jawaban.filter((x) => x.dipilih === null).length;
+  const akurasi = jawaban.length ? benar / jawaban.length : 0;
+  const proyeksi = Math.round(akurasi * SOAL_TIU) * 5;
+  const perSubtipe: RincianSubtipe[] = SUBTIPE.flatMap((subtipe) => {
+    const xs = jawaban.filter((x) => x.subtipe === subtipe);
+    if (!xs.length) return [];
+    const b = xs.filter((x) => x.benar).length;
+    return [{ subtipe, jumlah: xs.length, benar: b, akurasi: b / xs.length, rataDetik: rata(xs.map((x) => x.detik)) }];
+  });
+  return {
+    benar,
+    salah: jawaban.length - benar - kosong,
+    kosong,
+    skor: benar * 5,
+    akurasi,
+    rataDetik: rata(jawaban.map((x) => x.detik)),
+    perSubtipe,
+    proyeksi,
+    lulus: proyeksi >= AMBANG_TIU,
+  };
+}

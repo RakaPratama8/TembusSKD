@@ -1,0 +1,287 @@
+---
+import Base from '../layouts/Base.astro';
+import { TRAKTIR_URL } from '../lib/config';
+---
+
+<Base title="Hasil latihan — TembusSKD">
+  <section id="kosong" hidden>
+    <h1>Belum ada hasil</h1>
+    <p>Selesaikan satu sesi latihan untuk melihat hasil dan pembahasannya.</p>
+    <a class="tombol utama" href="/">Mulai latihan</a>
+  </section>
+
+  <section id="hasil" hidden>
+    <h1>Hasil latihan</h1>
+    <p id="skor" class="skor"></p>
+
+    <div id="status" class="status"></div>
+
+    <dl class="angka">
+      <div><dt>Akurasi</dt><dd id="akurasi"></dd></div>
+      <div><dt>Rata-rata per soal</dt><dd id="rata"></dd></div>
+      <div><dt>Total waktu</dt><dd id="total"></dd></div>
+    </dl>
+
+    <h2>Per sub-tipe</h2>
+    <div class="tabel">
+      <table>
+        <thead>
+          <tr><th>Sub-tipe</th><th>Benar</th><th>Akurasi</th><th>Rata-rata</th></tr>
+        </thead>
+        <tbody id="subtipe"></tbody>
+      </table>
+    </div>
+
+    <div class="aksi">
+      <a id="lagi" class="tombol utama" href="/">Latihan lagi</a>
+      <a class="tombol" href="/">Beranda</a>
+    </div>
+
+    {
+      TRAKTIR_URL && (
+        <aside class="traktir">
+          <p>Situs ini gratis. Kalau terbantu, kamu bisa traktir pembuatnya.</p>
+          <a class="tombol" href={TRAKTIR_URL} target="_blank" rel="noopener">
+            Traktir
+          </a>
+        </aside>
+      )
+    }
+
+    <h2>Pembahasan</h2>
+    <ol id="pembahasan" class="pembahasan"></ol>
+  </section>
+</Base>
+
+<script>
+  import { LABEL_SUBTIPE } from '../lib/soal';
+  import { AMBANG_TIU, KUNCI_HASIL, ringkas, type HasilSesi } from '../lib/hasil';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const HURUF = ['A', 'B', 'C', 'D', 'E'];
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, kelas = '', ...isi: (Node | string)[]) {
+    const e = document.createElement(tag);
+    if (kelas) e.className = kelas;
+    e.append(...isi);
+    return e;
+  }
+
+  const persen = (x: number) => `${Math.round(x * 100)}%`;
+  const detik = (x: number) => `${Math.round(x)} dtk`;
+  const mmss = (x: number) => {
+    const d = Math.round(x);
+    return `${Math.floor(d / 60)} mnt ${d % 60} dtk`;
+  };
+
+  let data: HasilSesi | null = null;
+  try {
+    data = JSON.parse(localStorage.getItem(KUNCI_HASIL) ?? 'null');
+  } catch {}
+
+  if (!data || !Array.isArray(data.soal) || !Array.isArray(data.jawaban) || data.soal.length !== data.jawaban.length) {
+    $('kosong').hidden = false;
+  } else {
+    const { soal, jawaban, pilihan } = data;
+    const r = ringkas(jawaban);
+
+    $('skor').textContent = `Skor ${r.skor} · benar ${r.benar}, salah ${r.salah}, kosong ${r.kosong}`;
+    $('status').className = `status ${r.lulus ? 'aman' : 'rawan'}`;
+    $('status').append(
+      el('strong', '', `Proyeksi TIU: ${r.proyeksi}`),
+      el(
+        'span',
+        '',
+        r.lulus
+          ? ` — di atas ambang batas ${AMBANG_TIU}.`
+          : ` — di bawah ambang batas ${AMBANG_TIU}. Perlu ${Math.ceil(AMBANG_TIU / 5)} dari 35 soal benar.`,
+      ),
+      el('small', '', `Perkiraan dari akurasi ${soal.length} soal ini dikali 35 soal TIU. Bukan nilai resmi.`),
+    );
+    $('akurasi').textContent = persen(r.akurasi);
+    $('rata').textContent = detik(r.rataDetik);
+    $('total').textContent = mmss(jawaban.reduce((a, j) => a + j.detik, 0));
+
+    $('subtipe').append(
+      ...r.perSubtipe.map((s) =>
+        el(
+          'tr',
+          '',
+          el('td', '', LABEL_SUBTIPE[s.subtipe]),
+          el('td', '', `${s.benar}/${s.jumlah}`),
+          el('td', '', persen(s.akurasi)),
+          el('td', '', detik(s.rataDetik)),
+        ),
+      ),
+    );
+
+    ($('lagi') as HTMLAnchorElement).href = `/latihan/?pilih=${encodeURIComponent(pilihan)}`;
+
+    $('pembahasan').append(
+      ...soal.map((q, i) => {
+        const j = jawaban[i]!;
+        const status = j.dipilih === null ? 'Kosong' : j.benar ? 'Benar' : 'Salah';
+        const opsi = el(
+          'ol',
+          'opsi',
+          ...q.opsi.map((teks, k) => {
+            const tanda = k === q.kunci ? ' ✓ kunci' : k === j.dipilih ? ' ✗ jawabanmu' : '';
+            const li = el('li', k === q.kunci ? 'kunci' : k === j.dipilih ? 'salah' : '', `${HURUF[k]}. ${teks}`);
+            if (tanda) li.append(el('span', 'tanda', tanda));
+            return li;
+          }),
+        );
+        const d = el(
+          'details',
+          status.toLowerCase(),
+          el('summary', '', el('span', 'label', status), ` Soal ${i + 1} · ${LABEL_SUBTIPE[q.subtipe]} · ${detik(j.detik)}`),
+          el('p', 'tanya', q.pertanyaan),
+          opsi,
+          el('p', 'bahas', q.pembahasan),
+        );
+        d.open = !j.benar;
+        return el('li', '', d);
+      }),
+    );
+
+    $('hasil').hidden = false;
+  }
+</script>
+
+<style>
+  .skor {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .status {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid;
+  }
+  .status :global(small) {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--redup);
+  }
+  .status.aman {
+    background: #e8f5ec;
+    border-color: #2e7d4f;
+  }
+  .status.rawan {
+    background: #fdecea;
+    border-color: #b3261e;
+  }
+  .angka {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  .angka div {
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+  }
+  .angka dt {
+    font-size: 0.75rem;
+    color: var(--redup);
+  }
+  .angka dd {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .tabel {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.375rem 0.25rem;
+    border-bottom: 1px solid var(--garis);
+  }
+  .aksi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin: 1.25rem 0;
+  }
+  .traktir {
+    background: var(--utama-muda);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+  .traktir p {
+    margin-top: 0;
+  }
+  .pembahasan {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .pembahasan :global(details) {
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .pembahasan :global(summary) {
+    cursor: pointer;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+  }
+  .pembahasan :global(.label) {
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .pembahasan :global(.benar .label) {
+    background: #2e7d4f;
+  }
+  .pembahasan :global(.salah .label) {
+    background: #b3261e;
+  }
+  .pembahasan :global(.kosong .label) {
+    background: var(--redup);
+  }
+  .pembahasan :global(.tanya) {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+  }
+  .pembahasan :global(.opsi) {
+    list-style: none;
+    padding: 0;
+  }
+  .pembahasan :global(.opsi li) {
+    padding: 0.25rem 0;
+  }
+  .pembahasan :global(.opsi li.kunci) {
+    color: #2e7d4f;
+    font-weight: 600;
+  }
+  .pembahasan :global(.opsi li.salah) {
+    color: #b3261e;
+  }
+  .pembahasan :global(.tanda) {
+    font-size: 0.8125rem;
+  }
+  .pembahasan :global(.bahas) {
+    background: var(--latar);
+    border-left: 3px solid var(--utama);
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+</style>

@@ -15,4 +15,5 @@ Situs latihan SKD CPNS 2026, gratis untuk publik (ada link traktir). Pemilik jug
 - Setiap generator punya tes Vitest yang menjalankan ≥ 1.000 seed: kunci benar dan 5 opsi unik.
 - Teks UI dalam Bahasa Indonesia. Layout harus nyaman di layar 360 px.
 - Commit memakai Conventional Commits (`feat(tiu): ...`, `docs: ...`, `test: ...`, `chore: ...`).
+- Progres dilacak di GitHub Issues dengan milestone "Rilis publik" dan "Feature freeze". Commit yang menyelesaikan sebuah issue menulis `(closes #n)` di pesannya.
 - Sebelum commit, jalankan `npm run check`, `npm test`, dan `npm run build` sampai hijau.

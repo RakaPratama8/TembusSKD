@@ -20,7 +20,10 @@ const manual = await soalManual();
     <p id="pertanyaan" class="pertanyaan"></p>
     <div id="opsi" role="radiogroup" aria-labelledby="pertanyaan"></div>
 
-    <button id="kosongkan" type="button" class="teks">Kosongkan jawaban</button>
+    <div class="baris-teks">
+      <button id="kosongkan" type="button" class="teks">Kosongkan jawaban</button>
+      <a id="lapor" class="teks" target="_blank" rel="noopener" hidden>Laporkan soal</a>
+    </div>
     <div class="aksi">
       <button id="sebelumnya" type="button">‹ Sebelumnya</button>
       <button id="berikutnya" type="button">Berikutnya ›</button>
@@ -31,6 +34,7 @@ const manual = await soalManual();
 </Base>
 
 <script>
+  import { urlLapor } from '../lib/config';
   import { LABEL_SUBTIPE, SUBTIPE, type Soal } from '../lib/soal';
   import { bacaRiwayat, KUNCI_HASIL, type HasilSesi } from '../lib/hasil';
   import {
@@ -110,6 +114,10 @@ const manual = await soalManual();
     );
 
     $<HTMLButtonElement>('kosongkan').disabled = sesi.dipilih[sesi.aktif] === null;
+    const lapor = urlLapor(q.id);
+    const tautan = $<HTMLAnchorElement>('lapor');
+    tautan.hidden = !lapor;
+    if (lapor) tautan.href = lapor;
     $<HTMLButtonElement>('sebelumnya').disabled = sesi.aktif === 0;
     $<HTMLButtonElement>('berikutnya').disabled = sesi.aktif === n - 1;
     detak();
@@ -216,13 +224,26 @@ const manual = await soalManual();
     justify-content: center;
     font-size: 0.875rem;
   }
+  .baris-teks {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
   .teks {
-    display: block;
-    margin: 0.5rem 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
     border: none;
     background: none;
     color: var(--utama);
     text-decoration: underline;
+  }
+  #lapor {
+    color: var(--redup);
+    font-size: 0.875rem;
   }
   .teks:disabled {
     visibility: hidden;

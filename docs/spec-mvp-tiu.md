@@ -119,7 +119,7 @@ interface Jawaban {        // disimpan di localStorage
 
 | Pertanyaan | Penjawab | Memblokir? |
 |---|---|---|
-| Form laporan: Google Form atau Tally? | Raka | Tidak |
+| ~~Form laporan: Google Form atau Tally?~~ Diputuskan: Tally, dengan hidden field `soalId`. | Raka | Tidak |
 | Nama domain: tetap `tembusskd.praaatama-raka.workers.dev` atau beli domain? | Raka | Tidak |
 | Batas angka dan tingkat kesulitan generator agar mirip ujian? | Raka, uji dengan PDF | Ya, untuk P0-1 |
 | Apakah soal manual perlu ditinjau orang lain sebelum rilis? | Raka | Tidak |

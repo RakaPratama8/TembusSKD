@@ -54,6 +54,7 @@ import { TRAKTIR_URL } from '../lib/config';
 </Base>
 
 <script>
+  import { urlLapor } from '../lib/config';
   import { LABEL_SUBTIPE } from '../lib/soal';
   import { AMBANG_TIU, KUNCI_HASIL, ringkas, type HasilSesi } from '../lib/hasil';
 
@@ -139,6 +140,12 @@ import { TRAKTIR_URL } from '../lib/config';
           opsi,
           el('p', 'bahas', q.pembahasan),
         );
+        const lapor = urlLapor(q.id);
+        if (lapor) {
+          const a = el('a', 'lapor', 'Laporkan soal ini');
+          Object.assign(a, { href: lapor, target: '_blank', rel: 'noopener' });
+          d.append(a);
+        }
         d.open = !j.benar;
         return el('li', '', d);
       }),
@@ -277,6 +284,13 @@ import { TRAKTIR_URL } from '../lib/config';
   }
   .pembahasan :global(.tanda) {
     font-size: 0.8125rem;
+  }
+  .pembahasan :global(.lapor) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    color: var(--redup);
   }
   .pembahasan :global(.bahas) {
     background: var(--latar);
